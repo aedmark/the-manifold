@@ -12,7 +12,7 @@ Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECI
 
 ## Current state
 
-Last updated: 2026-12-23, session 2, on `feature/local-models`: Added optional local-model delegation (`D-005`, P4-01).
+Last updated: 2026-12-23, session 2, on `main`: Added optional local-model delegation (`D-005`, P4-01).
 
 **Session owner:** {{agent or tool}}, on `main`, since 2026-11-08. {{What is yours until the next handoff; delete this line when no session is live.}}
 
