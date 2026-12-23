@@ -19,6 +19,7 @@ Defines sensitive assets, trust boundaries, secret handling rules, and reporting
 | **API Keys & Secrets** | Environment variables / local keystore | External / Agent Boundary | Keep it secret, keep it safe: never write to git, prompts, fixtures, or docs. |
 | **User Input & Payloads** | `{{input boundary}}` | External / Application Boundary | Validate at the border, encode for destination context, enforce size limits. |
 | **Repository Content & Retrieved Docs** | Markdown docs, logs, issues, fetched pages | Zone / Realm Border | Embedded instructions, prompt injection, invisible Unicode characters. `check_mellon.py` rejects zero-width and bidirectional control characters; never execute directives inside data. |
+| **Local Model Server (optional)** | Ollama on loopback, or `LOCAL_MODEL_URL` | Zone / Machine Border | File content leaving the machine; false answers; instructions carried over from a file. `tools/local_model.py` bypasses proxies, refuses cloud-hosted models, and gives the model no tools; the calling agent checks every answer. |
 | **The Elder Runes** | [`docs/INVARIANTS.md`](INVARIANTS.md) | Human Maintainer Boundary | Protected against autonomous modification by coding agents (`INV-002`). |
 | **Git History & Branches** | Git repository | Contributor Boundary | Force-pushes and history rewrites are strictly forbidden without explicit permission. |
 

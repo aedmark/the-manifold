@@ -80,7 +80,8 @@
 │  ├─ DECISIONS.md
 │  └─ GLOSSARY.md (Nirukta)
 └─ tools/
-   └─ check_vedas.py</pre>
+   ├─ check_vedas.py
+   └─ local_model.py</pre>
             </div>
             <p class="rail-status"><span aria-hidden="true"></span> ŚRUTI / INTACT</p>
         </aside>
@@ -569,6 +570,13 @@ Next task ....... <span class="t-cyan">P3-02</span>
                                     <td>Bounded field or sovereign domain</td>
                                     <td>Zone boundary (one repository and its local authority rules)</td>
                                 </tr>
+                                <tr>
+                                    <td><strong>Sahāyaka</strong></td>
+                                    <td><span class="phonetic">suh-HAH-yuh-kuh</span></td>
+                                    <td><button class="audio-btn" data-pronounce="suh-HAH-yuh-kuh" aria-label="Listen to Sahayaka">&#9658; Listen</button></td>
+                                    <td>Helper; one who assists</td>
+                                    <td>Optional local model for small reading tasks</td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -875,8 +883,8 @@ Next task ....... <span class="t-cyan">P3-02</span>
                         <h3>Adopting Vedas in an Existing Repository</h3>
                         <p>To initialize Vedas in your project, copy the template files into your repository root:</p>
                         <div class="copy-row">
-                            <code>cp -r vedas/docs . &amp;&amp; cp vedas/tools/check_vedas.py tools/ &amp;&amp; cp vedas/AGENTS.md .</code>
-                            <button class="btn small copy-btn" data-copy="cp -r vedas/docs . &amp;&amp; cp vedas/tools/check_vedas.py tools/ &amp;&amp; cp vedas/AGENTS.md .">COPY</button>
+                            <code>cp -r vedas/docs . &amp;&amp; cp vedas/tools/*.py tools/ &amp;&amp; cp vedas/AGENTS.md .</code>
+                            <button class="btn small copy-btn" data-copy="cp -r vedas/docs . &amp;&amp; cp vedas/tools/*.py tools/ &amp;&amp; cp vedas/AGENTS.md .">COPY</button>
                         </div>
                         <div class="copy-row">
                             <code>python3 tools/check_vedas.py --template</code>

@@ -69,6 +69,7 @@ Totally preserves **100% of the formal mechanics** of Vedas and Mellon while mak
 | [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | **Lexicon** (Terms) | Four-way translation table across editions | Domain vocabulary expands |
 | [`docs/archive/`](docs/archive/README.md) | **The Receipts** (Archive) | Expired Group Chat logs and completed roadmap phases | Live files exceed line bounds |
 | [`tools/check_totally.py`](tools/check_totally.py) | **Vibe Linter** | Standard-library Python checker enforcing reciprocal integrity | Protocol verification rules change |
+| [`tools/local_model.py`](tools/local_model.py) | **Local Bestie** (Optional) | Hands small reading tasks to a local Ollama model, so file content stays out of the paid context | The local server or its interface changes |
 
 ---
 

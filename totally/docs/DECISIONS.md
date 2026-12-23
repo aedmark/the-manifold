@@ -46,6 +46,15 @@ Open questions: `Q-NNN` in strict ascending order.
 
 ---
 
+## D-005: Optional Local Models ("Text the Local Bestie")
+- **Rule Link:** [`INV-001`](INVARIANTS.md), [`INV-003`](INVARIANTS.md)
+- **Proposition:** Agents may hand small reading tasks to a local model through `tools/local_model.py`; every answer is `[VIBE_CHECK]` until the agent checks it.
+- **Alternatives:** Prose instructions with raw `curl` calls; an agent-specific plugin; no delegation.
+- **Rationale:** Tokens are saved only when file content bypasses the paid context, so the script reads the files. Trials on 2026-12-23 (P4-02) set the limits: vague prompts produced wrong lists, precise ones mostly right lists, and a model larger than GPU memory stalled for minutes.
+- **Consequence:** `INV-001` holds: the script is standard-library only and nothing else depends on it. Ollama is optional, and only its API is supported.
+
+---
+
 ## Held tensions
 
 Two true claims that do not fit together yet (**Both Things Are True**). Keep both visible with an owner and a review trigger so an agent does not silently flatten one side to make a clean edit. Delete the entry when a decision resolves it or the world changes.

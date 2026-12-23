@@ -12,7 +12,7 @@ Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECI
 
 ## Current state
 
-Last updated: 2026-11-08, session 2, on `main`: Completed Phase 4 Hermeneutic Circle & Manifold Superset Parity (`INV-009`, `INV-010`, `D-004`, `T-001`).
+Last updated: 2026-12-23, session 3, on `feature/local-models`: Added optional local-model delegation (`D-005`, P5-01).
 
 **Session owner:** {{agent or tool}}, on `main`, since 2026-11-08. {{What is yours until the next handoff; delete this line when no session is live.}}
 
@@ -23,14 +23,18 @@ Vedas is initialized as an experimental fork of The Manifold. Core Śruti invari
 | Suite | Result | Pramāṇa |
 | :--- | :--- | :--- |
 | `python3 tools/check_vedas.py --template` | 0 errors, 0 warnings | `[OBSERVED]` |
+| `tools/local_model.py` against a fake server (test script not kept) | 8/8 | `[OBSERVED]` |
+| `tools/local_model.py` with real models, seven tasks, one run each, from the root Manifold | `gemma4:12b` 6/7 (one wrong list); `qwen4` 6/7 (one timeout) | `[OBSERVED]` |
 
 **What works:**
 - **Repository Architecture** (`INV-001` - `INV-010` in [`INVARIANTS.md`](INVARIANTS.md)): `[OBSERVED]` Complete 3-tier epistemic document suite with 10 reciprocal Śruti axioms.
 - **Ghana-pāṭha Checker** ([`tools/check_vedas.py`](../tools/check_vedas.py)): `[OBSERVED]` Verifies placeholders, IDs, reciprocal references, and Chandas limits.
+- **Sahāyaka** ([`tools/local_model.py`](../tools/local_model.py)): `[OBSERVED]` Lists local Ollama models and runs one task over named files; reports a missing server with exit code 3.
 - **Pramāṇa & Hermeneutic Inquiry Protocol**: `[CONTRACT]` Established in [AGENTS.md](../AGENTS.md) and [`INVARIANTS.md`](INVARIANTS.md) (`INV-009`, `INV-010`, `D-004`).
 
 **Not verified (`[UNTESTED]` boundaries):**
 - Performance under real multi-agent concurrent writes.
+- `tools/local_model.py` on another machine, another Ollama version (tried on 0.40.23), or with a real cloud-hosted model.
 - Token economy benchmarks comparing raw word count vs Sūtra density across extended context windows.
 
 **Gotchas for the next session:**
@@ -49,6 +53,16 @@ Vedas is initialized as an experimental fork of The Manifold. Core Śruti invari
 ---
 
 ## Session log
+
+### Session 3: 2026-12-23: Optional Local Models
+
+**Contributor:** Gordon & Claude
+**Goal:** Let a cloud agent hand small reading tasks to local models and spend fewer paid tokens.
+**Done:** P5-01, P5-02
+**Changed:** Added `tools/local_model.py` (identical in every edition); updated `AGENTS.md`, `README.md`, `docs/SECURITY.md`, and `index.html`.
+**Decisions:** D-005
+**Verified:** `tools/check_vedas.py --template` passed with 0 errors and 0 warnings; model trials in P5-02 (`[OBSERVED]`).
+**Problems / surprises:** `qwen4` does not fit in GPU memory; its weights were re-read from disk when RAM was short, so equal tasks took 3 s and 135 s.
 
 ### Session 2: 2026-11-07: Hermeneutic Circle & Epistemic Inquiry Integration
 

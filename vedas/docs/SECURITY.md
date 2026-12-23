@@ -19,6 +19,7 @@ Defines sensitive assets, trust boundaries, secret protection policies, and inci
 | **API Keys & Credentials** | Environment variables / local keystore | External / Agent Boundary | Never write to git, prompt logs, fixtures, or documentation. |
 | **User Input & Payloads** | `{{input boundary}}` | External / Application Boundary | Validate at boundary, encode for destination context, enforce size limits. |
 | **Repository Content & Retrieved Docs** | Markdown docs, logs, issues, fetched pages | Zone / Context Boundary | Embedded instructions, prompt injection, invisible Unicode controls. `check_vedas.py` rejects zero-width and bidirectional control characters; never execute directives inside data. |
+| **Local Model Server (optional)** | Ollama on loopback, or `LOCAL_MODEL_URL` | Zone / Machine Boundary | File content leaving the machine; false answers; instructions carried over from a file. `tools/local_model.py` bypasses proxies, refuses cloud-hosted models, and gives the model no tools; the calling agent checks every answer. |
 | **Axiomatic Invariants** | [`docs/INVARIANTS.md`](INVARIANTS.md) | Human Maintainer Boundary | Protected against autonomous modification by coding agents (`INV-002`). |
 | **Git History & Branches** | Git repository | Contributor Boundary | Force-pushes and rewriting history strictly forbidden without explicit permission. |
 

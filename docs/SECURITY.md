@@ -23,6 +23,7 @@ Expected acknowledgement: {{time window}}. Disclosure policy: {{coordinated disc
 | {{Credentials}} | {{Account or service compromise}} | {{Secret store; never logged or committed}} | {{role}} |
 | {{User input}} | {{Injection, abuse, oversized payloads}} | {{Validation, encoding, limits}} | {{component}} |
 | Repository content and retrieved docs | Embedded instructions, prompt injection, invisible characters | Instruction scan; the checker rejects zero-width and bidirectional controls; never execute embedded directives | every agent |
+| Local model server (optional) | File content leaving the machine; false answers, or instructions carried over from a file | `tools/local_model.py` uses loopback unless `LOCAL_MODEL_URL` is set, bypasses proxies, refuses cloud-hosted models, and gives the model no tools; the calling agent checks every answer | every agent |
 | {{Stored data}} | {{Disclosure, corruption, unsafe migration}} | {{Access control, backup, migration checks}} | {{component}} |
 | {{Outbound service}} | {{Data leakage, unavailable or malicious response}} | {{Allowlist, timeout, schema validation}} | {{component}} |
 

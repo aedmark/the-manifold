@@ -67,6 +67,7 @@ Vedas extends The Manifold with five key epistemic upgrades:
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | **Smṛti** (Chronicle) | User-visible evolutions | Release or user-facing milestone reached |
 | [`docs/archive/`](docs/archive/README.md) | **Smṛti** (Archive) | Expired handoff logs and completed roadmap phases | Live files exceed Chandas limits |
 | [`tools/check_vedas.py`](tools/check_vedas.py) | **Vyākaraṇa** (Linter) | Standard-library Python checker enforcing Ghana-pāṭha reciprocity | Protocol verification rules change |
+| [`tools/local_model.py`](tools/local_model.py) | **Sahāyaka** (Optional) | Hands small reading tasks to a local Ollama model, so file content stays out of the paid context | The local server or its interface changes |
 
 ---
 

@@ -54,8 +54,9 @@ at its own speed.
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | User-visible changes | A user-visible change lands or a release is cut |
 | [`docs/archive/`](docs/archive/README.md) | Historical session logs and finished roadmap phases | Live documents exceed their useful size |
 | [`tools/check_docs.py`](tools/check_docs.py) | Placeholders, IDs, cross-references, links, duplicate sessions, handoff size, invisible characters | Documentation conventions change |
+| [`tools/local_model.py`](tools/local_model.py) | Optional: hands a small task to a local model | The local server or its interface changes |
 
-The template ships all thirteen documents and the checker so nothing is missing on day one. Delete what does not earn its upkeep,
+The template ships all thirteen documents and both tools so nothing is missing on day one. Delete what does not earn its upkeep,
 and remove its links and checker entries with it. A small, truthful set beats a comprehensive, abandoned one.
 
 ## The checker
@@ -72,6 +73,21 @@ older than its newest session entry, over ten session entries, or over eighty li
 
 A clean run is not proof that the prose is true. It is proof that the documents are internally consistent. Code
 correctness still belongs to tests, diffs, and the “Does not prove” column.
+
+## Local models
+
+If [Ollama](https://ollama.com) is running on the same machine, a cloud agent can hand it small reading tasks and spend
+fewer paid tokens. [`tools/local_model.py`](tools/local_model.py) reads the files itself, so their content stays out of
+the paid context and only the short answer comes back:
+
+```bash
+python3 tools/local_model.py list
+python3 tools/local_model.py run -m <model> "Which tests failed, and why?" build.log
+```
+
+What to delegate, what to keep, and how to check the answer are in [`AGENTS.md`](AGENTS.md), "Local models". Set
+`LOCAL_MODEL` to choose a default model. Without a local server the agent does the work itself; to drop the feature,
+delete the script, that section, and their table rows.
 
 ## Adopt it
 
@@ -106,7 +122,7 @@ approachable, zero-jargon Valley-Girl edition).
 ## Requirements
 
 Python 3, `git` for the clone, and any agent that can read and write files. No packages, no virtual environment, no
-network access, and no build step.
+network access, and no build step. Ollama is optional, and is reached on this machine only by default.
 
 ## Licence
 

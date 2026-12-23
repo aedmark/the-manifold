@@ -23,3 +23,10 @@ Status boxes: `[ ]` planned, `[~]` in progress, `[x]` finished, `[-]` dropped.
 
 - [ ] P3-01: Benchmark onboarding clarity and rule compliance between Sanskrit (`vedas/`), Middle-earth (`mellon/`), and Valley-Girl (`totally/`) editions
 - [ ] P3-02: Measure reduction in silent guessing under `INV-009` and prior projection under `INV-010`
+
+## Phase 4: Texting the Local Bestie
+
+- [x] P4-01: Add optional local-model delegation (`tools/local_model.py`, `AGENTS.md` rules, `D-005`), requested by the maintainer (2026-12-23)
+- [x] P4-02: Compare `qwen4` with `gemma4:12b` on the same seven tasks, and confirm that a real model unloads after a minute idle. `gemma4:12b`: 6 of 7, 1 to 14 s each. `qwen4`: 6 of 7, 1 to 135 s, one timeout at 170 s. `gemma4:12b` unloaded after 61 s (one run each, 16 GB GPU, 30 GB RAM, 2026-12-23)
+
+**What P4-01 taught:** The bestie saves context only when they read the file themselves; their word stays `[VIBE_CHECK]` until checked.

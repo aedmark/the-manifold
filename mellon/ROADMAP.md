@@ -23,3 +23,10 @@ Status boxes: `[ ]` planned, `[~]` in progress, `[x]` finished, `[-]` dropped.
 
 - [ ] P3-01: Compare onboarding speed and rule compliance between Sanskrit (`vedas/`) and Plain-English/Middle-earth (`mellon/`) prompts across agent sessions
 - [ ] P3-02: Measure reduction in silent guessing under `INV-009` (The Council of Elrond) and `INV-010` (Banning Saruman's Voice)
+
+## Phase 4: Errands for the Shire-folk
+
+- [x] P4-01: Add optional local-model delegation (`tools/local_model.py`, `AGENTS.md` rules, `D-005`), requested by the maintainer (2026-12-23)
+- [x] P4-02: Compare `qwen4` with `gemma4:12b` on the same seven tasks, and confirm that a real model unloads after a minute idle. `gemma4:12b`: 6 of 7, 1 to 14 s each. `qwen4`: 6 of 7, 1 to 135 s, one timeout at 170 s. `gemma4:12b` unloaded after 61 s (one run each, 16 GB GPU, 30 GB RAM, 2026-12-23)
+
+**What P4-01 taught:** Small folk save context only when they read the scroll themselves; their word stays `[HYPOTHESIS]` until checked.

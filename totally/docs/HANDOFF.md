@@ -12,7 +12,7 @@ Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECI
 
 ## Current state
 
-Last updated: 2026-11-08, session 1, on `main`: Initialized Totally as the Valley-Girl edition with full Manifold superset parity (`INV-001` through `INV-010`, `D-001` through `D-004`, `T-001`).
+Last updated: 2026-12-23, session 2, on `feature/local-models`: Added optional local-model delegation (`D-005`, P4-01).
 
 **Session owner:** {{agent or tool}}, on `main`, since 2026-11-08. {{What is yours until the next handoff; delete this line when no session is live.}}
 
@@ -23,14 +23,18 @@ Totally is established in `totally/` with all 10 Non-Negotiables (`INV-001` thro
 | Suite | Result | Receipt Tag |
 | :--- | :--- | :--- |
 | `python3 tools/check_totally.py --template` | 0 errors, 0 warnings | `[SAW_IT_MYSELF]` |
+| `tools/local_model.py` against a fake server (test script not kept) | 8/8 | `[SAW_IT_MYSELF]` |
+| `tools/local_model.py` with real models, seven tasks, one run each, from the root Manifold | `gemma4:12b` 6/7 (one wrong list); `qwen4` 6/7 (one timeout) | `[SAW_IT_MYSELF]` |
 
 **What works:**
 - **Totally Contract Suite** (`INV-001` - `INV-010` in [`INVARIANTS.md`](INVARIANTS.md)): `[SAW_IT_MYSELF]` Complete 3-tier memory architecture (The Non-Negotiables, The Receipts, The Group Chat).
 - **The Vibe Linter** ([`tools/check_totally.py`](../tools/check_totally.py)): `[SAW_IT_MYSELF]` Enforces placeholder checks, ID uniqueness, reciprocal links, Receipt Tags, 80-line Group Chat cap, and zero em dashes.
+- **The Local Bestie** ([`tools/local_model.py`](../tools/local_model.py)): `[SAW_IT_MYSELF]` Lists local Ollama models and runs one task over named files; reports a missing server with exit code 3.
 - **Valley-Girl Lexicon & Translation Guide** ([`GLOSSARY.md`](GLOSSARY.md)): `[GOSPEL]` Maps every core concept to Valley terms, Middle-earth lore, Vedic epistemology, and plain English.
 
 **Not verified (`[NO_RECEIPTS]` boundaries):**
 - Live multi-agent concurrent writes to the same repository branch.
+- `tools/local_model.py` on another machine, another Ollama version (tried on 0.40.23), or with a real cloud-hosted model.
 - Comparative onboarding benchmarks against `vedas/` and `mellon/` (`P3-01`).
 
 **Gotchas for the next session:**
@@ -49,6 +53,16 @@ Totally is established in `totally/` with all 10 Non-Negotiables (`INV-001` thro
 ---
 
 ## Session log
+
+### Session 2: 2026-12-23: Optional Local Models
+
+**Contributor:** Gordon & Claude
+**Goal:** Let a cloud agent hand small reading tasks to local models and spend fewer paid tokens.
+**Done:** P4-01, P4-02
+**Changed:** Added `tools/local_model.py` (identical in every edition); updated `AGENTS.md`, `README.md`, `docs/SECURITY.md`, `docs/GLOSSARY.md`, and `index.html`.
+**Decisions:** D-005
+**Verified:** `tools/check_totally.py --template` passed with 0 errors and 0 warnings; model trials in P4-02 (`[SAW_IT_MYSELF]`).
+**Problems / surprises:** `qwen4` does not fit in GPU memory; its weights were re-read from disk when RAM was short, so equal tasks took 3 s and 135 s.
 
 ### Session 1: 2026-11-08: Inception of Totally (Valley-Girl Edition)
 

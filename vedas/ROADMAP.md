@@ -31,3 +31,10 @@ Status boxes: `[ ]` planned, `[~]` in progress, `[x]` finished, `[-]` dropped.
 - [x] P4-04: Enforce Origin-Question Reconstruction (*Pūrva-Pakṣa* / Chesterton's Fence, `INV-004`, `INV-009`) before altering or removing existing constraints
 
 **What Phase 4 taught:** Post-hoc verification catches false claims after execution, whereas pre-execution inquiry (*Praśna*), prior-purging (*Adhyāsa-Nirāsa*), and spiral loopback (*Āvartana*) prevent silent assumptions before code is written.
+
+## Phase 5: Local Assistance (Sahāyaka)
+
+- [x] P5-01: Add optional local-model delegation (`tools/local_model.py`, `AGENTS.md` rules, `D-005`), requested by the maintainer (2026-12-23)
+- [x] P5-02: Compare `qwen4` with `gemma4:12b` on the same seven tasks, and confirm that a real model unloads after a minute idle. `gemma4:12b`: 6 of 7, 1 to 14 s each. `qwen4`: 6 of 7, 1 to 135 s, one timeout at 170 s. `gemma4:12b` unloaded after 61 s (one run each, 16 GB GPU, 30 GB RAM, 2026-12-23)
+
+**What P5-01 taught:** A helper saves context only when it reads the source itself; its word stays `[HYPOTHESIS]` until checked.

@@ -69,6 +69,7 @@ Mellon keeps **100% of the formal mechanics** of Vedas and translates every conc
 | [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | **Elvish Lexicon** (Terms) | Full Plain English / Middle-earth / Vedic translation table | Domain vocabulary expands |
 | [`docs/archive/`](docs/archive/README.md) | **The Red Book** (Archive) | Expired Watchfire logs and completed roadmap phases | Live files exceed Mithril bounds |
 | [`tools/check_mellon.py`](tools/check_mellon.py) | **Palantír Linter** | Standard-library Python checker enforcing reciprocal integrity | Protocol verification rules change |
+| [`tools/local_model.py`](tools/local_model.py) | **Shire-folk** (Optional) | Hands small reading tasks to a local Ollama model, so file content stays out of the paid context | The local server or its interface changes |
 
 ---
 

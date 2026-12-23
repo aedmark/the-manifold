@@ -7,6 +7,7 @@ Format: newest release first.
 
 ## Unreleased
 
+- Added optional local-model delegation: rules in [`AGENTS.md`](../AGENTS.md) and a helper in [`tools/local_model.py`](../tools/local_model.py) that hands small reading tasks to Ollama (`D-005`).
 - Integrated Hermeneutic Circle & Epistemic Inquiry safeguards (`INV-009` *Saṃśaya-Ccheda* / *Praśna*, `INV-010` *Adhyāsa-Nirāsa*, spiral *Āvartana* loopback, *Pratibandha* textual-resistance stop triggers, and *Pūrva-Pakṣa* origin-question reconstruction, `D-004`).
 - Forked The Manifold into experimental `vedas/` architecture.
 - Codified Śruti system invariants (`INV-001` through `INV-010`) in [`docs/INVARIANTS.md`](INVARIANTS.md).

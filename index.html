@@ -79,7 +79,8 @@
 │  ├─ TESTING.md
 │  └─ ...
 ├─ tools/
-│  └─ check_docs.py
+│  ├─ check_docs.py
+│  └─ local_model.py
 ├─ vedas/   [SANSKRIT]
 │  ├─ docs/INVARIANTS.md
 │  └─ tools/check_vedas.py
@@ -394,7 +395,7 @@ Firefox; a real phone.
                     <div class="tool-card">
                         <p class="card-label">THE ENFORCEMENT</p>
                         <h3><code>tools/check_docs.py</code></h3>
-                        <p>One standard-library Python file. It checks placeholders, IDs, cross-references, links, duplicate sessions, invisible characters, and the size of the handoff. It is the only thing in the template that runs.</p>
+                        <p>One standard-library Python file. It checks placeholders, IDs, cross-references, links, duplicate sessions, invisible characters, and the size of the handoff. The only other script, <code>tools/local_model.py</code>, is optional: it hands small reading tasks to a model on your own machine.</p>
                         <a class="text-link" href="#checker">See what it refuses <span aria-hidden="true">↓</span></a>
                     </div>
 
@@ -792,11 +793,15 @@ Next task ....... <span class="t-cyan">P3-02</span>
                         </details>
                         <details>
                             <summary>What exactly do I get?</summary>
-                            <p>A directory of Markdown contracts, a one-line <code>CLAUDE.md</code>, a roadmap, a handoff format, a documentation map, and <code>tools/check_docs.py</code>. There is no runtime, no package, and no service to sign up for.</p>
+                            <p>A directory of Markdown contracts, a one-line <code>CLAUDE.md</code>, a roadmap, a handoff format, a documentation map, <code>tools/check_docs.py</code>, and an optional helper for local models. There is no runtime, no package, and no service to sign up for.</p>
                         </details>
                         <details>
                             <summary>Does it work with my agent?</summary>
                             <p>Any agent that can read and write files. <code>AGENTS.md</code> is canonical; <code>CLAUDE.md</code> imports it so Claude Code does not grow a second set of rules. The same files work for Codex, Cursor, Gemini CLI, or a human reading the repository cold.</p>
+                        </details>
+                        <details>
+                            <summary>Can a cloud agent hand work to my local models?</summary>
+                            <p>Yes, if Ollama is running. <code>AGENTS.md</code> tells the agent what to delegate (long to read, short to answer, cheap to check) and what to keep. <code>tools/local_model.py</code> reads the files itself, so their content stays out of the paid context and only the answer comes back.</p>
                         </details>
                         <details>
                             <summary>Do I have to keep all thirteen documents?</summary>
@@ -820,7 +825,7 @@ Next task ....... <span class="t-cyan">P3-02</span>
                         </details>
                         <details>
                             <summary>Does it send anything anywhere?</summary>
-                            <p>No. The checker reads local files. The template has no runtime, no telemetry, and no external services.</p>
+                            <p>No. The checker reads local files. The optional <code>tools/local_model.py</code> talks to an Ollama server on your own machine unless you point it elsewhere, and it refuses models hosted in Ollama's cloud. The template has no runtime, no telemetry, and no external services.</p>
                         </details>
                         <details>
                             <summary>What does a clean run prove?</summary>

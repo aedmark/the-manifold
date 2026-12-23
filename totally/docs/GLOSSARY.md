@@ -32,4 +32,5 @@ Totally maps every formal epistemic concept from [Vedas](../../vedas/README.md),
 | **Tracing why an old guard exists before removing it** | **Why Is This Even Here?** (Chesterton's Gate) | **The Doors of Durin** | *Pūrva-Pakṣa* (Prior Position) | `INV-004`, `INV-009` |
 | **Two true claims that conflict, held with an owner & trigger** | **Both Things Are True** (`T-NNN`) | **Two Watchtowers** | *Ubhaya-Saṃkaṭa* (Dual Dilemma) | `DECISIONS.md` |
 | **One repository and the rules that apply inside it** | **Our Circle (Zone)** | **Realm Border (Zone)** | *Kṣetra* (Field / Domain) | `AGENTS.md` |
+| **Optional model on the maintainer's machine for small reading tasks** | **The Local Bestie** | **The Shire-folk** | *Sahāyaka* (Helper) | `AGENTS.md` |
 | **Permanent, never-renumbered roadmap task IDs** | **The Plan** (`P1-01`, `P2-03`) | **The Shire Reckoning** | *Jyotiṣa* (Chronometry) | `INV-004` |
