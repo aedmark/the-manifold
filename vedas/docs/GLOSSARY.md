@@ -107,7 +107,7 @@ Step 3 is also called *Vyatireka* ("exclusion"): proof by showing that the resul
 | :--- | :--- | :--- |
 | **Short: under 25 words** | *Alpākṣaram* | Having few syllables |
 | **Clear: one possible reading** | *Asandigdham* | Free of doubt |
-| **No filler, hedging, or clichés** | *Analpatobham* (classical form: *Astobham*) | Without padding syllables |
+| **No filler, hedging, or clichés** | *Astobham* | Without *stobha*, the filler syllables of Vedic chant |
 | **Sound: tested against the invariants** | *Anavadyam* | Faultless |
 
 ---

@@ -12,9 +12,10 @@ Errors (exit 1):
   - a held tension (T-NNN) used twice, out of order, or referenced but not defined
   - a roadmap ID, decision number, question or tension mentioned in a doc that does not exist
   - two session-log entries with the same number (HANDOFF and docs/archive/ together)
-  - a relative link, or a path in AGENTS.md's Layout table, that points at nothing
+  - a relative link, or a path in AGENTS.md's Repository map, that points at nothing
   - an invisible or bidirectional control character in a document
 Warnings (exit 0):
+  - AGENTS.md has no Repository map section, so its paths were not checked
   - HANDOFF's "Last updated" is missing, or older than its newest session-log entry
   - HANDOFF's session log or "Current state" has outgrown the limits below (time to archive)
 
@@ -156,11 +157,13 @@ def main():
 
     agents = ROOT / "AGENTS.md"
     if agents in texts:
-        layout, offset = section(texts[agents], "Layout")
-        for m in re.finditer(r"^\| `([^`]+)` \|", layout, flags=re.M):
+        repo_map, offset = section(texts[agents], "Repository map")
+        if not repo_map:
+            warnings.append("AGENTS.md: no 'Repository map' section, so its paths were not checked")
+        for m in re.finditer(r"^\| `([^`]+)` \|", repo_map, flags=re.M):
             if "{{" not in m.group(1) and not (ROOT / m.group(1)).exists():
-                errors.append(f"{where(agents, texts[agents], offset + m.start())}: Layout lists {m.group(1)}, "
-                              f"which does not exist")
+                errors.append(f"{where(agents, texts[agents], offset + m.start())}: Repository map lists "
+                              f"{m.group(1)}, which does not exist")
 
     handoff = ROOT / "docs" / "HANDOFF.md"
     if handoff in texts:

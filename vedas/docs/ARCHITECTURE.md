@@ -72,7 +72,7 @@ The Sūtra Consolidator pattern acts as a subconscious REM cycle:
 2. **Epistemic Distillation:** A model distills each candidate into a permanent Sūtra governed by four classical constraints:
    - *Alpākṣaram (Metrical Economy):* Strict token cap (under 25 words).
    - *Asandigdham (Clarity):* Explicit, non-conjectural declarative statements.
-   - *Analpatobham (Anti-Fluff):* Stripped of conversational filler, hedging, and therapy clichés.
+   - *Astobham (Anti-Fluff):* Stripped of conversational filler, hedging, and therapy clichés.
    - *Anavadyam (Immutability):* Tested against Śruti invariants and the Lexical Firewall (`INV-006`).
 3. **Crystallization:** Accepted Sūtras are written to durable associative storage (e.g. `self/memory/sutra.*`) where they are vector-indexed or surfaced as high-density anchor tokens.
 
