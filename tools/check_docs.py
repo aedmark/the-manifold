@@ -33,7 +33,7 @@ DOCS = [
 ]
 # Keep in step with AGENTS.md (end of session, step 3) and HANDOFF's header.
 LOG_LIMIT = 10
-CURRENT_STATE_LINES = 80
+CURRENT_STATE_LINES = 100
 
 ITEM_RE = re.compile(r"\bP(\d+)-(\d+)\b")
 DECISION_RE = re.compile(r"\bD-(\d{3})\b")

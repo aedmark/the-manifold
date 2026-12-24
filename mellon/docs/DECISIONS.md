@@ -60,7 +60,7 @@ Open questions: `Q-NNN` in strict ascending order.
 - **Proposition:** `tools/check_mellon.py` exits 1 when "Current state" passes 100 lines, the session log passes 10 sessions, or a `What works` bullet lacks a Proof Badge.
 - **Alternatives:** Keep warnings and soften the wording in `AGENTS.md`; fail at the original 80 lines.
 - **Rationale:** `AGENTS.md` said the checker refuses these, but it only warned and passed. The tag check never ran at all, because it looked for a heading where the handoff has a bold label. The maintainer chose enforcement and raised the cap from 80 to 100 lines (2026-12-23), so a hard stop leaves more room.
-- **Consequence:** Amends `INV-005` and the warning behavior under `D-003`; earlier records that say 80 lines stand as history. Projects over a limit fail until they trim or archive. The root Manifold keeps its 80-line warning.
+- **Consequence:** Amends `INV-005` and the warning behavior under `D-003`; earlier records that say 80 lines stand as history. Projects over a limit fail until they trim or archive. The root Manifold uses the same 100-line cap, as a warning.
 
 ---
 

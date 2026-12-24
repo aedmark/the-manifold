@@ -538,7 +538,7 @@ Firefox; a real phone.
                             <ul>
                                 <li>The handoff has no <code>Last updated</code> line, or it is older than the newest session entry.</li>
                                 <li>The session log has more than ten entries; older ones belong in the archive.</li>
-                                <li><code>Current state</code> has grown past eighty lines.</li>
+                                <li><code>Current state</code> has grown past 100 lines.</li>
                             </ul>
                             <p class="check-note">Warnings do not fail the run. They are the moments to rewrite, archive, or cut.</p>
                         </article>
@@ -550,7 +550,7 @@ Firefox; a real phone.
 <pre><span class="t-prompt">$</span> <span class="t-cmd">python3 tools/check_docs.py</span>
 <span class="t-err">ERROR docs/HANDOFF.md:42: P2-07 is not in the roadmap</span>
 <span class="t-err">ERROR docs/DECISIONS.md:18: D-014 comes after D-016</span>
-<span class="t-warn">WARN  docs/HANDOFF.md: Current state is 94 lines (limit 80)</span>
+<span class="t-warn">WARN  docs/HANDOFF.md: Current state is 114 lines (limit 100)</span>
 <span class="t-dim">2 error(s), 1 warning(s) in 13 file(s)</span></pre>
                         </div>
                     </div>
@@ -660,7 +660,7 @@ Firefox; a real phone.
                             <ul>
                                 <li>One authoritative home per fact.</li>
                                 <li>Current state rewritten; decisions appended.</li>
-                                <li>Strict 80-line handoffs and <code>check_docs.py</code>.</li>
+                                <li>Strict 100-line handoffs and <code>check_docs.py</code>.</li>
                             </ul>
                             <p class="lineage-links">
                                 <a href="https://github.com/aedmark/the-manifold">Source ↗</a>

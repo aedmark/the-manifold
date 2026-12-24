@@ -70,7 +70,7 @@ duplicate or misfiled roadmap ID, an invalid decision or tension number, a dangl
 duplicate session, a broken relative link, a path in the `AGENTS.md` repository map that does not exist, or an
 invisible or bidirectional control character in a document. It warns, without failing, when `AGENTS.md` has no
 repository map, or when the handoff is missing its date, older than its newest session entry, over ten session entries,
-or over eighty lines of current state.
+or over 100 lines of current state.
 
 A clean run is not proof that the prose is true. It is proof that the documents are internally consistent. Code
 correctness still belongs to tests, diffs, and the “Does not prove” column.

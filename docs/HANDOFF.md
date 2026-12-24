@@ -2,7 +2,7 @@
 
 Read this first when resuming unfinished work. Rewrite the top half whenever current state changes materially or work
 pauses with context another session needs.
-The session log below it is append-only history. "Current state" fits on a screen or two ({{about 80 lines}});
+The session log below it is append-only history. "Current state" fits on a screen or two ({{about 100 lines}});
 what does not fit is history, and belongs in the session log.
 
 Protocol: see [AGENTS.md](../AGENTS.md) (`CLAUDE.md` imports it). Plan: [ROADMAP.md](../ROADMAP.md).
