@@ -46,6 +46,7 @@ Knowledge is classified into three epistemic speeds: **Śruti** (Axiomatic Invar
 | `SECURITY.md` | Smṛti | Safeguards | Trust boundaries, sacred secrets, reporting path | Incident retrospectives |
 | `CONTRIBUTING.md` | Kalpa | Ritual | Human & agent collaboration workflow | Agent-only technical specs |
 | `CHANGELOG.md` | Smṛti | History | Released user-visible changes | Internal commit history |
+| `GLOSSARY.md` | Smṛti | Nirukta | Plain-English meaning, literal sense, and Manifold counterpart of each term | Session status |
 | `archive/` | Smṛti | Archive | Archived session logs and completed roadmap phases | Active contracts |
 
 ---
@@ -62,3 +63,4 @@ Knowledge is classified into three epistemic speeds: **Śruti** (Axiomatic Invar
 | Secret boundary or security surface change | `SECURITY.md` |
 | Work pauses or session transitions | `HANDOFF.md` (rewrite current state; append session) |
 | New planned milestone or status transition | `ROADMAP.md` |
+| New canonical domain or Vedic term | `GLOSSARY.md` and `AGENTS.md` |

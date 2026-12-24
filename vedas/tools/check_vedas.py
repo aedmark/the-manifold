@@ -35,7 +35,7 @@ DOCS = [
     "AGENTS.md", "CLAUDE.md", "README.md", "ROADMAP.md",
     "docs/README.md", "docs/INVARIANTS.md", "docs/HANDOFF.md", "docs/ARCHITECTURE.md",
     "docs/DECISIONS.md", "docs/TESTING.md", "docs/SECURITY.md", "docs/CHANGELOG.md",
-    "docs/CONTRIBUTING.md",
+    "docs/CONTRIBUTING.md", "docs/GLOSSARY.md",
 ]
 
 LOG_LIMIT = 10

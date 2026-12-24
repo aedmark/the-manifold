@@ -48,7 +48,7 @@ Vedas establishes an epistemic memory boundary around the disposable AI agent co
    - Boundary: Never rewritten by autonomous agents without human re-consecration.
 
 2. **Smṛti (Operational & Historical Governance):**
-   - Files: [`../AGENTS.md`](../AGENTS.md), [`ARCHITECTURE.md`](ARCHITECTURE.md), [`DECISIONS.md`](DECISIONS.md), [`TESTING.md`](TESTING.md), [`SECURITY.md`](SECURITY.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CHANGELOG.md`](CHANGELOG.md).
+   - Files: [`../AGENTS.md`](../AGENTS.md), [`ARCHITECTURE.md`](ARCHITECTURE.md), [`DECISIONS.md`](DECISIONS.md), [`TESTING.md`](TESTING.md), [`SECURITY.md`](SECURITY.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CHANGELOG.md`](CHANGELOG.md), [`GLOSSARY.md`](GLOSSARY.md).
    - Scope: Structural definitions, procedural rules, architectural decisions (`D-NNN`), open questions (`Q-NNN`), and Sūtra patterns.
    - Boundary: Append-only for decisions/changelogs; refined as architecture advances.
 

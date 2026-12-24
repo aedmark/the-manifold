@@ -6,7 +6,7 @@ Claims must be qualified with explicit **Pramāṇa tags**:
 `[OBSERVED]` (direct test/run), `[DEDUCED]` (logical invariant), `[CONTRACT]` (authority), `[HYPOTHESIS]` (unproven), `[UNTESTED]` (boundary).
 
 Protocol: [AGENTS.md](../AGENTS.md). Invariants: [INVARIANTS.md](INVARIANTS.md). Roadmap: [ROADMAP.md](../ROADMAP.md).
-Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECISIONS.md). Tests: [TESTING.md](TESTING.md).
+Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECISIONS.md). Tests: [TESTING.md](TESTING.md). Glossary: [GLOSSARY.md](GLOSSARY.md).
 
 ---
 
@@ -30,6 +30,7 @@ Vedas is initialized as an experimental fork of The Manifold. Core Śruti invari
 - **Repository Architecture** (`INV-001` - `INV-010` in [`INVARIANTS.md`](INVARIANTS.md)): `[OBSERVED]` Complete 3-tier epistemic document suite with 10 reciprocal Śruti axioms.
 - **Ghana-pāṭha Checker** ([`tools/check_vedas.py`](../tools/check_vedas.py)): `[OBSERVED]` Verifies placeholders, IDs, reciprocal references, and Chandas limits.
 - **Sahāyaka** ([`tools/local_model.py`](../tools/local_model.py)): `[OBSERVED]` Lists local Ollama models and runs one task over named files; reports a missing server with exit code 3.
+- **Nirukta Lexicon** ([`GLOSSARY.md`](GLOSSARY.md)): `[CONTRACT]` Maps every Vedic term to plain English, its literal sense, and its Manifold counterpart.
 - **Pramāṇa & Hermeneutic Inquiry Protocol**: `[CONTRACT]` Established in [AGENTS.md](../AGENTS.md) and [`INVARIANTS.md`](INVARIANTS.md) (`INV-009`, `INV-010`, `D-004`).
 
 **Not verified (`[UNTESTED]` boundaries):**
@@ -59,7 +60,7 @@ Vedas is initialized as an experimental fork of The Manifold. Core Śruti invari
 **Contributor:** Gordon & Claude
 **Goal:** Let a cloud agent hand small reading tasks to local models and spend fewer paid tokens.
 **Done:** P5-01, P5-02
-**Changed:** Added `tools/local_model.py` (identical in every edition); updated `AGENTS.md`, `README.md`, `docs/SECURITY.md`, and `index.html`.
+**Changed:** Added `tools/local_model.py` (identical in every edition); updated `AGENTS.md`, `README.md`, `docs/SECURITY.md`, and `index.html`. Added `docs/GLOSSARY.md`, which the site named but the repository lacked.
 **Decisions:** D-005
 **Verified:** `tools/check_vedas.py --template` passed with 0 errors and 0 warnings; model trials in P5-02 (`[OBSERVED]`).
 **Problems / surprises:** `qwen4` does not fit in GPU memory; its weights were re-read from disk when RAM was short, so equal tasks took 3 s and 135 s.

@@ -57,7 +57,7 @@ The standard-library Python checker [`tools/check_vedas.py`](tools/check_vedas.p
 
 ### 3. Nirukta: Canonical Lexicon (Names and Terms)
 
-To prevent semantic drift across different model weights or contexts, adhere to canonical terminology:
+To prevent semantic drift across different model weights or contexts, adhere to canonical terminology (see [`docs/GLOSSARY.md`](docs/GLOSSARY.md) for the full table):
 
 | Canonical Term | Vedic Epistemic Meaning | Distinct From / Not To Be Confused With |
 | :--- | :--- | :--- |
@@ -184,6 +184,7 @@ Things an agent must not change without explicit permission. Every rule includes
 | `docs/SECURITY.md` | Smṛti / Safeguards | Trust boundaries and secret handling |
 | `docs/CONTRIBUTING.md` | Kalpa / Ritual | Collaborative ritual for human & agent pairs |
 | `docs/CHANGELOG.md` | Smṛti / History | User-visible evolutions |
+| `docs/GLOSSARY.md` | Nirukta | Full plain-English translation of every Vedic term |
 | `docs/archive/` | Smṛti / Archive | Retired sessions and completed phases |
 | `tools/check_vedas.py` | Vyākaraṇa | Structural and reciprocal Ghana-pāṭha checker |
 | `tools/local_model.py` | Sahāyaka | Optional: hands a small task to a local model (Ollama) |

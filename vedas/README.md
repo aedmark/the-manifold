@@ -42,7 +42,7 @@ Vedas extends The Manifold with five key epistemic upgrades:
    The repository is organized around the six limbs of traditional knowledge preservation:
    - **Kalpa (Ritual Protocol):** The 5-stage Session Loop in `AGENTS.md`.
    - **Vyākaraṇa (Structural Grammar):** The schema checker (`tools/check_vedas.py`).
-   - **Nirukta (Canonical Lexicon):** Strict terms table in `AGENTS.md` preventing lexical drift.
+   - **Nirukta (Canonical Lexicon):** Strict terms table in `AGENTS.md` preventing lexical drift, with the full translation in `docs/GLOSSARY.md`.
    - **Chandas (Metrical Economy):** Strict 80-line handoff cap and sūtra conciseness bounds.
    - **Jyotiṣa (Chronometry / Phasing):** Phased milestones and dependencies in `ROADMAP.md`.
    - **Śikṣā (Signal Fidelity):** Clean diffs, no phantom whitespace, no leaked credentials.
@@ -65,6 +65,7 @@ Vedas extends The Manifold with five key epistemic upgrades:
 | [`docs/SECURITY.md`](docs/SECURITY.md) | **Smṛti** (Safeguards) | Trust boundaries, secret handling, and sacred assets | Security surface or boundary changes |
 | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) | **Kalpa** (Ritual) | Human and agent collaboration lifecycle | Contribution ritual changes |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | **Smṛti** (Chronicle) | User-visible evolutions | Release or user-facing milestone reached |
+| [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | **Nirukta** (Terms) | Plain-English translation of every Vedic term | Domain vocabulary expands |
 | [`docs/archive/`](docs/archive/README.md) | **Smṛti** (Archive) | Expired handoff logs and completed roadmap phases | Live files exceed Chandas limits |
 | [`tools/check_vedas.py`](tools/check_vedas.py) | **Vyākaraṇa** (Linter) | Standard-library Python checker enforcing Ghana-pāṭha reciprocity | Protocol verification rules change |
 | [`tools/local_model.py`](tools/local_model.py) | **Sahāyaka** (Optional) | Hands small reading tasks to a local Ollama model, so file content stays out of the paid context | The local server or its interface changes |
