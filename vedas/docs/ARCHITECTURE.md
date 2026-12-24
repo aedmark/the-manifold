@@ -73,7 +73,7 @@ The Sūtra Consolidator pattern acts as a subconscious REM cycle:
    - *Alpākṣaram (Metrical Economy):* Strict token cap (under 25 words).
    - *Asandigdham (Clarity):* Explicit, non-conjectural declarative statements.
    - *Astobham (Anti-Fluff):* Stripped of conversational filler, hedging, and therapy clichés.
-   - *Anavadyam (Immutability):* Tested against Śruti invariants and the Lexical Firewall (`INV-006`).
+   - *Anavadyam (Soundness):* Tested against Śruti invariants and the Lexical Firewall (`INV-006`).
 3. **Crystallization:** Accepted Sūtras are written to durable associative storage (e.g. `self/memory/sutra.*`) where they are vector-indexed or surfaced as high-density anchor tokens.
 
 ---

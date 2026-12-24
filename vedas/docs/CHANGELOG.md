@@ -8,6 +8,7 @@ Format: newest release first.
 ## Unreleased
 
 - Corrected the Field Manual's summaries of `INV-001` through `INV-004` to match [`INVARIANTS.md`](INVARIANTS.md), and the Sūtra quality *Astobham* (formerly misspelled) in [`ARCHITECTURE.md`](ARCHITECTURE.md).
+- Corrected where the Field Manual says lessons are consolidated (`AGENTS.md` or `DECISIONS.md`, never the protected `INVARIANTS.md`), and relabeled *Anavadyam* as soundness.
 - Added the plain-English glossary of Vedic terms in [`docs/GLOSSARY.md`](GLOSSARY.md), which the Field Manual already named.
 - Added optional local-model delegation: rules in [`AGENTS.md`](../AGENTS.md) and a helper in [`tools/local_model.py`](../tools/local_model.py) that hands small reading tasks to Ollama (`D-005`).
 - Integrated Hermeneutic Circle & Epistemic Inquiry safeguards (`INV-009` *Saṃśaya-Ccheda* / *Praśna*, `INV-010` *Adhyāsa-Nirāsa*, spiral *Āvartana* loopback, *Pratibandha* textual-resistance stop triggers, and *Pūrva-Pakṣa* origin-question reconstruction, `D-004`).
