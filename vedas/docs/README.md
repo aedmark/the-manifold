@@ -25,7 +25,7 @@ Knowledge is classified into three epistemic speeds: **Śruti** (Axiomatic Invar
 ┌────────────────────────────────────────────────────────┐
 │               VARTAMĀNA (Immediate State)              │
 │                 docs/HANDOFF.md [PRAMĀṆA]              │
-│       Rewritten continuously; strictly under 80 lines  │
+│       Rewritten continuously; strictly under 100 lines │
 └────────────────────────────────────────────────────────┘
 ```
 
@@ -39,7 +39,7 @@ Knowledge is classified into three epistemic speeds: **Śruti** (Axiomatic Invar
 | `../AGENTS.md` | Smṛti | Kalpa / Protocol | Standing rules, 5-stage session loop, canonical lexicon | Implementation code or test results |
 | `../ROADMAP.md` | Smṛti | Jyotiṣa | Planned phases and immutable `P<phase>-<nn>` IDs | Detailed design or historical logs |
 | `INVARIANTS.md` | **Śruti** | Foundation | Immutable system axioms (`INV-NNN`) | Configurable parameters |
-| `HANDOFF.md` | **Vartamāna** | State | Rewritten present state with Pramāṇa tags (80-line cap) | Permanent design rules |
+| `HANDOFF.md` | **Vartamāna** | State | Rewritten present state with Pramāṇa tags (100-line cap) | Permanent design rules |
 | `ARCHITECTURE.md` | Smṛti | Structure | Component topology, boundaries, and failure modes | Chronological history |
 | `DECISIONS.md` | Smṛti | History | Sūtra-dense decision records (`D-NNN`) & questions (`Q-NNN`) | Ephemeral task status |
 | `TESTING.md` | Smṛti | Proof | Commands, Pramāṇa proof boundaries, test suites | Duplicate copy of test output |

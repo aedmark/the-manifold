@@ -37,7 +37,7 @@ Every agent session follows five invariant stages:
      - `[VIBE_CHECK]`: temporary working theory awaiting empirical proof (`[HYPOTHESIS]`).
      - `[NO_RECEIPTS]`: explicit boundary of what was *not* run (`[UNTESTED]`).
 5. **Updating the Group Chat (Handoff & Closure):**
-   - Rewrite the current state in [`docs/HANDOFF.md`](docs/HANDOFF.md) (staying under the 80-line limit, `INV-005`).
+   - Rewrite the current state in [`docs/HANDOFF.md`](docs/HANDOFF.md) (staying under the 100-line limit, `INV-005`).
    - Append the session entry to the session log.
    - Run `python3 tools/check_totally.py` and ensure a clean exit.
    - When the session log reaches its 10-session limit or a roadmap phase closes, run a consolidation pass (`INV-008`): fold repeated lessons into `AGENTS.md` or [`docs/DECISIONS.md`](docs/DECISIONS.md), archive finished phases to [`docs/archive/`](docs/archive/README.md), resolve held tensions (`T-NNN`) that no longer hold, and write one line on what the phase taught.
@@ -51,7 +51,7 @@ The standard-library Python checker [`tools/check_totally.py`](tools/check_total
 - Em dashes (`—`) across prose (`INV-006`).
 - Invisible or bidirectional Unicode control characters.
 - Missing or malformed Receipt Tags in current state claims (`INV-003`).
-- Group Chat handoffs exceeding the 80-line cap or harboring more than 10 sessions (`INV-005`).
+- Group Chat handoffs exceeding the 100-line cap or harboring more than 10 sessions (`INV-005`).
 
 ---
 
@@ -63,7 +63,7 @@ To prevent semantic drift across different model weights or sessions, adhere to 
 | :--- | :--- | :--- |
 | **The Non-Negotiables** | Immutable architectural invariants (`INV-001` - `INV-010`) | Configurable parameters, temporary preferences |
 | **The Receipts** | Append-only architectural guidance, conventions, and decision history | Ephemeral current status |
-| **The Group Chat** | The rewritten, immediate present state (`docs/HANDOFF.md`, <= 80 lines) | Historical project log, changelog |
+| **The Group Chat** | The rewritten, immediate present state (`docs/HANDOFF.md`, <= 100 lines) | Historical project log, changelog |
 | **Receipt Tag** | Formally validated source of proof (`[SAW_IT_MYSELF]`, `[OBVIOUSLY]`, etc., `INV-003`) | Unverified inference, hallucinated claim |
 | **Drop the Assumptions** | Discarding pre-trained model priors upon repo entry (`INV-010`) | Verified `[GOSPEL]` or `[SAW_IT_MYSELF]` repository truth |
 | **Mixed Signals** | Recognized ambiguity or part-whole gap blocking sound execution (`INV-009`) | Silent assumption or blind guessing |
@@ -81,7 +81,7 @@ To prevent semantic drift across different model weights or sessions, adhere to 
 ---
 
 ### 4. Space Economy: Token and Line Bounds
-- **Group Chat Limit:** "Current state" in [`docs/HANDOFF.md`](docs/HANDOFF.md) is capped at **80 lines** (`INV-005`).
+- **Group Chat Limit:** "Current state" in [`docs/HANDOFF.md`](docs/HANDOFF.md) is capped at **100 lines** (`INV-005`).
 - **Log Limit:** The session log retains a maximum of **10 sessions**; older entries move to [`docs/archive/`](docs/archive/README.md).
 - **Conciseness:** Decision records in [`docs/DECISIONS.md`](docs/DECISIONS.md) must be concise and direct, avoiding narrative fluff (`INV-008`).
 

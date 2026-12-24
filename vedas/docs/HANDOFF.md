@@ -1,7 +1,7 @@
 # Session Handoff (Vartamāna)
 
 Read this first upon entering a session. Rewrite the top half whenever current state changes or work pauses.
-"Current state" is strictly bounded by the **Chandas limit** (maximum **80 lines**).
+"Current state" is strictly bounded by the **Chandas limit** (maximum **100 lines**).
 Claims must be qualified with explicit **Pramāṇa tags**:
 `[OBSERVED]` (direct test/run), `[DEDUCED]` (logical invariant), `[CONTRACT]` (authority), `[HYPOTHESIS]` (unproven), `[UNTESTED]` (boundary).
 
@@ -12,7 +12,7 @@ Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECI
 
 ## Current state
 
-Last updated: 2026-12-23, session 3, on `main`: Added optional local-model delegation (`D-005`, P5-01).
+Last updated: 2026-12-23, session 3, on `main`: Added optional local-model delegation (`D-005`, P5-01); handoff limits now fail the check, at 100 lines (`D-006`).
 
 **Session owner:** {{agent or tool}}, on `main`, since 2026-11-08. {{What is yours until the next handoff; delete this line when no session is live.}}
 
@@ -61,8 +61,9 @@ Vedas is initialized as an experimental fork of The Manifold. Core Śruti invari
 **Goal:** Let a cloud agent hand small reading tasks to local models and spend fewer paid tokens.
 **Done:** P5-01, P5-02
 **Changed:** Added `tools/local_model.py` (identical in every edition); updated `AGENTS.md`, `README.md`, `docs/SECURITY.md`, and `index.html`. Added `docs/GLOSSARY.md`, which the site named but the repository lacked.
-**Decisions:** D-005
+**Decisions:** D-005, D-006
 **Verified:** `tools/check_vedas.py --template` passed with 0 errors and 0 warnings; model trials in P5-02 (`[OBSERVED]`).
+**Also changed:** `tools/check_vedas.py` fails on a broken handoff limit or a missing *Pramāṇa* tag; the line cap in `INV-005` went from 80 to 100 at the maintainer's request.
 **Problems / surprises:** `qwen4` does not fit in GPU memory; its weights were re-read from disk when RAM was short, so equal tasks took 3 s and 135 s.
 
 ### Session 2: 2026-11-07: Hermeneutic Circle & Epistemic Inquiry Integration

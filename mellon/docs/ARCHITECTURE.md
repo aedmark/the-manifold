@@ -30,7 +30,7 @@ Mellon establishes a three-tier memory fortress around the ephemeral AI agent co
        ├─────────────────────────────────────────────────────────┤
        │  THE WATCHFIRE LOG (docs/HANDOFF.md)                    │
        │  - Immediate state tagged with Proof Badges             │
-       │  - Strict Mithril bound (<= 80 lines)                   │
+       │  - Strict Mithril bound (<= 100 lines)                  │
        ├─────────────────────────────────────────────────────────┤
        │  THE PALANTÍR LINTER (tools/check_mellon.py)            │
        │  - Bidirectional seeing-stone reference checker         │
@@ -55,7 +55,7 @@ Mellon establishes a three-tier memory fortress around the ephemeral AI agent co
 3. **The Watchfire Log (Immediate Operational State):**
    - File: [`docs/HANDOFF.md`](HANDOFF.md)
    - Scope: Current truth, verified tests, what works, unverified gaps, next steps, active session logs.
-   - Boundary: Rewritten every session; capped at 80 lines (`INV-005`).
+   - Boundary: Rewritten every session; capped at 100 lines (`INV-005`).
 
 4. **The Palantír Linter (Verification Engine):**
    - File: [`../tools/check_mellon.py`](../tools/check_mellon.py)
@@ -85,7 +85,7 @@ The **Elven Sleep** pattern distills episodic history into **Mithril Prose** (*l
 | **Amnesia & Drift** | Rules discussed only in chat vanish when the window closes. | **The Elder Runes:** Bedrock laws live in dedicated files outside the chat (`INV-001`, `INV-002`). |
 | **Bluffing ("Trust Me")** | Agent assumes untested code works because it looks plausible. | **Proof Badges:** Every claim must state whether it is `[OBSERVED]` or `[UNTESTED]` (`INV-003`). |
 | **Dull Blades (Fake Tests)** | Tests written after the fact that never failed on the bug. | **Sting's Blue Glow:** Mandatory proof that the test fails on broken code before trusting the fix (`INV-007`). |
-| **Wordy Diaries** | Docs balloon with chatty narrative and exhaust token budgets. | **Mithril Prose:** Under-25-word propositions and an 80-line Watchfire cap (`INV-005`, `INV-008`). |
+| **Wordy Diaries** | Docs balloon with chatty narrative and exhaust token budgets. | **Mithril Prose:** Under-25-word propositions and a 100-line Watchfire cap (`INV-005`, `INV-008`). |
 | **Robotic Filler & Em Dashes** | Model slips into sycophantic openers and em-dash punctuation ruts. | **No Black Speech:** Automated linter rejects em dashes and enforces plain declarative prose (`INV-006`). |
 | **Abandoned Quests** | Tasks listed in handoffs disappear from the roadmap. | **Palantír Reciprocity:** `check_mellon.py` fails if a handoff step is not an active roadmap quest (`INV-004`). |
 | **Guessing in the Dark** | Agent silently guesses when requirements are ambiguous. | **The Council of Elrond:** Agent halts on **Riddles in the Dark** and asks clarifying questions (**Speak, Friend**, `INV-009`). |

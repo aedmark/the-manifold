@@ -36,5 +36,5 @@ Governs the collaborative workflow between human maintainers and coding agents.
    - Tag all claims with `[OBSERVED]`, `[DEDUCED]`, `[CONTRACT]`, `[HYPOTHESIS]`, or `[UNTESTED]` ([`INV-003`](INVARIANTS.md)).
 
 5. **Lighting the Watchfire (Handoff & Palantír Check):**
-   - Rewrite the current state in [`docs/HANDOFF.md`](HANDOFF.md) (staying under 80 lines, [`INV-005`](INVARIANTS.md)).
+   - Rewrite the current state in [`docs/HANDOFF.md`](HANDOFF.md) (staying under 100 lines, [`INV-005`](INVARIANTS.md)).
    - Run `python3 tools/check_mellon.py` and ensure zero errors.

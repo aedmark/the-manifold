@@ -42,9 +42,9 @@ Identifiers: `INV-NNN`. Permanent and immutable.
 
 ---
 
-## INV-005: Keep It Short (The 80-Line Group Chat Rule)
+## INV-005: Keep It Short (The 100-Line Group Chat Rule)
 - **Axiom:** Current state memory must fit on a single screen without scrolling forever:
-  - "Current state" in [`docs/HANDOFF.md`](HANDOFF.md) shall not exceed **80 lines**.
+  - "Current state" in [`docs/HANDOFF.md`](HANDOFF.md) shall not exceed **100 lines**.
   - Active session log shall not exceed **10 sessions**.
 - **Rationale:** Nobody reads a giant novel in the group chat; bloated handoff files dilute agent context and bury crucial updates.
 - **Enforcement:** Line count and session count checks in `tools/check_totally.py`.

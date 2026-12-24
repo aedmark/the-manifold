@@ -55,6 +55,15 @@ Open questions: `Q-NNN` in strict ascending order.
 
 ---
 
+## D-006: Handoff Limits Fail the Check, at 100 Lines
+- **Rule Link:** [`INV-003`](INVARIANTS.md), [`INV-005`](INVARIANTS.md)
+- **Proposition:** `tools/check_totally.py` exits 1 when "Current state" passes 100 lines, the session log passes 10 sessions, or a `What works` bullet lacks a Receipt Tag.
+- **Alternatives:** Keep warnings and soften the wording in `AGENTS.md`; fail at the original 80 lines.
+- **Rationale:** `AGENTS.md` said the checker refuses these, but it only warned and passed. The tag check never ran at all, because it looked for a heading where the handoff has a bold label. The maintainer chose enforcement and raised the cap from 80 to 100 lines (2026-12-23), so a hard stop leaves more room.
+- **Consequence:** Amends `INV-005` and the warning behavior under `D-003`; earlier records that say 80 lines stand as history. Projects over a limit fail until they trim or archive. The root Manifold keeps its 80-line warning.
+
+---
+
 ## Held tensions
 
 Two true claims that do not fit together yet (**Both Things Are True**). Keep both visible with an owner and a review trigger so an agent does not silently flatten one side to make a clean edit. Delete the entry when a decision resolves it or the world changes.
@@ -63,7 +72,7 @@ Two true claims that do not fit together yet (**Both Things Are True**). Keep bo
 - **Owner:** Maintainer
 - **Claim A:** Propositions must stay tight (under 25 words) to protect the context window (`INV-008`).
 - **Claim B:** New contributors and agents need enough operational detail in `AGENTS.md` and `ARCHITECTURE.md` to work without guessing (`INV-009`).
-- **Why both hold:** Over-compression breeds confusion; verbose documentation overflows the 80-line Group Chat cap (`INV-005`).
+- **Why both hold:** Over-compression breeds confusion; verbose documentation overflows the 100-line Group Chat cap (`INV-005`).
 - **Cost of holding both:** Authors must pair concise propositions with structured tables and the glossary (`GLOSSARY.md`).
 - **Review trigger:** P2-01 (`check_totally.py` word-density linter implementation).
 

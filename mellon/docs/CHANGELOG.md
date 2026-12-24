@@ -7,6 +7,7 @@ Format: newest release first.
 
 ## Unreleased
 
+- Raised the handoff cap from 80 to 100 lines. `tools/check_mellon.py` now fails, where it only warned, on a longer current state, more than 10 logged sessions, or a `What works` bullet with no Proof Badge, a check that never ran before (`D-006`).
 - Added optional local-model delegation: rules in [`AGENTS.md`](../AGENTS.md) and a helper in [`tools/local_model.py`](../tools/local_model.py) that hands small reading tasks to Ollama (`D-005`).
 - Established `mellon/` as the plain-English and Middle-earth sibling edition of [Vedas](../../vedas/README.md) and [The Manifold](../../README.md) (`D-001`).
 - Codified the Ten Elder Runes (`INV-001` through `INV-010`) in [`docs/INVARIANTS.md`](INVARIANTS.md), including *The Council of Elrond* (`INV-009`: ask clarifying questions, never guess) and *Ban Saruman's Voice* (`INV-010`: no prior projection).

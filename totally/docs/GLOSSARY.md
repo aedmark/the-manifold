@@ -11,7 +11,7 @@ Totally maps every formal epistemic concept from [Vedas](../../vedas/README.md),
 | **Fresh context window with zero memory of past chats** | **Fresh Brain** (Zero Memory) | **New Traveler** | *Śūnya* (Emptiness) | Architecture |
 | **Tier 1: Immutable bedrock laws of the project** | **The Non-Negotiables** (`docs/INVARIANTS.md`) | **The Elder Runes** | *Śruti* (Revealed Axiom) | `INV-001` - `INV-010` |
 | **Tier 2: Append-only architecture and decision history** | **The Receipts** (`DECISIONS.md`) | **The Red Book of Westmarch** | *Smṛti* (Remembered Lore) | `INV-002`, `INV-004` |
-| **Tier 3: Rewritten 80-line current session handoff** | **The Group Chat** (`docs/HANDOFF.md`) | **The Watchfire Log** | *Vartamāna* (Living Present) | `INV-005` |
+| **Tier 3: Rewritten 100-line current session handoff** | **The Group Chat** (`docs/HANDOFF.md`) | **The Watchfire Log** | *Vartamāna* (Living Present) | `INV-005` |
 | **Mandatory tag showing how a claim was proven** | **Receipt Tag** | **Proof Badge / Ranger Mark** | *Pramāṇa* (Means of Knowledge) | `INV-003` |
 | **Directly verified by running a test or command now** | **`[SAW_IT_MYSELF]`** (Direct Observation) | **`[OBSERVED]`** (*Eyes of the Ranger*) | *Pratyakṣa* | `INV-003` |
 | **Logically proved from static types, schemas, or laws** | **`[OBVIOUSLY]`** (Logical Deduction) | **`[DEDUCED]`** (*Lore-master's Deduction*) | *Anumāna* | `INV-003` |

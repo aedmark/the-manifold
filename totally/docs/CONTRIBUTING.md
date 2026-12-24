@@ -36,5 +36,5 @@ Governs the collaborative workflow between human maintainers and coding agents.
    - Tag all claims with `[SAW_IT_MYSELF]`, `[OBVIOUSLY]`, `[GOSPEL]`, `[VIBE_CHECK]`, or `[NO_RECEIPTS]` ([`INV-003`](INVARIANTS.md)).
 
 5. **Updating the Group Chat (Handoff & Vibe Linter):**
-   - Rewrite the current state in [`docs/HANDOFF.md`](HANDOFF.md) (staying under 80 lines, [`INV-005`](INVARIANTS.md)).
+   - Rewrite the current state in [`docs/HANDOFF.md`](HANDOFF.md) (staying under 100 lines, [`INV-005`](INVARIANTS.md)).
    - Run `python3 tools/check_totally.py` and ensure zero errors.

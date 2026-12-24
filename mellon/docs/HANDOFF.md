@@ -1,7 +1,7 @@
 # The Watchfire Log: Session Handoff
 
 Read this first upon entering a session. Rewrite the top half whenever current state changes or work pauses.
-"Current state" is strictly bounded by the **Mithril limit** (maximum **80 lines**, `INV-005`).
+"Current state" is strictly bounded by the **Mithril limit** (maximum **100 lines**, `INV-005`).
 Claims must be qualified with explicit **Proof Badges** (`INV-003`):
 `[OBSERVED]` (direct test/run), `[DEDUCED]` (logical invariant), `[CONTRACT]` (maintainer decree), `[HYPOTHESIS]` (unproven theory), `[UNTESTED]` (uncharted boundary).
 
@@ -12,7 +12,7 @@ Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECI
 
 ## Current state
 
-Last updated: 2026-12-23, session 2, on `main`: Added optional local-model delegation (`D-005`, P4-01).
+Last updated: 2026-12-23, session 2, on `main`: Added optional local-model delegation (`D-005`, P4-01); handoff limits now fail the check, at 100 lines (`D-006`).
 
 **Session owner:** {{agent or tool}}, on `main`, since 2026-11-08. {{What is yours until the next handoff; delete this line when no session is live.}}
 
@@ -28,7 +28,7 @@ Mellon is established in `mellon/` with all 10 Elder Runes (`INV-001` through `I
 
 **What works:**
 - **Mellon Contract Suite** (`INV-001` - `INV-010` in [`INVARIANTS.md`](INVARIANTS.md)): `[OBSERVED]` Complete 3-tier lore architecture (Elder Runes, Red Book, Watchfire Log).
-- **The Palantír Linter** ([`tools/check_mellon.py`](../tools/check_mellon.py)): `[OBSERVED]` Enforces placeholder checks, ID uniqueness, reciprocal invariant links, Proof Badges, 80-line Watchfire cap, and zero em dashes.
+- **The Palantír Linter** ([`tools/check_mellon.py`](../tools/check_mellon.py)): `[OBSERVED]` Enforces placeholder checks, ID uniqueness, reciprocal invariant links, Proof Badges, 100-line Watchfire cap, and zero em dashes.
 - **The Shire-folk** ([`tools/local_model.py`](../tools/local_model.py)): `[OBSERVED]` Lists local Ollama models and runs one task over named files; reports a missing server with exit code 3.
 - **Plain-English & Middle-earth Lexicon** ([`GLOSSARY.md`](GLOSSARY.md)): `[CONTRACT]` Maps every Vedic concept to plain English and Lord of the Rings tropes.
 
@@ -60,8 +60,9 @@ Mellon is established in `mellon/` with all 10 Elder Runes (`INV-001` through `I
 **Goal:** Let a cloud agent hand small reading tasks to local models and spend fewer paid tokens.
 **Done:** P4-01, P4-02
 **Changed:** Added `tools/local_model.py` (identical in every edition); updated `AGENTS.md`, `README.md`, `docs/SECURITY.md`, `docs/GLOSSARY.md`, and `index.html`.
-**Decisions:** D-005
+**Decisions:** D-005, D-006
 **Verified:** `tools/check_mellon.py --template` passed with 0 errors and 0 warnings; model trials in P4-02 (`[OBSERVED]`).
+**Also changed:** `tools/check_mellon.py` fails on a broken handoff limit or a missing Proof Badge; the line cap in `INV-005` went from 80 to 100 at the maintainer's request.
 **Problems / surprises:** `qwen4` does not fit in GPU memory; its weights were re-read from disk when RAM was short, so equal tasks took 3 s and 135 s.
 
 ### Session 1: 2026-11-08: Founding of Mellon (Plain-English & Middle-earth Edition)

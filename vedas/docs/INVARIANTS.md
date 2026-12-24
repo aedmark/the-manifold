@@ -44,7 +44,7 @@ Identifiers: `INV-NNN`. Permanent and immutable.
 
 ## INV-005: Chandas Boundary Preservation
 - **Axiom:** Current state memory must fit within a bounded cognitive window.
-  - "Current state" in [`docs/HANDOFF.md`](HANDOFF.md) shall not exceed **80 lines**.
+  - "Current state" in [`docs/HANDOFF.md`](HANDOFF.md) shall not exceed **100 lines**.
   - Active session log shall not exceed **10 sessions**.
 - **Rationale:** Unbounded documentation generates token dilution, degrading agent reasoning.
 - **Enforcement:** Line count checks in `tools/check_vedas.py`.

@@ -30,7 +30,7 @@ Totally establishes a three-tier memory structure around the ephemeral AI agent 
        ├─────────────────────────────────────────────────────────┤
        │  THE GROUP CHAT (docs/HANDOFF.md)                       │
        │  - Immediate status tagged with Receipt Tags            │
-       │  - Strict Group Chat limit (<= 80 lines)                │
+       │  - Strict Group Chat limit (<= 100 lines)               │
        ├─────────────────────────────────────────────────────────┤
        │  THE VIBE LINTER (tools/check_totally.py)               │
        │  - Bidirectional reference checker                      │
@@ -55,7 +55,7 @@ Totally establishes a three-tier memory structure around the ephemeral AI agent 
 3. **The Group Chat (Immediate Status):**
    - File: [`docs/HANDOFF.md`](HANDOFF.md)
    - Scope: Current truth, verified tests, what works, unverified gaps, next steps, active session logs.
-   - Boundary: Rewritten every session; capped at 80 lines (`INV-005`).
+   - Boundary: Rewritten every session; capped at 100 lines (`INV-005`).
 
 4. **The Vibe Linter (Verification Engine):**
    - File: [`../tools/check_totally.py`](../tools/check_totally.py)
@@ -85,7 +85,7 @@ The **Receipt Consolidation** pattern distills episodic history into tight, punc
 | **Amnesia & Drift** | Rules discussed only in chat vanish when the window closes. | **The Non-Negotiables:** Bedrock rules live in dedicated files outside the chat (`INV-001`, `INV-002`). |
 | **Faking It (No Proof)** | Agent assumes untested code works because it looks plausible. | **Receipt Tags:** Every claim must state whether it is `[SAW_IT_MYSELF]` or `[NO_RECEIPTS]` (`INV-003`). |
 | **Fake Tests (Tautology)** | Tests written after the fact that never failed on the bug. | **Catch the Red Flag:** Mandatory proof that the test fails on broken code before trusting the fix (`INV-007`). |
-| **Wordy Novels** | Docs balloon with conversational narrative and exhaust token budgets. | **Punchy Propositions:** Under-25-word rules and an 80-line Group Chat cap (`INV-005`, `INV-008`). |
+| **Wordy Novels** | Docs balloon with conversational narrative and exhaust token budgets. | **Punchy Propositions:** Under-25-word rules and a 100-line Group Chat cap (`INV-005`, `INV-008`). |
 | **Robotic Filler & Em Dashes** | Model slips into sycophantic openers and em dash punctuation ruts. | **No Em Dashes, Seriously:** Automated linter rejects em dashes and enforces direct speech (`INV-006`). |
 | **Abandoned Plans** | Tasks listed in handoffs disappear from the roadmap. | **Two-Way Sync:** `check_totally.py` fails if a handoff step is not an active roadmap task (`INV-004`). |
 | **Silent Guessing** | Agent silently guesses when requirements are ambiguous. | **Ask First, Don't Guess:** Agent halts on ambiguous instructions and asks clarifying questions (`INV-009`). |

@@ -1,7 +1,7 @@
 # The Group Chat: Session Handoff
 
 Read this first upon entering a session. Rewrite the top half whenever current state changes or work pauses.
-"Current state" is strictly bounded by the **Group Chat limit** (maximum **80 lines**, `INV-005`).
+"Current state" is strictly bounded by the **Group Chat limit** (maximum **100 lines**, `INV-005`).
 Claims must be qualified with explicit **Receipt Tags** (`INV-003`):
 `[SAW_IT_MYSELF]` (direct test/run), `[OBVIOUSLY]` (logical invariant), `[GOSPEL]` (maintainer decree), `[VIBE_CHECK]` (unproven theory), `[NO_RECEIPTS]` (uncharted boundary).
 
@@ -12,7 +12,7 @@ Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECI
 
 ## Current state
 
-Last updated: 2026-12-23, session 2, on `main`: Added optional local-model delegation (`D-005`, P4-01).
+Last updated: 2026-12-23, session 2, on `main`: Added optional local-model delegation (`D-005`, P4-01); handoff limits now fail the check, at 100 lines (`D-006`).
 
 **Session owner:** {{agent or tool}}, on `main`, since 2026-11-08. {{What is yours until the next handoff; delete this line when no session is live.}}
 
@@ -28,7 +28,7 @@ Totally is established in `totally/` with all 10 Non-Negotiables (`INV-001` thro
 
 **What works:**
 - **Totally Contract Suite** (`INV-001` - `INV-010` in [`INVARIANTS.md`](INVARIANTS.md)): `[SAW_IT_MYSELF]` Complete 3-tier memory architecture (The Non-Negotiables, The Receipts, The Group Chat).
-- **The Vibe Linter** ([`tools/check_totally.py`](../tools/check_totally.py)): `[SAW_IT_MYSELF]` Enforces placeholder checks, ID uniqueness, reciprocal links, Receipt Tags, 80-line Group Chat cap, and zero em dashes.
+- **The Vibe Linter** ([`tools/check_totally.py`](../tools/check_totally.py)): `[SAW_IT_MYSELF]` Enforces placeholder checks, ID uniqueness, reciprocal links, Receipt Tags, 100-line Group Chat cap, and zero em dashes.
 - **The Local Bestie** ([`tools/local_model.py`](../tools/local_model.py)): `[SAW_IT_MYSELF]` Lists local Ollama models and runs one task over named files; reports a missing server with exit code 3.
 - **Valley-Girl Lexicon & Translation Guide** ([`GLOSSARY.md`](GLOSSARY.md)): `[GOSPEL]` Maps every core concept to Valley terms, Middle-earth lore, Vedic epistemology, and plain English.
 
@@ -60,8 +60,9 @@ Totally is established in `totally/` with all 10 Non-Negotiables (`INV-001` thro
 **Goal:** Let a cloud agent hand small reading tasks to local models and spend fewer paid tokens.
 **Done:** P4-01, P4-02
 **Changed:** Added `tools/local_model.py` (identical in every edition); updated `AGENTS.md`, `README.md`, `docs/SECURITY.md`, `docs/GLOSSARY.md`, and `index.html`.
-**Decisions:** D-005
+**Decisions:** D-005, D-006
 **Verified:** `tools/check_totally.py --template` passed with 0 errors and 0 warnings; model trials in P4-02 (`[SAW_IT_MYSELF]`).
+**Also changed:** `tools/check_totally.py` fails on a broken handoff limit or a missing Receipt Tag; the line cap in `INV-005` went from 80 to 100 at the maintainer's request.
 **Problems / surprises:** `qwen4` does not fit in GPU memory; its weights were re-read from disk when RAM was short, so equal tasks took 3 s and 135 s.
 
 ### Session 1: 2026-11-08: Inception of Totally (Valley-Girl Edition)

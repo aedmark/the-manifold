@@ -83,4 +83,4 @@ Some results depend on factors outside deterministic code: a language model, net
 - **Unqualified Handoff Claims:** Writing that a feature works without running the corresponding suite in the current session. Mitigation: tag with `[UNTESTED]` unless directly observed.
 - **Tautological Tests:** Writing a test after code that never failed on defects. Mitigation: verify negative proof before fix (`INV-007`).
 - **Dangling Invariant References:** Amending an invariant ID without updating decisions that reference it. Mitigation: run `check_vedas.py` to trigger Ghana-pāṭha reciprocal checks (`INV-004`).
-- **Chandas Exceedance:** Letting `docs/HANDOFF.md` grow beyond 80 lines. Mitigation: summarize current state and move expired logs to `docs/archive/` (`INV-005`).
+- **Chandas Exceedance:** Letting `docs/HANDOFF.md` grow beyond 100 lines. Mitigation: summarize current state and move expired logs to `docs/archive/` (`INV-005`).

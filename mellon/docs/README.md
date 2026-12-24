@@ -25,7 +25,7 @@ Knowledge is separated into three temporal tiers: **The Elder Runes** (Immutable
 ┌────────────────────────────────────────────────────────┐
 │         THE WATCHFIRE LOG (Immediate State)            │
 │               docs/HANDOFF.md [PROOF BADGE]            │
-│       Rewritten continuously; strictly under 80 lines  │
+│       Rewritten continuously; strictly under 100 lines │
 └────────────────────────────────────────────────────────┘
 ```
 
@@ -39,7 +39,7 @@ Knowledge is separated into three temporal tiers: **The Elder Runes** (Immutable
 | `../AGENTS.md` | Red Book | Quest Loop | Standing rules, 5-stage Quest Loop, canonical terms | Implementation code or test results |
 | `../ROADMAP.md` | Red Book | Shire Reckoning | Planned phases and immutable `P<phase>-<nn>` IDs | Detailed design or historical logs |
 | `INVARIANTS.md` | **Elder Runes** | Foundation | Immutable system axioms (`INV-001` - `INV-010`) | Configurable parameters |
-| `HANDOFF.md` | **Watchfire Log** | State | Rewritten present state with Proof Badges (80-line cap) | Permanent design rules |
+| `HANDOFF.md` | **Watchfire Log** | State | Rewritten present state with Proof Badges (100-line cap) | Permanent design rules |
 | `ARCHITECTURE.md` | Red Book | Structure | Component topology, boundaries, and failure modes | Chronological history |
 | `DECISIONS.md` | Red Book | History | Mithril-dense decision records (`D-NNN`) & questions (`Q-NNN`) | Ephemeral task status |
 | `TESTING.md` | Red Book | Proof | Commands, Sting's Blue Glow, and Proof Badge boundaries | Duplicate copy of test output |

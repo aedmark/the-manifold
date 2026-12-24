@@ -7,6 +7,7 @@ Format: newest release first.
 
 ## Unreleased
 
+- Raised the handoff cap from 80 to 100 lines. `tools/check_vedas.py` now fails, where it only warned, on a longer current state, more than 10 logged sessions, or a `What works` bullet with no *Pramāṇa* tag, a check that never ran before (`D-006`).
 - Corrected the Field Manual's summaries of `INV-001` through `INV-004` to match [`INVARIANTS.md`](INVARIANTS.md), and the Sūtra quality *Astobham* (formerly misspelled) in [`ARCHITECTURE.md`](ARCHITECTURE.md).
 - Corrected where the Field Manual says lessons are consolidated (`AGENTS.md` or `DECISIONS.md`, never the protected `INVARIANTS.md`), and relabeled *Anavadyam* as soundness.
 - Added the plain-English glossary of Vedic terms in [`docs/GLOSSARY.md`](GLOSSARY.md), which the Field Manual already named.

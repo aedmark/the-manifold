@@ -37,7 +37,7 @@ Every agent session must follow the five invariant stages:
      - `[HYPOTHESIS]`: temporary conjecture awaiting empirical proof.
      - `[UNTESTED]`: explicit boundary of what was *not* run.
 5. **Saṃgraha (Handoff & Closure):**
-   - Rewrite the current state in [`docs/HANDOFF.md`](docs/HANDOFF.md) (staying under the 80-line Chandas limit, `INV-005`).
+   - Rewrite the current state in [`docs/HANDOFF.md`](docs/HANDOFF.md) (staying under the 100-line Chandas limit, `INV-005`).
    - Append the session entry to the session log.
    - Run `python3 tools/check_vedas.py` and ensure a clean exit.
    - When the session log reaches its 10-session limit or a roadmap phase closes, run a *Sūtra* consolidation pass (`INV-008`): fold repeated lessons into `AGENTS.md` or [`docs/DECISIONS.md`](docs/DECISIONS.md), archive finished phases to [`docs/archive/`](docs/archive/README.md), resolve held tensions (`T-NNN`) that no longer hold, and write one line on what the phase taught.
@@ -51,7 +51,7 @@ The standard-library Python checker [`tools/check_vedas.py`](tools/check_vedas.p
 - Lexical Firewall violations: em dashes (`—`) across docs (`INV-006`).
 - Invisible or bidirectional Unicode control characters.
 - Missing or malformed *Pramāṇa* tags in current state claims (`INV-003`).
-- Handoffs exceeding the 80-line cap or harboring more than 10 sessions (`INV-005`).
+- Handoffs exceeding the 100-line cap or harboring more than 10 sessions (`INV-005`).
 
 ---
 
@@ -81,7 +81,7 @@ To prevent semantic drift across different model weights or contexts, adhere to 
 ---
 
 ### 4. Chandas: Metrical Economy (Token Constraints)
-- **Handoff Limit:** "Current state" in [`docs/HANDOFF.md`](docs/HANDOFF.md) is capped at **80 lines** (`INV-005`).
+- **Handoff Limit:** "Current state" in [`docs/HANDOFF.md`](docs/HANDOFF.md) is capped at **100 lines** (`INV-005`).
 - **Log Limit:** The session log retains a maximum of **10 sessions**; older entries move to [`docs/archive/`](docs/archive/README.md).
 - **Sūtra Conciseness:** Decision records in [`docs/DECISIONS.md`](docs/DECISIONS.md) must be concise and axiomatic, avoiding narrative fluff.
 

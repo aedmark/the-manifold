@@ -28,7 +28,7 @@ Mellon keeps **100% of the formal mechanics** of Vedas and translates every conc
    Mellon separates project truth into three temporal speeds:
    - **The Elder Runes ([`docs/INVARIANTS.md`](docs/INVARIANTS.md)):** Irreducible bedrock laws carved in stone that no agent may alter without explicit maintainer decree (`INV-001` through `INV-010`).
    - **The Red Book of Westmarch ([`AGENTS.md`](AGENTS.md), [`docs/DECISIONS.md`](docs/DECISIONS.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)):** Append-only institutional memory and epochal conventions. When a choice changes, a new chapter supersedes the old; history is never erased.
-   - **The Watchfire Log ([`docs/HANDOFF.md`](docs/HANDOFF.md)):** The Beacon of Minas Tirith. Rewritten every session, capped at 80 lines, showing only what is true *right now*.
+   - **The Watchfire Log ([`docs/HANDOFF.md`](docs/HANDOFF.md)):** The Beacon of Minas Tirith. Rewritten every session, capped at 100 lines, showing only what is true *right now*.
 
 3. **Mithril Prose (*Light as a Feather, Hard as Dragon Scales*):**  
    Rules and decisions are written in high-density propositions (under 25 words), stripped of conversational filler, sycophantic clichés, and em dashes (`INV-006`, `INV-008`).
@@ -59,7 +59,7 @@ Mellon keeps **100% of the formal mechanics** of Vedas and translates every conc
 | [`ROADMAP.md`](ROADMAP.md) | **Shire Reckoning** (Phasing) | Phased quests with permanent `P<phase>-<nn>` IDs | Quest scope or status changes |
 | [`docs/README.md`](docs/README.md) | **The Red Book** (Map) | Documentation ownership and update triggers | Documentation set changes |
 | [`docs/INVARIANTS.md`](docs/INVARIANTS.md) | **Elder Runes** (Axioms) | Immutable system invariants (`INV-001` - `INV-010`) | Foundational architectural shift |
-| [`docs/HANDOFF.md`](docs/HANDOFF.md) | **Watchfire Log** (State) | Rewritten current truth with mandatory Proof Badges (<= 80 lines) | Work pauses or current state changes |
+| [`docs/HANDOFF.md`](docs/HANDOFF.md) | **Watchfire Log** (State) | Rewritten current truth with mandatory Proof Badges (<= 100 lines) | Work pauses or current state changes |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | **The Red Book** (Structure) | Component topology, data flows, and failure mitigations | Component or interface changes |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | **The Red Book** (History) | Mithril-dense decision records (`D-NNN`) and open questions (`Q-NNN`) | A consequential choice is accepted or reversed |
 | [`docs/TESTING.md`](docs/TESTING.md) | **The Red Book** (Proof) | Test suites, Sting's Blue Glow, and proof boundaries | Test suite or verification tooling changes |

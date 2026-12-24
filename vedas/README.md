@@ -43,7 +43,7 @@ Vedas extends The Manifold with five key epistemic upgrades:
    - **Kalpa (Ritual Protocol):** The 5-stage Session Loop in `AGENTS.md`.
    - **Vyākaraṇa (Structural Grammar):** The schema checker (`tools/check_vedas.py`).
    - **Nirukta (Canonical Lexicon):** Strict terms table in `AGENTS.md` preventing lexical drift, with the full translation in `docs/GLOSSARY.md`.
-   - **Chandas (Metrical Economy):** Strict 80-line handoff cap and sūtra conciseness bounds.
+   - **Chandas (Metrical Economy):** Strict 100-line handoff cap and sūtra conciseness bounds.
    - **Jyotiṣa (Chronometry / Phasing):** Phased milestones and dependencies in `ROADMAP.md`.
    - **Śikṣā (Signal Fidelity):** Clean diffs, no phantom whitespace, no leaked credentials.
 
@@ -88,7 +88,7 @@ The checker enforces:
 - Zero unresolved `{{placeholders}}` (outside `--template` mode).
 - Ghana-pāṭha bidirectional link integrity (`P-`, `D-`, `Q-`, `INV-`).
 - Strict *Pramāṇa* tagging in `docs/HANDOFF.md`.
-- Chandas limit compliance (80-line cap on current state; maximum 10 session logs).
+- Chandas limit compliance (100-line cap on current state; maximum 10 session logs).
 
 ---
 

@@ -55,6 +55,15 @@ Open questions: `Q-NNN` in strict ascending order.
 
 ---
 
+## D-006: Handoff Limits Fail the Check, at 100 Lines
+- **Axiom Link:** [`INV-003`](INVARIANTS.md), [`INV-005`](INVARIANTS.md)
+- **Proposition:** `tools/check_vedas.py` exits 1 when "Current state" passes 100 lines, the session log passes 10 sessions, or a `What works` bullet lacks a *Pramāṇa* tag.
+- **Alternatives:** Keep warnings and soften the wording in `AGENTS.md`; fail at the original 80 lines.
+- **Rationale:** `AGENTS.md` said the checker refuses these, but it only warned and passed. The tag check never ran at all, because it looked for a heading where the handoff has a bold label. The maintainer chose enforcement and raised the cap from 80 to 100 lines (2026-12-23), so a hard stop leaves more room.
+- **Consequence:** Amends `INV-005` and the warning behavior under `D-003`; earlier records that say 80 lines stand as history. Projects over a limit fail until they trim or archive. The root Manifold keeps its 80-line warning.
+
+---
+
 ## Held tensions
 
 Two true claims that do not fit together yet (*Ubhaya-Saṃkaṭa*). Keep both visible with an owner and a review trigger so an agent does not silently flatten one side to make a clean change. Delete the entry when a decision resolves it or the world changes.

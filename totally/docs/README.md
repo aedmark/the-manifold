@@ -25,7 +25,7 @@ Knowledge is separated into three temporal speeds: **The Non-Negotiables** (Immu
 ┌────────────────────────────────────────────────────────┐
 │           THE GROUP CHAT (Immediate Status)            │
 │               docs/HANDOFF.md [RECEIPT TAG]            │
-│       Rewritten continuously; strictly under 80 lines  │
+│       Rewritten continuously; strictly under 100 lines │
 └────────────────────────────────────────────────────────┘
 ```
 
@@ -39,7 +39,7 @@ Knowledge is separated into three temporal speeds: **The Non-Negotiables** (Immu
 | `../AGENTS.md` | The Receipts | Agent Routine | Standing rules, 5-stage Agent Routine, canonical terms | Implementation code or test results |
 | `../ROADMAP.md` | The Receipts | The Plan | Planned phases and immutable `P<phase>-<nn>` IDs | Detailed design or historical logs |
 | `INVARIANTS.md` | **Non-Negotiables** | Foundation | Immutable system axioms (`INV-001` - `INV-010`) | Configurable parameters |
-| `HANDOFF.md` | **The Group Chat** | State | Rewritten present state with Receipt Tags (80-line cap) | Permanent design rules |
+| `HANDOFF.md` | **The Group Chat** | State | Rewritten present state with Receipt Tags (100-line cap) | Permanent design rules |
 | `ARCHITECTURE.md` | The Receipts | Structure | Component topology, boundaries, and failure modes | Chronological history |
 | `DECISIONS.md` | The Receipts | History | Punchy decision records (`D-NNN`), tensions (`T-NNN`), questions (`Q-NNN`) | Ephemeral task status |
 | `TESTING.md` | The Receipts | Proof | Commands, negative proof checks, and Receipt Tag boundaries | Duplicate copy of test output |

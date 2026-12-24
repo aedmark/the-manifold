@@ -85,4 +85,4 @@ Some results depend on factors outside deterministic code: a language model, net
 - **Untagged Handoff Claims:** Claiming a feature works in `docs/HANDOFF.md` without running its test suite this session. Mitigation: tag with `[NO_RECEIPTS]` unless directly observed (`INV-003`).
 - **Fake Tests (Tautology):** Writing a test after the fix without verifying that it fails on the bug first. Mitigation: enforce negative proof grounding (`INV-007`).
 - **Broken Cross-References:** Renaming or removing an ID without updating documents that cite it. Mitigation: run `python3 tools/check_totally.py` (`INV-004`).
-- **Group Chat Overflow:** Letting `Current state` in `docs/HANDOFF.md` grow past 80 lines. Mitigation: distill old notes into punchy rules and archive expired session logs (`INV-005`, `INV-008`).
+- **Group Chat Overflow:** Letting `Current state` in `docs/HANDOFF.md` grow past 100 lines. Mitigation: distill old notes into punchy rules and archive expired session logs (`INV-005`, `INV-008`).

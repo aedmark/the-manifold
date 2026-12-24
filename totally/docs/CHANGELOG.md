@@ -7,6 +7,7 @@ Format: newest release first.
 
 ## Unreleased
 
+- Raised the handoff cap from 80 to 100 lines. `tools/check_totally.py` now fails, where it only warned, on a longer current state, more than 10 logged sessions, or a `What works` bullet with no Receipt Tag, a check that never ran before (`D-006`).
 - Added optional local-model delegation: rules in [`AGENTS.md`](../AGENTS.md) and a helper in [`tools/local_model.py`](../tools/local_model.py) that hands small reading tasks to Ollama (`D-005`).
 - Established `totally/` as the plain-English and Valley-Girl sibling edition of [Vedas](../../vedas/README.md), [Mellon](../../mellon/README.md), and [The Manifold](../../README.md) (`D-001`).
 - Codified the Ten Non-Negotiables (`INV-001` through `INV-010`) in [`docs/INVARIANTS.md`](INVARIANTS.md), including *Ask First, Don't Guess* (`INV-009`) and *Drop the Assumptions* (`INV-010`).

@@ -30,7 +30,7 @@ Vedas establishes an epistemic memory boundary around the disposable AI agent co
        ├─────────────────────────────────────────────────────────┤
        │  VARTAMĀNA LAYER (docs/HANDOFF.md)                      │
        │  - Ephemeral state qualified by Pramāṇa tags            │
-       │  - Strict Chandas bound (<= 80 lines)                   │
+       │  - Strict Chandas bound (<= 100 lines)                  │
        ├─────────────────────────────────────────────────────────┤
        │  VYĀKARAṆA LINTER (tools/check_vedas.py)                │
        │  - Ghana-pāṭha bidirectional reciprocal checker         │
@@ -55,7 +55,7 @@ Vedas establishes an epistemic memory boundary around the disposable AI agent co
 3. **Vartamāna (Immediate Operational State):**
    - File: [`docs/HANDOFF.md`](HANDOFF.md)
    - Scope: Current truth, verified tests, what works, unverified gaps, next steps, active session logs.
-   - Boundary: Rewritten every session; limited to 80 lines (`INV-005`).
+   - Boundary: Rewritten every session; limited to 100 lines (`INV-005`).
 
 4. **Vyākaraṇa (Verification Engine):**
    - File: [`../tools/check_vedas.py`](../tools/check_vedas.py)

@@ -15,7 +15,7 @@ The literal sense is the ordinary Sanskrit meaning. The plain-English meaning is
 | **Fresh context window with zero memory of past chats** | *Śūnya* | Empty | New session | Architecture |
 | **Tier 1: Immutable bedrock laws of the project** | *Śruti* (`docs/INVARIANTS.md`) | That which is heard | Invariants | `INV-001` - `INV-010` |
 | **Tier 2: Conventions, architecture, and append-only decision history** | *Smṛti* (`AGENTS.md`, `DECISIONS.md`) | That which is remembered | Append the past | `INV-002`, `INV-004` |
-| **Tier 3: Rewritten 80-line current session handoff** | *Vartamāna* (`docs/HANDOFF.md`) | Present, now occurring | Rewrite the present | `INV-005` |
+| **Tier 3: Rewritten 100-line current session handoff** | *Vartamāna* (`docs/HANDOFF.md`) | Present, now occurring | Rewrite the present | `INV-005` |
 | **Mandatory tag showing how a claim was proven** | *Pramāṇa* | Means of valid knowledge | Observed fact vs. inference | `INV-003` |
 | **High-density rule under 25 words with zero fluff** | *Sūtra* | Thread | Concise rule | `INV-008` |
 | **Distilling verbose logs into short durable rules** | *Sūtra Consolidator* | Thread (with an English noun) | Consolidation pass | `INV-008` |

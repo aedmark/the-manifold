@@ -28,7 +28,7 @@ Totally preserves **100% of the formal mechanics** of Vedas and Mellon while mak
    Totally separates project truth into three temporal speeds:
    - **The Non-Negotiables ([`docs/INVARIANTS.md`](docs/INVARIANTS.md)):** Core rules set in stone that no agent may alter without explicit maintainer approval (`INV-001` through `INV-010`).
    - **The Receipts ([`AGENTS.md`](AGENTS.md), [`docs/DECISIONS.md`](docs/DECISIONS.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)):** Append-only institutional memory and decisions. When a choice changes, a new entry supersedes the old; history is never deleted.
-   - **The Group Chat ([`docs/HANDOFF.md`](docs/HANDOFF.md)):** The immediate status update. Rewritten every session, capped at 80 lines, showing only what is true *right now*.
+   - **The Group Chat ([`docs/HANDOFF.md`](docs/HANDOFF.md)):** The immediate status update. Rewritten every session, capped at 100 lines, showing only what is true *right now*.
 
 3. **Punchy Propositions (<25 Words):**  
    Rules and decisions are written in high-density propositions (under 25 words), stripped of conversational filler, sycophantic clichés, and em dashes (`INV-006`, `INV-008`).
@@ -59,7 +59,7 @@ Totally preserves **100% of the formal mechanics** of Vedas and Mellon while mak
 | [`ROADMAP.md`](ROADMAP.md) | **The Plan** (Phasing) | Phased tasks with permanent `P<phase>-<nn>` IDs | Task scope or status changes |
 | [`docs/README.md`](docs/README.md) | **The Receipts** (Map) | Documentation ownership and update triggers | Documentation set changes |
 | [`docs/INVARIANTS.md`](docs/INVARIANTS.md) | **Non-Negotiables** (Rules) | Immutable system invariants (`INV-001` - `INV-010`) | Foundational architectural shift |
-| [`docs/HANDOFF.md`](docs/HANDOFF.md) | **The Group Chat** (Status) | Rewritten current truth with mandatory Receipt Tags (<= 80 lines) | Work pauses or current state changes |
+| [`docs/HANDOFF.md`](docs/HANDOFF.md) | **The Group Chat** (Status) | Rewritten current truth with mandatory Receipt Tags (<= 100 lines) | Work pauses or current state changes |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | **The Receipts** (Structure) | Component topology, data flows, and failure mitigations | Component or interface changes |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | **The Receipts** (History) | Punchy decision records (`D-NNN`), tensions (`T-NNN`), questions (`Q-NNN`) | A consequential choice is accepted or reversed |
 | [`docs/TESTING.md`](docs/TESTING.md) | **The Receipts** (Proof) | Test suites, negative proof checks, and Receipt Tag boundaries | Test suite or verification tooling changes |

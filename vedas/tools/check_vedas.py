@@ -19,7 +19,7 @@ Enforces:
      - Next steps in docs/HANDOFF.md must refer to active, uncompleted roadmap items.
      - Items in docs/HANDOFF.md 'What works' must carry an explicit Pramāṇa tag:
        [OBSERVED], [DEDUCED], [CONTRACT], [HYPOTHESIS], or [UNTESTED].
-     - Chandas bounds: <= 80 lines in Current state, <= 10 session logs.
+     - Chandas bounds: <= 100 lines in Current state, <= 10 session logs.
 
 Standard library only (re, sys, pathlib).
 """
@@ -39,7 +39,7 @@ DOCS = [
 ]
 
 LOG_LIMIT = 10
-CURRENT_STATE_LINES = 80
+CURRENT_STATE_LINES = 100
 
 ITEM_RE = re.compile(r"\bP(\d+)-(\d+)\b")
 DECISION_RE = re.compile(r"\bD-(\d{3})\b")
@@ -219,12 +219,12 @@ def main():
             warnings.append(f"docs/HANDOFF.md: Current state was last updated {updated.group(1)}, "
                             f"but the session log has an entry from {newest}")
         if len(sessions) > LOG_LIMIT:
-            warnings.append(f"docs/HANDOFF.md: {len(sessions)} session-log entries; move all but the newest "
-                            f"{LOG_LIMIT} to docs/archive/")
+            errors.append(f"docs/HANDOFF.md: {len(sessions)} session-log entries; move all but the newest "
+                          f"{LOG_LIMIT} to docs/archive/")
         current, _ = section(text, "Current state")
         if current.count("\n") > CURRENT_STATE_LINES:
-            warnings.append(f"docs/HANDOFF.md: Current state is {current.count(chr(10))} lines (limit "
-                            f"{CURRENT_STATE_LINES}); move history to the session log")
+            errors.append(f"docs/HANDOFF.md: Current state is {current.count(chr(10))} lines (limit "
+                          f"{CURRENT_STATE_LINES}); move history to the session log")
 
         # Ghana-pāṭha Reciprocal Check: Next steps must not be already completed
         next_steps, ns_offset = section(text, "Next steps")
@@ -235,12 +235,15 @@ def main():
                               f"but is already marked completed [x] in ROADMAP.md")
 
         # Pramāṇa Validation: 'What works' items must carry an explicit Pramāṇa tag
-        what_works, ww_offset = section(text, "What works")
-        for line in what_works.splitlines():
+        # HANDOFF.md writes it as a bold label inside Current state; a "## What works" heading works too.
+        m = re.search(r"^(?:## |\*\*)What works\b.*?(?=^## |^\*\*|\Z)", text, flags=re.M | re.S)
+        if not m:
+            warnings.append("docs/HANDOFF.md: no 'What works' list, so its claims were not checked for a Pramāṇa tag")
+        for line in (m.group(0) if m else "").splitlines():
             if line.strip().startswith("- "):
                 if not PRAMANA_RE.search(line) and "{{" not in line:
-                    warnings.append(f"docs/HANDOFF.md: 'What works' claim lacks explicit Pramāṇa tag "
-                                    f"([OBSERVED], [DEDUCED], [CONTRACT], [HYPOTHESIS], [UNTESTED]): {line.strip()[:60]}")
+                    errors.append(f"docs/HANDOFF.md: 'What works' claim lacks explicit Pramāṇa tag "
+                                  f"([OBSERVED], [DEDUCED], [CONTRACT], [HYPOTHESIS], [UNTESTED]): {line.strip()[:60]}")
 
     # 8. Ghana-pāṭha Reciprocal Invariant Citation Check
     if invariants_path in texts:

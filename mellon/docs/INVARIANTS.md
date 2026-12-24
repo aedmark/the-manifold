@@ -42,9 +42,9 @@ Identifiers: `INV-NNN`. Permanent and immutable.
 
 ---
 
-## INV-005: Mithril Boundary Preservation (The 80-Line Watchfire)
+## INV-005: Mithril Boundary Preservation (The 100-Line Watchfire)
 - **Axiom:** Current state memory must fit within a single cognitive screen:
-  - "Current state" in [`docs/HANDOFF.md`](HANDOFF.md) shall not exceed **80 lines**.
+  - "Current state" in [`docs/HANDOFF.md`](HANDOFF.md) shall not exceed **100 lines**.
   - Active session log shall not exceed **10 sessions**.
 - **Rationale:** bloated handoff files dilute context windows and bury what the next traveler needs to see first.
 - **Enforcement:** Line count and session count checks in `tools/check_mellon.py`.

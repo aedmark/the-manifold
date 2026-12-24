@@ -37,7 +37,7 @@ Every agent session follows five invariant stages:
      - `[HYPOTHESIS]`: temporary conjecture awaiting empirical proof.
      - `[UNTESTED]`: explicit boundary of what was *not* run.
 5. **Lighting the Watchfire (Handoff & Closure):**
-   - Rewrite the current state in [`docs/HANDOFF.md`](docs/HANDOFF.md) (staying under the 80-line Mithril limit, `INV-005`).
+   - Rewrite the current state in [`docs/HANDOFF.md`](docs/HANDOFF.md) (staying under the 100-line Mithril limit, `INV-005`).
    - Append the session entry to the session log.
    - Run `python3 tools/check_mellon.py` and ensure a clean exit.
    - When the session log reaches its 10-session limit or a roadmap phase closes, run an **Elven Sleep** consolidation pass (`INV-008`): fold repeated lessons into `AGENTS.md` or [`docs/DECISIONS.md`](docs/DECISIONS.md), archive finished phases to [`docs/archive/`](docs/archive/README.md), resolve held tensions (`T-NNN`) that no longer hold, and write one line on what the phase taught.
@@ -51,7 +51,7 @@ The standard-library Python checker [`tools/check_mellon.py`](tools/check_mellon
 - Black Speech / Lexical Firewall violations: em dashes (`—`) across prose (`INV-006`).
 - Invisible or bidirectional Unicode control characters.
 - Missing or malformed Proof Badges in current state claims (`INV-003`).
-- Watchfire handoffs exceeding the 80-line cap or harboring more than 10 sessions (`INV-005`).
+- Watchfire handoffs exceeding the 100-line cap or harboring more than 10 sessions (`INV-005`).
 
 ---
 
@@ -63,7 +63,7 @@ To prevent semantic drift across different model weights or sessions, adhere to 
 | :--- | :--- | :--- |
 | **Elder Runes** | Immutable, non-negotiable architectural invariants (`INV-001` - `INV-010`) | Configurable parameters, temporary preferences |
 | **The Red Book** | Append-only architectural guidance, conventions, and decision history | Ephemeral current status |
-| **Watchfire Log** | The rewritten, immediate present state (`docs/HANDOFF.md`, <= 80 lines) | Historical project log, changelog |
+| **Watchfire Log** | The rewritten, immediate present state (`docs/HANDOFF.md`, <= 100 lines) | Historical project log, changelog |
 | **Proof Badge** | Formally validated source of proof (`[OBSERVED]`, `[DEDUCED]`, etc., `INV-003`) | Unverified inference, hallucinated claim |
 | **Saruman's Voice** | Illegitimate projection of pre-trained model priors onto the repo (`INV-010`) | Verified `[CONTRACT]` or `[OBSERVED]` repository truth |
 | **Riddles in the Dark** | Recognized ambiguity or part-whole gap blocking sound execution (`INV-009`) | Silent assumption or blind guessing |
@@ -81,7 +81,7 @@ To prevent semantic drift across different model weights or sessions, adhere to 
 ---
 
 ### 4. Mithril Economy: Token and Line Bounds
-- **Watchfire Limit:** "Current state" in [`docs/HANDOFF.md`](docs/HANDOFF.md) is capped at **80 lines** (`INV-005`).
+- **Watchfire Limit:** "Current state" in [`docs/HANDOFF.md`](docs/HANDOFF.md) is capped at **100 lines** (`INV-005`).
 - **Log Limit:** The session log retains a maximum of **10 sessions**; older entries move to [`docs/archive/`](docs/archive/README.md).
 - **Mithril Conciseness:** Decision records in [`docs/DECISIONS.md`](docs/DECISIONS.md) must be concise and axiomatic, avoiding narrative fluff (`INV-008`).
 
