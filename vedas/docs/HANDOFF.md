@@ -12,7 +12,7 @@ Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECI
 
 ## Current state
 
-Last updated: 2026-12-31, session 4, on `main`: Added the word-density warning (`D-007`, P2-01) and support for resuming with any model.
+Last updated: 2026-12-31, session 4, on `main`: Added word-density and token-entropy warnings (`D-007`, `D-008`, P2-01, P2-04) and support for resuming with any model.
 
 **Session owner:** {{agent or tool}}, on `main`, since 2026-11-08. {{What is yours until the next handoff; delete this line when no session is live.}}
 
@@ -27,7 +27,7 @@ Vedas is initialized as an experimental fork of The Manifold. Core Śruti invari
 | Suite | Result | Pramāṇa |
 | :--- | :--- | :--- |
 | `python3 tools/check_vedas.py --template` | 0 errors, 0 warnings | `[OBSERVED]` |
-| Word-density warnings on scratch copies: quiet, louder, nagging, superseded, exit code (2026-12-31, script not kept) | as designed | `[OBSERVED]` |
+| Density and entropy warnings on scratch copies: every level, superseded, exit code (2026-12-31, script not kept) | 16/16 | `[OBSERVED]` |
 | `tools/local_model.py` against a fake server (test script not kept) | 8/8 | `[OBSERVED]` |
 | `tools/local_model.py` with real models, seven tasks, one run each, from the root Manifold | `gemma4:12b` 6/7 (one wrong list); `qwen4` 6/7 (one timeout) | `[OBSERVED]` |
 
@@ -40,6 +40,7 @@ Vedas is initialized as an experimental fork of The Manifold. Core Śruti invari
 
 **Not verified (`[UNTESTED]` boundaries):**
 - Performance under real multi-agent concurrent writes.
+- Token entropy on propositions people wrote carelessly; the padded trials were written by hand or by one local model.
 - `tools/local_model.py` on another machine, another Ollama version (tried on 0.40.23), or with a real cloud-hosted model.
 - Token economy benchmarks comparing raw word count vs Sūtra density across extended context windows.
 
@@ -63,11 +64,12 @@ None.
 
 **Contributor:** Gordon & Claude
 **Goal:** Warn about dense propositions, louder over time, and let any model resume from the documents.
-**Done:** P2-01
+**Done:** P2-01, P2-04
 **Changed:** `tools/check_vedas.py`; added `GEMINI.md` and handoff fields for the objective and the decisions in force.
-**Decisions:** D-007
+**Decisions:** D-007, D-008
 **Verified:** `tools/check_vedas.py --template` passed with 0 errors and 0 warnings; every warning level triggered on a scratch copy (`[OBSERVED]`).
 **Not verified:** `GEMINI.md` in Gemini CLI.
+**Problems / surprises:** Plain token entropy cannot see padding in short sentences; counting filler as one symbol can. A padded rule over 25 words is already caught by word count, so entropy matters for short ones.
 
 ### Session 3: 2026-12-23: Optional Local Models
 

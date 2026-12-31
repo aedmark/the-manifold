@@ -12,7 +12,7 @@ first, ten entries at most. `tools/check_docs.py` does not read this file, so it
 
 ## Current state
 
-_Last updated: 2026-12-31, session 2, on `main` after `f906ca3`._
+_Last updated: 2026-12-31, session 2, on `main` after `c52fc82`._
 
 **Session owner:** none.
 
@@ -23,10 +23,10 @@ the documents alone.
 
 **Where things stand:** The root template and its three editions (`vedas/`, `mellon/`, `totally/`) are complete and
 pass their checkers in template mode. The latest work (2026-12-31) lets any model resume from the documents and adds
-the word-density warning to the three editions. No work is in progress. The biggest gap is evidence: the comparison and
+the word-density warning to the three editions. Vedas also has a token-entropy warning. No work is in progress. The biggest gap is evidence: the comparison and
 benchmark items in the edition roadmaps have not been run.
 
-**Verified** (2026-12-31, on `f906ca3` plus this session's documentation changes, Linux)
+**Verified** (2026-12-31, on `c52fc82` plus the token-entropy change, Linux)
 
 | Command | Result |
 | --- | --- |
@@ -35,7 +35,7 @@ benchmark items in the edition roadmaps have not been run.
 | `python3 tools/check_mellon.py --template`, from `mellon/` | 0 errors, 0 warnings, 15 files |
 | `python3 tools/check_totally.py --template`, from `totally/` | 0 errors, 0 warnings, 15 files |
 | `cmp` of `tools/local_model.py` against each edition's copy | identical |
-| Word-density test on scratch copies, 9 cases in each of 3 editions (script not kept) | 27 of 27 |
+| Density and entropy test on scratch copies, 16 cases in each of 3 editions (script not kept) | 48 of 48 |
 | Resume from this file alone, one run each: `gemma4:12b`, `llama3.1:8b` | both named the right next step |
 
 **Not verified**
@@ -51,7 +51,7 @@ benchmark items in the edition roadmaps have not been run.
 - Each edition has its own roadmap, decisions, and handoff. IDs such as `P2-01` and `D-005` mean different things in
   different editions; name the edition when citing one.
 - `tools/local_model.py` exists in four identical copies. Change all four together. The word-density code is the same
-  in all three edition checkers.
+  in Mellon and Totally; Vedas adds token entropy (`D-008` in Vedas).
 - Word density counts only the `Proposition` line of a decision, and its age comes from the `Decisions:` lines in the
   session log. A decision missing from the log never gets louder.
 - The root checker warns about an over-long handoff; the edition checkers fail (`D-006` in each edition).
@@ -67,7 +67,6 @@ Later, from the edition roadmaps; the maintainer has not set an order:
 2. `P2-02` in each edition: cross-validation between `docs/INVARIANTS.md` and code.
 3. `P2-03` in each edition: check proof tags against test output.
 4. Phase 3 in each edition: benchmarks and comparisons.
-5. `P2-04` in Vedas: decide what token entropy should measure, then build it or drop it.
 
 ## Open questions for the maintainer
 
@@ -86,6 +85,7 @@ Later, from the edition roadmaps; the maintainer has not set an order:
   Antigravity reads `AGENTS.md` itself and treats a plain `@file` as a path, so the rules are not loaded twice.
 - **2026-12-31: Word density warns and never fails.** Maintainer's choice. The volume follows extra words times
   sessions survived; `D-007` in each edition has the details. The root checker has no such rule.
+- **2026-12-31: Token entropy lives in Vedas only.** The roadmap asked for it there. Mellon and Totally can take it later.
 - **2026-12-31: No memory MCP server.** It would hold a second copy of what the handoff, roadmap, and decisions
   already own, outside version control and the checker, and would add setup to a template that promises none.
   Switching between Claude, Codex, and Antigravity does not change this: all three read the same files, and a server
@@ -101,6 +101,7 @@ Later, from the edition roadmaps; the maintainer has not set an order:
 checkers warn when `AGENTS.md` passes 24,000 bytes; updated the READMEs, repository maps, and two field manuals. Added
 the word-density warning to the three editions (`P2-01`, `D-007`), and shortened `D-004` in Mellon and Totally to fit it.
 **Verified:** The commands in the table above, and the resume trial.
+**Update, same session:** Added token entropy to Vedas (`P2-04`, `D-008`), after the rest was pushed as `c52fc82`.
 **Problems / surprises:** Antigravity cuts off a rules file over 24,000 bytes. The largest here is under 17 KB.
 **Next session should start with:** Next step 1.
 

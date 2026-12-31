@@ -7,6 +7,7 @@ Format: newest release first.
 
 ## Unreleased
 
+- `tools/check_vedas.py` also warns when a decision's proposition is mostly filler or repetition, measured by token entropy, even under 25 words (`D-008`).
 - `tools/check_vedas.py` warns when a decision's proposition reaches 25 words. The warning gets louder the longer the wording survives, and never fails the check (`D-007`).
 - Made resuming work the same for any model: `GEMINI.md` points Gemini CLI at `AGENTS.md`, the handoff has fields for the current objective and the decisions in force, and `tools/check_vedas.py` warns when `AGENTS.md` passes 24,000 bytes, where Antigravity cuts it off.
 - Raised the handoff cap from 80 to 100 lines. `tools/check_vedas.py` now fails, where it only warned, on a longer current state, more than 10 logged sessions, or a `What works` bullet with no *Pramāṇa* tag, a check that never ran before (`D-006`).
