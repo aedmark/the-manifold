@@ -99,6 +99,12 @@ It warns, without failing, when a decision's proposition reaches 25 words or is 
 
 ---
 
+## Evidence
+
+Whether Vedas changes what a model does is `[HYPOTHESIS]`. The benchmark in [`dev/benchmarks/`](../dev/benchmarks/README.md) tests whether *Pramāṇa* tags cut false claims (`P3-02`) and whether this handoff keeps more facts over 20 sessions than the root's (`P3-01`). It is built and has not been run.
+
+---
+
 ## Lineage and Relationship to The Manifold
 
 ```

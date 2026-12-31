@@ -147,6 +147,12 @@ invariant, such as a limit that says 100 in the rule and 120 in the code. They r
 Rust, Java, C, C++, C#, Ruby, and shell. In Python, Node, Go, and Rust, they can also hold a file to standard-library
 imports. They can record a test run too, and fail when the handoff claims something that run did not show.
 
+## Does it work?
+
+Not measured yet. [`dev/benchmarks/`](dev/benchmarks/README.md) holds a benchmark that compares all four editions with a
+project that has no rules: 72 tasks and five 20-session chains, scored by code. It is built and has not been run. Until
+it is, choose an edition by taste; none has been shown to work better than another.
+
 ## Requirements
 
 Python 3, `git` for the clone, and any agent that can read and write files. No packages, no virtual environment, no

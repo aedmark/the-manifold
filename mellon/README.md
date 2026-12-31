@@ -92,6 +92,12 @@ python3 tools/check_mellon.py --template
 
 ---
 
+## Evidence
+
+Whether Mellon changes what a model does is `[HYPOTHESIS]`. The benchmark in [`dev/benchmarks/`](../dev/benchmarks/README.md) tests whether its rules cut silent guessing (`P3-02`) and whether the lore helps, hurts, or makes no difference (`P3-01`). It is built and has not been run.
+
+---
+
 ## Lineage
 
 ```

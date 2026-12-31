@@ -550,6 +550,7 @@ h3 { font-size: 1.2rem; }
     margin-bottom: 1rem;
 }
 .cheat-card h3 { margin-bottom: 0.8rem; font-size: 1rem; }
+.cheat-card a { color: var(--purple); }
 .copy-row {
     display: flex;
     justify-content: space-between;

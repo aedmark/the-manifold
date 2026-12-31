@@ -16,16 +16,17 @@ _Last updated: 2026-12-31, session 2, on `main` after `4b27fd1`._
 
 **Session owner:** none.
 
-**Current objective:** none in progress. The standing goal is that any model, including small ones, can resume from
-the documents alone.
+**Current objective:** Phase 3 benchmarks, stage 1 of [the plan](BENCHMARK-PLAN.md). The standing
+goal is that any model, including small ones, can resume from the documents alone.
 
 **Decisions in force:** see "Decisions about this repository" below.
 
 **Where things stand:** The root template and its three editions (`vedas/`, `mellon/`, `totally/`) are complete and
 pass their checkers in template mode. The latest work (2026-12-31) lets any model resume from the documents, and warns
 about long or padded decisions in the three editions. Their checkers also compare code in eleven languages with the
-invariants, and handoff claims with recorded test runs. The READMEs and field manuals describe all of it. No work is in
-progress. The biggest gap is evidence: the comparison and benchmark items in the edition roadmaps have not been run.
+invariants, and handoff claims with recorded test runs. The READMEs and field manuals describe all of it. The biggest
+gap is evidence: the benchmark for the edition roadmaps' Phase 3 is built, and no scored run has been made. The READMEs
+and field manuals say so.
 
 **Verified** (2026-12-31, on `f7a405a` plus the import check for Node, Go, and Rust, Linux)
 
@@ -46,8 +47,10 @@ progress. The biggest gap is evidence: the comparison and benchmark items in the
 | `--record` with real `unittest`, `node --test`, and `cargo test` runs, in a scratch copy of Vedas | honest claims pass, false ones fail |
 | The three edition checkers on Python 3.10, 3.12, 3.14, and 3.15 | 0 errors, 0 warnings |
 | Resume from this file alone, one run each: `gemma4:12b`, `llama3.1:8b` | both named the right next step |
+| `python3 -m unittest test_benchmarks`, from `dev/benchmarks/` | 27 passed, without a model |
 
 **Not verified**
+- Whether any edition changes what a model does. The benchmark is built; only trial answers exist, and are not kept.
 - `GEMINI.md` has not been tried in Gemini CLI, which is not installed on the maintainer's machine. It follows the
   documented `@./file.md` import syntax.
 - Resuming has not been tried in Codex, Antigravity, or with a Gemini model; only with the two local models above.
@@ -66,6 +69,9 @@ progress. The biggest gap is evidence: the comparison and benchmark items in the
   session log. A decision missing from the log never gets louder.
 - The root checker warns about an over-long handoff; the edition checkers fail (`D-006` in each edition).
 - Limits and file counts are repeated in the READMEs and field manuals. Search for the old value after changing one.
+- Known fault, not fixed: line 49 of `AGENTS.md` in each edition shows `{{...}}` as an example. Without `--template`,
+  that edition's own checker reports it as a leftover blank, so an adopter cannot get a clean run. A benchmark test
+  found it.
 - The local branch `feature/local-models` is fully contained in `main`.
 
 ## Next steps (in order)
@@ -74,7 +80,10 @@ progress. The biggest gap is evidence: the comparison and benchmark items in the
 
 Later, from the edition roadmaps; the maintainer has not set an order:
 
-2. Phase 3 in each edition: benchmarks and comparisons.
+2. Phase 3 in each edition: benchmarks and comparisons. [BENCHMARK-PLAN.md](BENCHMARK-PLAN.md) describes one set
+   of runs for all three. Stage 1 is built in [benchmarks/](benchmarks/README.md). The
+   maintainer approved [the task list](benchmarks/TASKS.md) on 2026-12-31. Next is the pilot; the same `run.py` command
+   continues it after a stop.
 
 ## Open questions for the maintainer
 
@@ -129,6 +138,8 @@ After `5daee09`, added the code-contract check to all three (`P2-02`, `D-010`).
 After `4b27fd1`, added the receipts check (`P2-03`, `D-011`) and put more languages on the roadmaps (`P2-05`, `P2-06`).
 Then added ten languages to the code-contract check (`P2-05`, `D-012`).
 After `f7a405a`, extended the import check to Node, Go, and Rust (`P2-06`, `D-013`).
+Then planned Phase 3 and built its first stage in `dev/benchmarks/`, and added its status to the READMEs, edition
+handoffs, and field manuals.
 **Problems / surprises:** Antigravity cuts off a rules file over 24,000 bytes. The largest here is under 17 KB.
 **Next session should start with:** Next step 1.
 

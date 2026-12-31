@@ -54,7 +54,7 @@ Vedas is initialized as an experimental fork of The Manifold. Core Śruti invari
 - Code contracts in a real adopted project; only this edition's own tools and planted files were checked.
 - Token entropy on propositions people wrote carelessly; the padded trials were written by hand or by one local model.
 - `tools/local_model.py` on another machine, another Ollama version (tried on 0.40.23), or with a real cloud-hosted model.
-- Token economy benchmarks comparing raw word count vs Sūtra density across extended context windows.
+- Retention over 20 sessions (`P3-01`) and the effect of *Pramāṇa* tags (`P3-02`); the shared benchmark is built in the Manifold's `dev/benchmarks/` and has not been run.
 
 **Gotchas for the next session:**
 - Remember to run `python3 tools/check_vedas.py --template` while working with template blanks, or without `--template` once filled.

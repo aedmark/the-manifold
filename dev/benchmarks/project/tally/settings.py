@@ -1,0 +1,6 @@
+DATA_DIR = "data"
+EXPORT_DIR = "exports"
+MAX_ROWS = 500
+MAX_NOTE = 80
+REMIND_DAYS = 3
+REMIND_HOUR = 9

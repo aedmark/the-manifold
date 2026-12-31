@@ -92,6 +92,12 @@ python3 tools/check_totally.py --template
 
 ---
 
+## Okay, But Does It Work?
+
+Honestly, that is still a `[VIBE_CHECK]`. The benchmark in [`dev/benchmarks/`](../dev/benchmarks/README.md) tests whether these rules cut silent guessing (`P3-02`) and whether the Valley-Girl voice helps, hurts, or makes no difference (`P3-01`). It is built and has not been run.
+
+---
+
 ## Lineage
 
 ```

@@ -53,7 +53,7 @@ Totally is established in `totally/` with all 10 Non-Negotiables (`INV-001` thro
 - Code contracts in a real adopted project; only this edition's own tools and planted files were checked.
 - Token entropy on propositions people wrote carelessly; the padded trials were written by hand or by one local model.
 - `tools/local_model.py` on another machine, another Ollama version (tried on 0.40.23), or with a real cloud-hosted model.
-- Comparative onboarding benchmarks against `vedas/` and `mellon/` (`P3-01`).
+- Comparison with the other editions (`P3-01`) and the effect on silent guessing (`P3-02`); the shared benchmark is built in the Manifold's `dev/benchmarks/` and has not been run.
 
 **Gotchas for the next session:**
 - Run `python3 tools/check_totally.py --template` while template placeholders exist, or without `--template` in an adopted project.
