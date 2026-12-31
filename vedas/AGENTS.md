@@ -52,7 +52,7 @@ The standard-library Python checker [`tools/check_vedas.py`](tools/check_vedas.p
 - Invisible or bidirectional Unicode control characters.
 - Missing or malformed *Pramāṇa* tags in current state claims (`INV-003`).
 - Handoffs exceeding the 100-line cap or harboring more than 10 sessions (`INV-005`).
-- Code that contradicts [`docs/INVARIANTS.md`](docs/INVARIANTS.md) on cited IDs, marked constants, enforcement files, or allowed imports (`D-010`, `D-012`; imports in Python only). Mark code as [`docs/TESTING.md`](docs/TESTING.md) describes.
+- Code that contradicts [`docs/INVARIANTS.md`](docs/INVARIANTS.md) on cited IDs, marked constants, enforcement files, or allowed imports (`D-010`, `D-012`; imports in Python, Node, Go, and Rust, `D-013`). Mark code as [`docs/TESTING.md`](docs/TESTING.md) describes.
 - Claims in [`docs/HANDOFF.md`](docs/HANDOFF.md) that contradict the recorded run of the command they name (`INV-003`, `D-011`). Run tests with `python3 tools/check_vedas.py --record -- COMMAND`.
 
 It warns, without refusing, when a decision's proposition reaches 25 words or is mostly filler and repetition (`INV-008`, `D-007`, `D-008`). The warning gets louder each session the wording survives. Shorten the wording without changing its meaning; move detail to the decision's other fields or the documents that own it (`D-009`).

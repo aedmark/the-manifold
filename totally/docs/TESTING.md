@@ -38,7 +38,7 @@ python3 tools/check_totally.py
 | Code Unit Tests (`{{unit_cmd}}`) | `[SAW_IT_MYSELF]` | Deterministic functions match expected inputs and outputs. | Does not prove UI layout on real devices or concurrency under load. | `INV-007`, `INV-008` |
 | Type / Schema Check (`{{type_cmd}}`) | `[OBVIOUSLY]` | Static types and interfaces conform to declared contracts. | Does not prove absence of business-logic bugs. | `INV-002`, `INV-007` |
 
-### 3. Code Contracts (`D-010`, `D-012`)
+### 3. Code Contracts (`D-010`, `D-012`, `D-013`)
 
 The checker reads every file in Python, JavaScript, TypeScript, Go, Rust, Java, C, C++, C#, Ruby, and shell. It skips hidden folders, virtual environments, `node_modules`, `site-packages`, `vendor`, `target`, `dist`, `build`, and `.min.js` files, unless **Enforcement** names the file. It never runs the code.
 
@@ -47,9 +47,9 @@ The checker reads every file in Python, JavaScript, TypeScript, Go, Rust, Java, 
 | Cite it | `# INV-003` in a comment or Python docstring, or the language's own comment, such as `// INV-003` | Fails if that invariant is not defined |
 | Mark a limit | `CURRENT_STATE_LINES = 100  # INV-005` or `const MAX_LINES = 100; // INV-005`, on the same line | Fails if the axiom states numbers and `100` is not one of them |
 | Name an enforcer | The file's path in backticks under the invariant's **Enforcement** | Fails if the file is missing or cannot be read; warns if it never cites the invariant |
-| Forbid packages | "imports only" standard library modules, in the same **Enforcement** line | Fails if that file, or a local module it uses, imports anything else (Python 3.10 or newer); warns that a file in another language was not checked |
+| Forbid packages | "imports only" standard library modules, in the same **Enforcement** line | Fails if that file, or a local module it uses, imports anything else. Covers Python (3.10 or newer), JavaScript and TypeScript on Node, Go, and Rust; warns for other languages, and for an import it cannot trace |
 
-Write the number in the same form in both places: the checker does not match `10` with "ten", or `0.5` with "50%". To cite an invariant without comparing a number, put the comment on its own line. Imports made by name at run time, such as `importlib.import_module("x")`, are not seen.
+Write the number in the same form in both places: the checker does not match `10` with "ten", or `0.5` with "50%". To cite an invariant without comparing a number, put the comment on its own line. Imports made by name at run time, such as `importlib.import_module("x")` or `require(name)`, are not seen.
 
 Python is parsed; the other languages are scanned for comments. That leaves blind spots:
 
@@ -57,6 +57,12 @@ Python is parsed; the other languages are scanned for comments. That leaves blin
 - In a `.sh` file, `(#` and `[[ $x == *(#...` can be read as the start of a comment, which matters for zsh patterns.
 - Text between JSX tags is read as code, so `//` in it starts a comment.
 - A comment or string that never closes gets a warning naming the line, and that file is not checked.
+
+What counts as standard, and what the import check leaves out:
+
+- **Node:** the built-in modules, and anything written with `node:`. Path aliases (`@/x`, `#x`) and missing files warn. TypeScript's `import type` counts as an import.
+- **Go:** paths with no dot before the first slash, unless `go.mod` requires them. `import "C"` counts as outside. Other files of the same package are not followed, because no import names them.
+- **Rust:** `std`, `core`, `alloc`, `proc_macro`, and `test`, in the 2018 edition or later. When `Cargo.toml` lists a crate, `use`, `extern crate`, and paths such as `log::info!` all count. A `use` warns when the crate is not listed under that name, or when the file gives the same name to something else. Names inside `quote!` are read as real code, and test modules are included. Items that `crate::` finds in the crate root are not followed.
 
 ### 4. Receipts (`D-011`)
 

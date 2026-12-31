@@ -28,7 +28,8 @@ Enforces:
      - Code contracts (D-010, D-012): invariants cited in comments and docstrings exist; a constant whose line cites an
        invariant has a number that invariant states; files named under Enforcement exist and cite the invariant
        (warning). Python is parsed; the languages in LANGUAGES are scanned for comments.
-     - Python files named under Enforcement import only the standard library where the invariant says so.
+     - Python, Node, Go, and Rust files named under Enforcement import only the standard library where the invariant
+       says so (D-013).
      - Receipts (D-011): a claim in docs/HANDOFF.md that names a recorded command agrees with its last recorded run.
        Only --record runs anything.
      - No Em Dashes, Seriously (INV-006): zero em dashes across all prose.
@@ -36,6 +37,7 @@ Enforces:
 Standard library only (INV-001).
 """
 import ast
+import bisect
 import datetime
 import io
 import json
@@ -48,6 +50,7 @@ import sys
 import tokenize
 import warnings as python_warnings
 from collections import deque
+from functools import lru_cache
 from pathlib import Path
 
 # Resolve ROOT to the totally/ directory
@@ -128,6 +131,25 @@ SET_NUMBER_RE = re.compile(
     r"|^\s*(?P<key>[A-Za-z_$][\w$]*):(?!:)|^\s*#\s*define\s+(?P<macro>\w+)\s)"
     rf"\s*(?P<sign>-?)\s*(?P<number>{DIGITS})(?:[uUlLfFdDmMn]{{0,3}}|_?(?:[iu](?:8|16|32|64|128|size)|f32|f64))"
     r"(?:\s+as\s+const)?\s*[;,]?\s*$")
+# Imports (D-013). Python lists its own standard library. Node's modules are listed here; some need "node:" in front. In
+# Go, a standard package has no dot in the first part of its path. In Rust, the standard library is a few crates.
+NODE_SUFFIXES = (".js", ".mjs", ".cjs", ".jsx", ".ts", ".mts", ".cts", ".tsx")
+NODE_MODULE_RE = re.compile(r"node:.+|_(?:http|stream|tls)_\w+|" + "|".join("""
+    assert(/strict)? async_hooks buffer child_process cluster console constants crypto dgram diagnostics_channel
+    dns(/promises)? domain events fs(/promises)? https? http2 inspector(/promises)? module net os path(/posix|/win32)?
+    perf_hooks process punycode querystring readline(/promises)? repl stream(/consumers|/promises|/web)? string_decoder
+    sys timers(/promises)? tls trace_events tty url util(/types)? v8 vm wasi worker_threads zlib""".split()))
+NODE_IMPORT_RE = re.compile(r'(?<![.\w$])(?:(?:import|require)\s*\(\s*|(?:import|from)\s*)(?=")')
+ARGUMENT_END_RE = re.compile(r"\s*[),]")
+GO_IMPORT_RE = re.compile(r'(?:^|;)[ \t]*import\b\s*(?:\([^)]*\)|[\w.]*\s*")', flags=re.M)
+RUST_STANDARD = {"std", "core", "alloc", "proc_macro", "test"}
+RUST_USE_RE = re.compile(r"\buse\s+((?:::\s*)?[\w{][^;]*);")
+RUST_CRATE_RE = re.compile(r"\bextern\s+crate\s+(\w+)")
+RUST_MOD_RE = re.compile(r"\bmod\s+(\w+)\s*;")
+RUST_NAMED_RE = re.compile(r"\b(?:mod|enum|struct|trait|type|union)\s+(\w+)")
+RUST_CALLED_RE = re.compile(r"\b(?:fn|macro_rules!)\s+(\w+)")
+RUST_PATH_RE = re.compile(r"(?<![\w:.$])(?:::\s*)?([a-z_]\w*)\s*::")
+OUTSIDE, UNKNOWN = "outside", "unknown"
 CODE_PATH_RE = re.compile(r"`((?:[\w.-]+/)*[\w.-]+\.py|(?:[\w.-]+/)+[\w.-]+\.\w+)`")
 NUMBER_RE = re.compile(r"(?<![\w.])(?<![A-Za-z]-)\d+(?:,\d{3})*(?:\.\d+)?")
 
@@ -225,15 +247,18 @@ def invariant_contracts(text: str) -> dict:
     return contracts
 
 
-def code_files() -> list:
-    """Return every file under ROOT in a known language, leaving out hidden folders, virtual environments, and SKIP_DIRS."""
-    found = []
+def repository_files():
+    """Yield every file under ROOT, leaving out hidden folders, virtual environments, and SKIP_DIRS."""
     for folder, subfolders, names in os.walk(ROOT):
         subfolders[:] = sorted(d for d in subfolders if not d.startswith(".") and d not in SKIP_DIRS
                                and not os.path.exists(os.path.join(folder, d, "pyvenv.cfg")))
-        found += [Path(folder, n) for n in sorted(names)
-                  if (n.endswith(".py") or Path(n).suffix in LANGUAGES) and not n.endswith(".min.js")]
-    return found
+        yield from (Path(folder, n) for n in sorted(names))
+
+
+def code_files() -> list:
+    """Return every repository file in a known language."""
+    return [p for p in repository_files()
+            if (p.suffix == ".py" or p.suffix in LANGUAGES) and not p.name.endswith(".min.js")]
 
 
 def scan_comments(text: str, language: re.Pattern) -> tuple:
@@ -241,7 +266,7 @@ def scan_comments(text: str, language: re.Pattern) -> tuple:
 
     Raises SyntaxError when a comment, string, or template is never closed, since the rest cannot be trusted.
     """
-    code, comments, before, pos, templates = [], {}, "", 0, []
+    code, comments, before, pos, templates, line_at, counted = [], {}, "", 0, [], 1, 0
 
     def unclosed(at):
         return SyntaxError("never closed", ("", text.count("\n", 0, at) + 1, 0, ""))
@@ -292,8 +317,8 @@ def scan_comments(text: str, language: re.Pattern) -> tuple:
         else:
             code.append(re.sub(r"[^\n]", " ", found) if kind == "comment" else '"' + re.sub(r"[^\n]", " ", found[1:]))
             if kind == "comment":
-                first = text.count("\n", 0, start) + 1
-                for n, line in enumerate(found.split("\n"), first):
+                line_at, counted = line_at + text.count("\n", counted, start), start
+                for n, line in enumerate(found.split("\n"), line_at):
                     comments[n] = f"{comments.get(n, '')} {line}"
             else:
                 before = found[-1] if found.endswith(("${", "$(")) else '"'
@@ -362,30 +387,182 @@ def numeric_constants(tree: ast.AST) -> list:
     return found
 
 
+def python_imports(path: Path, home: Path):
+    """Yield (line, module, where it leads) for each import in a Python file; local modules are looked up in `home`."""
+    for node in ast.walk(parse_python(path)[0]):
+        if isinstance(node, ast.Import):
+            names = [a.name for a in node.names]
+        elif isinstance(node, ast.ImportFrom) and not node.level:
+            names = [node.module]
+        else:
+            continue
+        for name in {n.split(".")[0] for n in names}:
+            if name in sys.stdlib_module_names:
+                continue
+            if (home / f"{name}.py").is_file():
+                yield node.lineno, name, [home / f"{name}.py"]
+            elif (home / name).is_dir():
+                yield node.lineno, name, sorted((home / name).rglob("*.py"))
+            else:
+                yield node.lineno, name, OUTSIDE
+
+
+def node_imports(path: Path, text: str, code: str):
+    """Yield (position, module, where it leads) for each import, export, or require() that names a module in quotes."""
+    for m in NODE_IMPORT_RE.finditer(code):
+        start = m.end() + 1
+        if "(" in m.group() and not ARGUMENT_END_RE.match(code, start):  # worked out at run time
+            continue
+        name = text[start:text.find(text[start - 1], start)]
+        if text[start - 1] not in "\"'`" or text[start - 1] == "`" and "${" in name or NODE_MODULE_RE.fullmatch(name):
+            continue
+        leads = OUTSIDE
+        if name.startswith(("#", "@/", "~", "/")):  # an alias, whose meaning is in some tool's settings
+            leads = UNKNOWN
+        elif re.match(r"\.\.?(?:/|$)", name):
+            base = os.path.normpath(path.parent / name)
+            stem = re.sub(r"\.([mc]?)js$", r".\1ts", base)
+            files = [Path(f) for f in [base, stem, re.sub(r"\.js$", ".tsx", base)]
+                     + [base + end for end in (*NODE_SUFFIXES, ".d.ts", ".json")]
+                     + [os.path.join(base, "index" + end) for end in NODE_SUFFIXES] if os.path.isfile(f)]
+            if "node_modules" not in Path(os.path.relpath(base, ROOT)).parts:
+                leads = files[:1] if files and files[0].suffix in (*NODE_SUFFIXES, ".json") else UNKNOWN
+        yield start, name, leads
+
+
+@lru_cache(maxsize=None)
+def manifests(name: str) -> list:
+    """Return (folder, text) of every file called `name` in the repository."""
+    return [(p.parent, read(p)) for p in repository_files() if p.name == name]
+
+
+def go_imports(path: Path, text: str, code: str):
+    """Yield (position, package, where it leads) for each import in a Go file."""
+    modules, needed = {}, ""
+    for folder, settings in manifests("go.mod"):
+        m = re.search(r'^\s*module\s+"?([^\s"]+)', settings, flags=re.M)
+        if m:
+            modules[m.group(1)] = folder
+        if folder in path.parents:
+            needed = settings
+    for block in GO_IMPORT_RE.finditer(code):
+        for quote in re.finditer('"', block.group()):
+            start = block.start() + quote.end()
+            name = text[start:text.find(text[start - 1], start)]
+            inside = [m for m in modules if f"{name}/".startswith(f"{m}/")]
+            if inside or name.startswith("."):
+                module = max(inside, key=len, default="")
+                folder = modules[module] / name[len(module):].strip("/") if inside else path.parent / name
+                yield start, name, [f for f in sorted(folder.glob("*.go")) if not f.stem.endswith("_test")] or UNKNOWN
+            elif name == "C" or "." in name.split("/")[0] or re.search(
+                    rf"^\s*(?:require\s+|replace\s+)?{re.escape(name.split('/')[0])}(?:/\S*)?\s+(?:v\d|=>)", needed, flags=re.M):
+                yield start, name, OUTSIDE
+
+
+def cargo_names(settings: str) -> tuple:
+    """Return (names this Cargo.toml gives its own crate, names it gives its dependencies)."""
+    own, needed, table = set(), set(), ""
+    for line in settings.splitlines():
+        header = re.match(r"\s*\[+\s*(.+?)\s*\]+\s*(?:#|$)", line)
+        key = re.match(r"""\s*["']?([\w-]+)["']?\s*[.=]\s*(?:["']([\w-]+)["'])?""", line)
+        if header:
+            table = header.group(1)
+            m = re.search(r"dependencies\.[\"']?([\w-]+)[\"']?$", table)
+            if m and not table.startswith("workspace"):
+                needed.add(m.group(1))
+        elif key and table in ("package", "lib") and key.group(1) == "name" and key.group(2):
+            own.add(key.group(2))
+        elif key and table.endswith("dependencies") and not table.startswith("workspace"):
+            needed.add(key.group(1))
+    return {n.replace("-", "_") for n in own}, {n.replace("-", "_") for n in needed}
+
+
+def rust_paths(tree: str) -> list:
+    """Return ([each name in the path], the name it is used by) for every path in a `use`: a::{b, c as d} holds two."""
+    found, outer, path = [], [[]], []
+    for token in [*re.findall(r"\w+|[{},*]", tree), ","]:
+        if token == "{":
+            outer.append(path)
+        elif token not in ",}":
+            path = [*path, token]
+        else:
+            if path and path != outer[-1]:
+                names, alias = (path[:-2], path[-1]) if "as" in path else (path, "")
+                last = {"self": names[-2:][0], "*": names[0]}.get(names[-1], names[-1])
+                found.append((names, alias or last))
+            closed = token == "}" and len(outer) > 1 and outer.pop()
+            path = [] if closed is not False else list(outer[-1])
+    return found
+
+
+def rust_module(folder: Path, names: list) -> list:
+    """Return the file of the deepest module that `names` leads to from `folder`, as a list of one, or an empty list."""
+    found = []
+    for name in names:
+        files = [f for f in (folder / f"{name}.rs", folder / name / "mod.rs") if f.is_file()]
+        if not files:
+            break
+        found, folder = files[:1], folder / name
+    return found
+
+
+def rust_imports(path: Path, text: str, code: str):
+    """Yield (position, crate, where it leads) for each crate or module a Rust file names."""
+    crates, needed, root = {}, set(), path.parent
+    for folder, settings in manifests("Cargo.toml"):
+        own, dependencies = cargo_names(settings)
+        crates.update(dict.fromkeys(own, folder / "src"))
+        if own and folder in path.parents:
+            needed, root = own | dependencies, folder / "src"
+    code = code.replace("r#", "  ")
+    here = path.parent if path.stem in ("lib", "main", "mod") else path.parent / path.stem
+    uses = [(m.start(1), names, name) for m in RUST_USE_RE.finditer(code) for names, name in rust_paths(m.group(1))]
+    local = set(RUST_NAMED_RE.findall(code)) | {name for _, names, name in uses if name != names[0]}
+    called = set(RUST_CALLED_RE.findall(code))
+    rest = RUST_USE_RE.sub(lambda m: " " * len(m.group()), code)
+    crate_names = [(m.start(1), m.group(1)) for m in RUST_CRATE_RE.finditer(code)]
+    crate_names += [(m.start(1), m.group(1)) for m in RUST_PATH_RE.finditer(rest) if m.group(1) in needed - local]
+    for m in RUST_MOD_RE.finditer(code):
+        yield m.start(1), m.group(1), rust_module(here, [m.group(1)]) or UNKNOWN
+    for start, names, _ in uses:
+        first = names[0]
+        if first in ("crate", "self", "super"):
+            folder = {"crate": root, "self": here, "super": here.parent}[first]
+            yield start, first, rust_module(folder, names[1:])
+        elif first in local:  # the name can still mean the crate elsewhere in the file
+            if first in needed and first not in crates and first not in RUST_STANDARD:
+                yield start, first, UNKNOWN
+        elif not first[0].isupper() and not (len(names) == 1 and first in called):  # a type, or this file's own macro
+            crate_names.append((start, first))
+    for start, name in crate_names:
+        if name in crates:
+            yield start, name, [crates[name] / "lib.rs"] if (crates[name] / "lib.rs").is_file() else UNKNOWN
+        elif name not in RUST_STANDARD | {"self"}:
+            # Cargo builds only what Cargo.toml lists, but a listed package can have another name in the code.
+            yield start, name, OUTSIDE if name in needed or not needed else UNKNOWN
+
+
 def outside_imports(start: Path) -> list:
-    """Return (file, line, module) for each import outside the standard library, following modules beside the file."""
-    found, queue, seen = [], [start], set()
+    """Return (file, line, module, OUTSIDE or UNKNOWN) for imports beyond the standard library, following local modules."""
+    found, queue, seen = set(), [start], set()
     while queue:
         path = queue.pop()
-        if path in seen:
+        if path in seen or path.suffix == ".json":
             continue
         seen.add(path)
-        for node in ast.walk(parse_python(path)[0]):
-            if isinstance(node, ast.Import):
-                names = [a.name for a in node.names]
-            elif isinstance(node, ast.ImportFrom) and not node.level:
-                names = [node.module]
+        if path.suffix == ".py":
+            imports = python_imports(path, start.parent)
+        else:
+            text = path.read_text(encoding="utf-8", errors="replace")
+            reader = {".go": go_imports, ".rs": rust_imports}.get(path.suffix, node_imports)
+            ends = [m.start() for m in re.finditer("\n", text)]
+            imports = ((bisect.bisect_left(ends, position) + 1, name, leads) for position, name, leads
+                       in reader(path, text, scan_comments(text, LANGUAGES[path.suffix])[0]))
+        for line, name, leads in imports:
+            if leads in (OUTSIDE, UNKNOWN):
+                found.add((path, line, name, leads))
             else:
-                continue
-            for name in {n.split(".")[0] for n in names}:
-                if name in sys.stdlib_module_names:
-                    continue
-                if (start.parent / f"{name}.py").is_file():
-                    queue.append(start.parent / f"{name}.py")
-                elif (start.parent / name).is_dir():
-                    queue += sorted((start.parent / name).rglob("*.py"))
-                else:
-                    found.append((path, node.lineno, name))
+                queue += leads
     return sorted(found)
 
 
@@ -428,17 +605,22 @@ def check_code(place, contracts: dict):
                                 f"cites {inv}")
             if not re.search(r"\bimports? only\b.*\bstandard\b", contracts[inv][2], flags=re.S):
                 continue
-            if path.suffix != ".py":
-                warnings.append(f"{at(path, 1)}: imports not checked against {inv}; only Python imports can be")
+            if path.suffix not in (".py", ".go", ".rs", *NODE_SUFFIXES):
+                warnings.append(f"{at(path, 1)}: imports not checked against {inv}; only Python, Node, Go, and Rust "
+                                f"imports can be")
                 continue
-            if not hasattr(sys, "stdlib_module_names"):
+            if path.suffix == ".py" and not hasattr(sys, "stdlib_module_names"):
                 warnings.append(f"{at(path, 1)}: imports not checked against {inv}; that needs Python 3.10 or newer")
                 continue
             try:
-                for source, line, module in outside_imports(path):
-                    errors.append(f"{at(source, line)}: imports {module}, which is outside the standard library ({inv})")
+                for source, line, module, leads in outside_imports(path):
+                    if leads == OUTSIDE:
+                        errors.append(f"{at(source, line)}: imports {module}, which is outside the standard library ({inv})")
+                    else:
+                        warnings.append(f"{at(source, line)}: imports {module}, which cannot be followed to a file in "
+                                        f"this repository, so it is not checked against {inv}")
             except (SyntaxError, ValueError, RecursionError, OSError, tokenize.TokenError):
-                errors.append(f"{at(path, 1)}: imports not checked against {inv}; Python cannot read a module it uses")
+                errors.append(f"{at(path, 1)}: imports not checked against {inv}; a module it uses cannot be read")
 
 
 def counts(text: str) -> list:

@@ -114,7 +114,16 @@ Open questions: `Q-NNN` in strict ascending order.
 - **Proposition:** `tools/check_vedas.py` finds comments and marked constants outside Python with one pattern per language, never a parser.
 - **Alternatives:** Tree-sitter or Pygments, which break `INV-001`; each language's own compiler, which must be installed and may run project code; plain text search, which mistakes strings for comments.
 - **Rationale:** Citations and limits sit in comments and on single lines, so the checker only has to tell comments from strings. A table row per language keeps that small, and adding a language means adding a row.
-- **Consequence:** JavaScript, TypeScript, Go, Rust, Java, C, C++, C#, Ruby, and shell are read. A marked constant is found only when its line ends with a plain number given to a name. A file with an unclosed comment or string gets a warning and is not checked. Folders named `build`, `dist`, `target`, and `vendor` are skipped, for Python too. Imports are checked in Python only. Known blind spots are in [`TESTING.md`](TESTING.md).
+- **Consequence:** JavaScript, TypeScript, Go, Rust, Java, C, C++, C#, Ruby, and shell are read. A marked constant is found only when its line ends with a plain number given to a name. A file with an unclosed comment or string gets a warning and is not checked. Folders named `build`, `dist`, `target`, and `vendor` are skipped, for Python too. Imports were checked in Python only until `D-013`. Known blind spots are in [`TESTING.md`](TESTING.md).
+
+---
+
+## D-013: Imports Are Checked in Node, Go, and Rust Too
+- **Axiom Link:** [`INV-001`](INVARIANTS.md)
+- **Proposition:** Files bound to standard modules are checked in Node, Go, and Rust; an import that cannot be traced warns instead of passing.
+- **Alternatives:** Ask `node`, `go`, or `cargo` for the answer, which needs each one installed; read lock files, which list what a project installs and not what one file uses; treat every unknown name as a failure, which punishes path aliases.
+- **Rationale:** In these languages the import itself shows where it leads. Node has a fixed list of modules, Go keeps dots out of the first part of standard paths, and Rust's standard library is a few crates.
+- **Consequence:** Node's module list is written in the checker, so a new Node module fails until it is added, unless it is written with `node:`. Local files are followed, including other Go modules and crates in the repository. Java, C, C++, C#, Ruby, and shell imports are not checked, and naming such a file warns. Blind spots are in [`TESTING.md`](TESTING.md).
 
 ---
 

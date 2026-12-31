@@ -7,6 +7,7 @@ Format: newest release first.
 
 ## Unreleased
 
+- `tools/check_totally.py` checks imports in JavaScript, TypeScript, Go, and Rust files that an invariant limits to standard modules, and warns about an import it cannot trace (`D-013`).
 - `tools/check_totally.py` also checks cited invariants and marked limits in JavaScript, TypeScript, Go, Rust, Java, C, C++, C#, Ruby, and shell. It now skips folders named `build`, `dist`, `target`, and `vendor` (`D-012`).
 - `tools/check_totally.py --record -- COMMAND` runs a command and keeps a receipt in `docs/receipts.jsonl`. The checker fails when a claim in the handoff contradicts its receipt, and warns when an observed command has no receipt or an old one (`D-011`).
 - `INV-001` also names `tools/local_model.py`, so the checker fails if that script imports anything outside the standard library.

@@ -59,7 +59,7 @@ Vedas establishes an epistemic memory boundary around the disposable AI agent co
 
 4. **Vyākaraṇa (Verification Engine):**
    - File: [`../tools/check_vedas.py`](../tools/check_vedas.py)
-   - Scope: Python stdlib rule checker enforcing placeholder elimination, ID validity, reciprocal linking, lexical firewall (`INV-006`), Chandas bounds (`INV-005`), agreement between code and Śruti (`D-010`, `D-012`), and agreement between handoff claims and recorded runs (`D-011`).
+   - Scope: Python stdlib rule checker enforcing placeholder elimination, ID validity, reciprocal linking, lexical firewall (`INV-006`), Chandas bounds (`INV-005`), agreement between code and Śruti (`D-010`, `D-012`, `D-013`), and agreement between handoff claims and recorded runs (`D-011`).
 
 ---
 

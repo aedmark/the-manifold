@@ -27,7 +27,7 @@ about long or padded decisions in the three editions. Their checkers also compar
 invariants, and handoff claims with recorded test runs. The READMEs and field manuals describe all of it. No work is in
 progress. The biggest gap is evidence: the comparison and benchmark items in the edition roadmaps have not been run.
 
-**Verified** (2026-12-31, on `4b27fd1` plus the receipts check and the added languages, Linux)
+**Verified** (2026-12-31, on `f7a405a` plus the import check for Node, Go, and Rust, Linux)
 
 | Command | Result |
 | --- | --- |
@@ -40,6 +40,8 @@ progress. The biggest gap is evidence: the comparison and benchmark items in the
 | Code-contract test on scratch copies, 27 cases in each of 3 editions (script not kept) | 81 of 81 |
 | Added-language test on scratch copies, 414 cases in each of 3 editions (script not kept) | 1,242 of 1,242 |
 | Comment scanner against Pygments 2.21.1 on 2,760 installed source files | 173 of 127,096 comment lines differ |
+| Import test on scratch copies, 109 cases in each of 3 editions (script not kept) | 327 of 327 |
+| Import readers against Node's own parser (4,727 files) and `Cargo.toml` (418 crates) | no wrong outside import found |
 | Receipts test on scratch copies, 51 cases in each of 3 editions (script not kept) | 153 of 153 |
 | `--record` with real `unittest`, `node --test`, and `cargo test` runs, in a scratch copy of Vedas | honest claims pass, false ones fail |
 | The three edition checkers on Python 3.10, 3.12, 3.14, and 3.15 | 0 errors, 0 warnings |
@@ -72,9 +74,7 @@ progress. The biggest gap is evidence: the comparison and benchmark items in the
 
 Later, from the edition roadmaps; the maintainer has not set an order:
 
-2. `P2-06` in each edition: check imports in Node, Go, and Rust. It is the second half of the maintainer's request for
-   more languages; the split is the agent's proposal.
-3. Phase 3 in each edition: benchmarks and comparisons.
+2. Phase 3 in each edition: benchmarks and comparisons.
 
 ## Open questions for the maintainer
 
@@ -101,6 +101,8 @@ None.
   root checker still reads only documents, because the root has no `INVARIANTS.md`.
 - **2026-12-31: Other languages are scanned with patterns, never parsed.** This is `P2-05`; `D-012` in each edition has
   the details and blind spots. A parser would add a dependency.
+- **2026-12-31: Imports are checked in Node, Go, and Rust, and an untraceable one warns.** This is `P2-06`; `D-013` in
+  each edition has the details and blind spots.
 - **2026-12-31: The edition checkers compare handoff claims with recorded runs.** This is `P2-03`; `D-011` in each
   edition has the details. The root checker does not, because the root handoff form has no proof tags.
 - **2026-12-31: No memory MCP server.** It would hold a second copy of what the handoff, roadmap, and decisions
@@ -126,6 +128,7 @@ on the edition pages at phone width. After `934f745`, resolved `T-001` in all th
 After `5daee09`, added the code-contract check to all three (`P2-02`, `D-010`).
 After `4b27fd1`, added the receipts check (`P2-03`, `D-011`) and put more languages on the roadmaps (`P2-05`, `P2-06`).
 Then added ten languages to the code-contract check (`P2-05`, `D-012`).
+After `f7a405a`, extended the import check to Node, Go, and Rust (`P2-06`, `D-013`).
 **Problems / surprises:** Antigravity cuts off a rules file over 24,000 bytes. The largest here is under 17 KB.
 **Next session should start with:** Next step 1.
 

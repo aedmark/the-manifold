@@ -12,7 +12,7 @@ Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECI
 
 ## Current state
 
-Last updated: 2026-12-31, session 3, on `main`: Added word-density and token-entropy warnings (`D-007`, `D-008`, P2-01, P2-04) and support for resuming with any model. Resolved the brevity-against-onboarding tension (`D-009`). The checker now compares code with the invariants, in Python (`D-010`, P2-02) and ten more languages (`D-012`, P2-05), and claims here with recorded runs (`D-011`, P2-03).
+Last updated: 2026-12-31, session 3, on `main`: Added word-density and token-entropy warnings (`D-007`, `D-008`, P2-01, P2-04) and support for resuming with any model. Resolved the brevity-against-onboarding tension (`D-009`). The checker now compares code with the invariants, in Python (`D-010`, P2-02) and ten more languages (`D-012`, P2-05), with imports checked in Python, Node, Go, and Rust (`D-013`, P2-06), and claims here with recorded runs (`D-011`, P2-03).
 
 **Session owner:** {{agent or tool}}, on `main`, since 2026-11-08. {{What is yours until the next handoff; delete this line when no session is live.}}
 
@@ -31,6 +31,9 @@ Totally is established in `totally/` with all 10 Non-Negotiables (`INV-001` thro
 | Code contracts on scratch copies: each planted defect caught, each lookalike left alone, and the old checker missed every defect (2026-12-31, script not kept) | 27/27 | `[SAW_IT_MYSELF]` |
 | Ten more languages on scratch copies: each planted defect caught, each lookalike left alone, and the old checker missed every defect (2026-12-31, script not kept) | 414/414 | `[SAW_IT_MYSELF]` |
 | Comment lines in 2,760 installed source files, compared with Pygments 2.21.1 (2026-12-31, script not kept) | 173 of 127,096 lines differ; those read were Pygments' own errors or different labels (preprocessor lines, script headers), except one zsh pattern | `[SAW_IT_MYSELF]` |
+| Imports in Node, Go, and Rust on scratch copies: each planted defect caught, each lookalike left alone, and the old checker missed every outside import (2026-12-31, script not kept) | 109/109 | `[SAW_IT_MYSELF]` |
+| Imports found in 2,999 installed JavaScript files and 1,728 TypeScript files, compared with the parser inside Node 22 (2026-12-31, script not kept) | no difference | `[SAW_IT_MYSELF]` |
+| Outside crates reported in 5,010 files of 418 installed Rust crates, compared with each `Cargo.toml` (2026-12-31, script not kept) | none reported that is not listed; the 21 crates with a listed name not reported were read, and use it only as part of another path or as a renamed standard crate | `[SAW_IT_MYSELF]` |
 | Receipts on scratch copies: claims, honest failures, seven test tools' output, and `--record` itself (2026-12-31, script not kept) | 51/51 | `[SAW_IT_MYSELF]` |
 | `tools/check_totally.py --template` on Python 3.10, 3.12, 3.14, and 3.15 | 0 errors, 0 warnings | `[SAW_IT_MYSELF]` |
 | `tools/local_model.py` against a fake server (test script not kept) | 8/8 | `[SAW_IT_MYSELF]` |
@@ -46,6 +49,7 @@ Totally is established in `totally/` with all 10 Non-Negotiables (`INV-001` thro
 - Live multi-agent concurrent writes to the same repository branch.
 - Receipts from pytest, Jest, Maven, or Go; `unittest`, `node --test`, and `cargo test` were recorded for real, the first two failing on purpose.
 - Go, Java, Ruby, C#, and JSX beyond the planted cases: 1, 4, 14, 16, and 1 installed files were available to compare.
+- Go imports beyond planted cases; no Go projects or tools were available.
 - Code contracts in a real adopted project; only this edition's own tools and planted files were checked.
 - Token entropy on propositions people wrote carelessly; the padded trials were written by hand or by one local model.
 - `tools/local_model.py` on another machine, another Ollama version (tried on 0.40.23), or with a real cloud-hosted model.
@@ -57,7 +61,8 @@ Totally is established in `totally/` with all 10 Non-Negotiables (`INV-001` thro
 
 ## Next steps (in order)
 
-1. P2-06: Extend the import check to Node, Go, and Rust
+1. P3-01: Benchmark onboarding clarity and rule compliance against `vedas/` and `mellon/`
+2. P3-02: Measure the reduction in silent guessing and prior projection
 
 ## Open questions for maintainers
 
@@ -71,9 +76,9 @@ None.
 
 **Contributor:** Gordon & Claude
 **Goal:** Warn about dense propositions, louder over time, and let any model resume from the documents.
-**Done:** P2-01, P2-02, P2-03, P2-04, P2-05
+**Done:** P2-01, P2-02, P2-03, P2-04, P2-05, P2-06
 **Changed:** `tools/check_totally.py`; added `GEMINI.md` and handoff fields for the objective and the decisions in force.
-**Decisions:** D-007, D-008, D-009, D-010, D-011, D-012
+**Decisions:** D-007, D-008, D-009, D-010, D-011, D-012, D-013
 **Verified:** `tools/check_totally.py --template` passed with 0 errors and 0 warnings; every warning level triggered on a scratch copy (`[SAW_IT_MYSELF]`).
 **Not verified:** `GEMINI.md` in Gemini CLI.
 
