@@ -260,13 +260,13 @@ Next task ....... <span class="t-cyan">P3-02</span>
                         <article class="vedanga-card">
                             <span class="vedanga-tag">CHANDAS: METRICAL BOUNDS</span>
                             <h3>Token & Line Economy (INV-005)</h3>
-                            <p>Imposes strict structural bounds. Session handoffs are strictly capped at 100 lines, and core architectural propositions (Sūtras) must not exceed 25 words. Brevity preserves cognitive bandwidth.</p>
+                            <p>Imposes strict structural bounds. Session handoffs are strictly capped at 100 lines, and decision propositions (Sūtras) should stay under 25 words. The handoff cap fails the check; a long or padded Sūtra draws a warning that gets louder each session it survives.</p>
                         </article>
 
                         <article class="vedanga-card">
                             <span class="vedanga-tag">VYĀKARAṆA: FORMAL GRAMMAR</span>
                             <h3>Contract & Schema Linters</h3>
-                            <p>Mechanically guarantees repository integrity through <code>tools/check_vedas.py</code>. Validates invariant reciprocity, verifies cross-references, and blocks malformed handoffs before commit.</p>
+                            <p>Mechanically guarantees repository integrity through <code>tools/check_vedas.py</code>. Validates invariant reciprocity, verifies cross-references, and refuses malformed handoffs.</p>
                         </article>
 
                         <article class="vedanga-card">
@@ -723,7 +723,7 @@ Next task ....... <span class="t-cyan">P3-02</span>
                             <p>Sūtras compress complex architectural laws into dense, memorable propositions:</p>
                             <ul>
                                 <li><strong>Brevity:</strong> Under 25 words per Sūtra.</li>
-                                <li><strong>Clarity:</strong> Zero ambiguous adjectives, zero fluff.</li>
+                                <li><strong>Clarity:</strong> Zero ambiguous adjectives, zero fluff. The checker scores filler and repetition by token entropy.</li>
                                 <li><strong>Completeness:</strong> Unconditionally true within its domain.</li>
                                 <li><strong>Consolidation:</strong> When the session log reaches 10 sessions or a roadmap phase closes, repeated lessons are consolidated into Sūtras inside <code>AGENTS.md</code> or <code>docs/DECISIONS.md</code>.</li>
                             </ul>
@@ -801,20 +801,30 @@ Next task ....... <span class="t-cyan">P3-02</span>
                     </div>
                     <p class="lede">Documentation rules that rely solely on human or agent discipline inevitably decay. Vedas provides a zero-dependency Python script that validates repository health in milliseconds.</p>
 
-                    <div class="terminal" aria-label="Ghana-patha checker command and output specimen">
-                        <div class="terminal-bar"><span>GHANA_PATHA_LINTER.SH</span><span>SPECIMEN</span></div>
+                    <div class="terminal" aria-label="Ghana-patha checker command and output">
+                        <div class="terminal-bar"><span>GHANA_PATHA_LINTER.SH</span><span>ACTUAL OUTPUT</span></div>
                         <div class="terminal-body">
 <pre><span class="t-prompt">$</span> <span class="t-cmd">python3 tools/check_vedas.py --template</span>
-<span class="t-dim">Checking file existence ............................</span> <span class="t-ok">OK (15 files)</span>
-<span class="t-dim">Checking line caps (HANDOFF &lt;= 100 lines) .........</span> <span class="t-ok">OK</span>
-<span class="t-dim">Checking Lexical Firewall (INV-006: zero em dashes) .</span> <span class="t-ok">OK (0 violations)</span>
-<span class="t-dim">Checking Ghana-patha invariant reciprocity .........</span> <span class="t-ok">OK (10/10 reciprocal)</span>
-<span class="t-dim">Checking roadmap task IDs and changelog sync .......</span> <span class="t-ok">OK</span>
-
 <span class="t-ok">0 error(s), 0 warning(s) in 15 file(s)</span>
 <span class="t-prompt">$</span> <span class="t-cursor" aria-hidden="true"></span></pre>
                         </div>
-                        <div class="terminal-foot"><span>VERIFICATION TIME</span><span>0.042s / ZERO DEPENDENCIES</span></div>
+                        <div class="terminal-foot"><span>VERIFICATION TIME</span><span>&lt; 0.05s / ZERO DEPENDENCIES</span></div>
+                    </div>
+
+                    <div class="terminal" aria-label="Illustrative padded decision and its warning">
+                        <div class="terminal-bar"><span>PADDED_RULE.TXT</span><span>WHAT A PADDED SŪTRA EARNS</span></div>
+                        <div class="terminal-body">
+<pre><span class="t-prompt">$</span> <span class="t-cmd">python3 tools/check_vedas.py</span>
+<span class="t-warn">WARN  docs/DECISIONS.md:86: STILL DENSE: D-009's proposition is padded:
+      15 filler or repeated words, token entropy 0.36 (floor 0.72), and has
+      survived 5 session(s). At one read each, that is about 75 wasted words.
+      Rewrite it now:
+      "We should always try to make sure that there is
+      a test for it when we are able to do so."</span>
+<span class="t-ok">0 error(s), 1 warning(s) in 15 file(s)</span>
+<span class="t-warn">NAG   D-009 is STILL padded: 15 filler or repeated words, token entropy
+      0.36 (floor 0.72) after 5 sessions. Fix it before adding anything else.</span></pre>
+                        </div>
                     </div>
 
                     <div class="failure-grid" style="margin-top: 1.5rem;">
@@ -824,11 +834,15 @@ Next task ....... <span class="t-cyan">P3-02</span>
                         </article>
                         <article class="failure">
                             <h3>Lexical firewall check</h3>
-                            <p>Scans markdown, code, and comments to prevent typographical decay and punctuation drift (enforcing INV-006 zero em dash policy).</p>
+                            <p>Scans the prose of every contract, outside code, and refuses em dashes (<code>INV-006</code>).</p>
                         </article>
                         <article class="failure">
                             <h3>Metrical boundary check</h3>
                             <p>Enforces the 100-line cap on <code>HANDOFF.md</code>. If a handoff expands beyond bounds, the build fails, compelling immediate Sūtra consolidation.</p>
+                        </article>
+                        <article class="failure">
+                            <h3>Sūtra density check</h3>
+                            <p>Warns when a decision's proposition reaches 25 words, or when token entropy shows it is mostly filler and repetition. It never fails the run; it gets louder each session the wording survives (<code>D-007</code>, <code>D-008</code>).</p>
                         </article>
                     </div>
                 </div>
@@ -881,10 +895,10 @@ Next task ....... <span class="t-cyan">P3-02</span>
 
                     <div class="cheat-card">
                         <h3>Adopting Vedas in an Existing Repository</h3>
-                        <p>To initialize Vedas in your project, copy the template files into your repository root:</p>
+                        <p>To initialize Vedas in your project, copy the template files into your repository root. The checker reports links to files you did not copy; without <code>--template</code>, it also lists the blanks to fill.</p>
                         <div class="copy-row">
-                            <code>cp -r vedas/docs . &amp;&amp; cp vedas/tools/*.py tools/ &amp;&amp; cp vedas/AGENTS.md .</code>
-                            <button class="btn small copy-btn" data-copy="cp -r vedas/docs . &amp;&amp; cp vedas/tools/*.py tools/ &amp;&amp; cp vedas/AGENTS.md .">COPY</button>
+                            <code>cp -r vedas/docs . &amp;&amp; cp -r vedas/tools . &amp;&amp; cp vedas/AGENTS.md vedas/CLAUDE.md vedas/GEMINI.md vedas/ROADMAP.md .</code>
+                            <button class="btn small copy-btn" data-copy="cp -r vedas/docs . &amp;&amp; cp -r vedas/tools . &amp;&amp; cp vedas/AGENTS.md vedas/CLAUDE.md vedas/GEMINI.md vedas/ROADMAP.md .">COPY</button>
                         </div>
                         <div class="copy-row">
                             <code>python3 tools/check_vedas.py --template</code>

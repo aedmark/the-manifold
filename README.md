@@ -45,7 +45,7 @@ at its own speed.
 | [`README.md`](README.md) | Purpose, quick start, and the public entry points | Onboarding or the public entry point changes |
 | [`ROADMAP.md`](ROADMAP.md) | Planned, active, finished, and dropped work with stable IDs | Planned status or scope changes |
 | [`docs/README.md`](docs/README.md) | Which document owns each kind of information, and update triggers | The documentation set changes |
-| [`docs/HANDOFF.md`](docs/HANDOFF.md) | Current state, live session owner, what is unverified, next steps, the last ten sessions | Work pauses or current state changes materially |
+| [`docs/HANDOFF.md`](docs/HANDOFF.md) | Current objective, decisions in force, current state, live session owner, what is unverified, next steps, the last ten sessions | Work pauses or current state changes materially |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | System shape, interfaces, invariants, boundaries, failure modes | Components, interfaces, data flow, or invariants change |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Accepted choices, alternatives, consequences, held tensions, and open questions | A consequential choice is accepted, reversed, or answered |
 | [`docs/TESTING.md`](docs/TESTING.md) | Commands, proof boundaries, limitations, and pitfalls | A suite, command, requirement, or limitation changes |
@@ -53,11 +53,12 @@ at its own speed.
 | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) | The workflow shared by human and automated contributors | The contribution workflow changes |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | User-visible changes | A user-visible change lands or a release is cut |
 | [`docs/archive/`](docs/archive/README.md) | Historical session logs and finished roadmap phases | Live documents exceed their useful size |
-| [`tools/check_docs.py`](tools/check_docs.py) | Placeholders, IDs, cross-references, links, duplicate sessions, handoff size, invisible characters | Documentation conventions change |
+| [`tools/check_docs.py`](tools/check_docs.py) | Placeholders, IDs, cross-references, links, duplicate sessions, handoff and `AGENTS.md` size, invisible characters | Documentation conventions change |
 | [`tools/local_model.py`](tools/local_model.py) | Optional: hands a small task to a local model | The local server or its interface changes |
 
-The template ships all thirteen documents, the Gemini pointer, and both tools so nothing is missing on day one. Delete what does not earn its upkeep,
-and remove its links and checker entries with it. A small, truthful set beats a comprehensive, abandoned one.
+The template ships all thirteen documents, the Gemini pointer, and both tools so nothing is missing on day one. Delete
+what does not earn its upkeep, and remove its links and checker entries with it. A small, truthful set beats a
+comprehensive, abandoned one.
 
 ## The checker
 
@@ -69,8 +70,8 @@ It uses only the Python standard library (`re`, `sys`, `pathlib`). It exits non-
 duplicate or misfiled roadmap ID, an invalid decision or tension number, a dangling `P-`/`D-`/`Q-`/`T-` reference, a
 duplicate session, a broken relative link, a path in the `AGENTS.md` repository map that does not exist, or an
 invisible or bidirectional control character in a document. It warns, without failing, when `AGENTS.md` has no
-repository map or passes 24,000 bytes, or when the handoff is missing its date, older than its newest session entry, over ten session entries,
-or over 100 lines of current state.
+repository map or passes 24,000 bytes, or when the handoff is missing its date, older than its newest session entry,
+over ten session entries, or over 100 lines of current state.
 
 A clean run is not proof that the prose is true. It is proof that the documents are internally consistent. Code
 correctness still belongs to tests, diffs, and the “Does not prove” column.
@@ -139,6 +140,9 @@ The field manual is [`index.html`](index.html). It is the current front door. Fo
 mandatory proof badges and reciprocal invariant checkers, see [`vedas/`](vedas/README.md) (classical Sanskrit
 epistemology), [`mellon/`](mellon/README.md) (the plain-English and Middle-earth edition), and [`totally/`](totally/README.md) (the
 approachable, zero-jargon Valley-Girl edition).
+
+All three editions also warn when a decision is too long or mostly filler. The warning never fails the check; it gets
+louder each session the wording survives.
 
 ## Requirements
 

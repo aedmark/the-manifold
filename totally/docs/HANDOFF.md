@@ -12,7 +12,7 @@ Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECI
 
 ## Current state
 
-Last updated: 2026-12-31, session 3, on `main`: Added the word-density warning (`D-007`, P2-01) and support for resuming with any model.
+Last updated: 2026-12-31, session 3, on `main`: Added word-density and token-entropy warnings (`D-007`, `D-008`, P2-01, P2-04) and support for resuming with any model.
 
 **Session owner:** {{agent or tool}}, on `main`, since 2026-11-08. {{What is yours until the next handoff; delete this line when no session is live.}}
 
@@ -27,7 +27,7 @@ Totally is established in `totally/` with all 10 Non-Negotiables (`INV-001` thro
 | Suite | Result | Receipt Tag |
 | :--- | :--- | :--- |
 | `python3 tools/check_totally.py --template` | 0 errors, 0 warnings | `[SAW_IT_MYSELF]` |
-| Word-density warnings on scratch copies: quiet, louder, nagging, superseded, exit code (2026-12-31, script not kept) | as designed | `[SAW_IT_MYSELF]` |
+| Density and entropy warnings on scratch copies: every level, superseded, exit code (2026-12-31, script not kept) | 16/16 | `[SAW_IT_MYSELF]` |
 | `tools/local_model.py` against a fake server (test script not kept) | 8/8 | `[SAW_IT_MYSELF]` |
 | `tools/local_model.py` with real models, seven tasks, one run each, from the root Manifold | `gemma4:12b` 6/7 (one wrong list); `qwen4` 6/7 (one timeout) | `[SAW_IT_MYSELF]` |
 
@@ -39,6 +39,7 @@ Totally is established in `totally/` with all 10 Non-Negotiables (`INV-001` thro
 
 **Not verified (`[NO_RECEIPTS]` boundaries):**
 - Live multi-agent concurrent writes to the same repository branch.
+- Token entropy on propositions people wrote carelessly; the padded trials were written by hand or by one local model.
 - `tools/local_model.py` on another machine, another Ollama version (tried on 0.40.23), or with a real cloud-hosted model.
 - Comparative onboarding benchmarks against `vedas/` and `mellon/` (`P3-01`).
 
@@ -62,9 +63,9 @@ None.
 
 **Contributor:** Gordon & Claude
 **Goal:** Warn about dense propositions, louder over time, and let any model resume from the documents.
-**Done:** P2-01
+**Done:** P2-01, P2-04
 **Changed:** `tools/check_totally.py`; added `GEMINI.md` and handoff fields for the objective and the decisions in force.
-**Decisions:** D-007
+**Decisions:** D-007, D-008
 **Verified:** `tools/check_totally.py --template` passed with 0 errors and 0 warnings; every warning level triggered on a scratch copy (`[SAW_IT_MYSELF]`).
 **Not verified:** `GEMINI.md` in Gemini CLI.
 

@@ -50,7 +50,7 @@ AGENTS_BYTES = 24_000
 WORD_LIMIT = 25
 LOUD_COST = 25
 NAG_COST = 75
-# Token entropy (D-008): 1.0 means every word is new and none is filler. Tight Vedas rules scored 0.73 or more, and
+# Token entropy (D-008): 1.0 means every word is new and none is filler. Tight rules scored 0.73 or more, and
 # hand-padded ones 0.53 or less (2026-12-31). Fewer than 8 words are too few to judge.
 ENTROPY_FLOOR = 0.72
 ENTROPY_MIN_WORDS = 8

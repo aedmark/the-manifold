@@ -12,7 +12,7 @@ first, ten entries at most. `tools/check_docs.py` does not read this file, so it
 
 ## Current state
 
-_Last updated: 2026-12-31, session 2, on `main` after `c52fc82`._
+_Last updated: 2026-12-31, session 2, on `main` after `bec4b58`._
 
 **Session owner:** none.
 
@@ -22,11 +22,11 @@ the documents alone.
 **Decisions in force:** see "Decisions about this repository" below.
 
 **Where things stand:** The root template and its three editions (`vedas/`, `mellon/`, `totally/`) are complete and
-pass their checkers in template mode. The latest work (2026-12-31) lets any model resume from the documents and adds
-the word-density warning to the three editions. Vedas also has a token-entropy warning. No work is in progress. The biggest gap is evidence: the comparison and
-benchmark items in the edition roadmaps have not been run.
+pass their checkers in template mode. The latest work (2026-12-31) lets any model resume from the documents, and warns
+about long or padded decisions in the three editions. The READMEs and field manuals describe both. No work is in
+progress. The biggest gap is evidence: the comparison and benchmark items in the edition roadmaps have not been run.
 
-**Verified** (2026-12-31, on `c52fc82` plus the token-entropy change, Linux)
+**Verified** (2026-12-31, on `bec4b58` plus the token-entropy port and page updates, Linux)
 
 | Command | Result |
 | --- | --- |
@@ -42,7 +42,8 @@ benchmark items in the edition roadmaps have not been run.
 - `GEMINI.md` has not been tried in Gemini CLI, which is not installed on the maintainer's machine. It follows the
   documented `@./file.md` import syntax.
 - Resuming has not been tried in Codex, Antigravity, or with a Gemini model; only with the two local models above.
-- The four field manuals (`index.html`) were not opened in a browser this session.
+- The four field manuals were checked in the desktop app's browser at 375 pixels and desktop widths, not on a real phone
+  or in other browsers.
 - No CI configuration exists in `.github/`; the checks run only when someone runs them.
 
 **Gotchas**
@@ -50,8 +51,8 @@ benchmark items in the edition roadmaps have not been run.
   errors.
 - Each edition has its own roadmap, decisions, and handoff. IDs such as `P2-01` and `D-005` mean different things in
   different editions; name the edition when citing one.
-- `tools/local_model.py` exists in four identical copies. Change all four together. The word-density code is the same
-  in Mellon and Totally; Vedas adds token entropy (`D-008` in Vedas).
+- `tools/local_model.py` exists in four identical copies. Change all four together. The word-density and
+  token-entropy code is identical in the three edition checkers. Change those together too.
 - Word density counts only the `Proposition` line of a decision, and its age comes from the `Decisions:` lines in the
   session log. A decision missing from the log never gets louder.
 - The root checker warns about an over-long handoff; the edition checkers fail (`D-006` in each edition).
@@ -85,11 +86,13 @@ Later, from the edition roadmaps; the maintainer has not set an order:
   Antigravity reads `AGENTS.md` itself and treats a plain `@file` as a path, so the rules are not loaded twice.
 - **2026-12-31: Word density warns and never fails.** Maintainer's choice. The volume follows extra words times
   sessions survived; `D-007` in each edition has the details. The root checker has no such rule.
-- **2026-12-31: Token entropy lives in Vedas only.** The roadmap asked for it there. Mellon and Totally can take it later.
+- **2026-12-31: Token entropy is in all three editions.** It started in Vedas; the maintainer asked for it in Mellon and
+  Totally. `D-008` in each edition has the details. The root checker stays without it.
 - **2026-12-31: No memory MCP server.** It would hold a second copy of what the handoff, roadmap, and decisions
   already own, outside version control and the checker, and would add setup to a template that promises none.
   Switching between Claude, Codex, and Antigravity does not change this: all three read the same files, and a server
-  would need setting up in each. Reconsider for a read-only view across several repositories, or for a client that cannot read files.
+  would need setting up in each. Reconsider for a read-only view across several repositories, or for a client that
+  cannot read files.
 
 ## Session log
 
@@ -101,7 +104,10 @@ Later, from the edition roadmaps; the maintainer has not set an order:
 checkers warn when `AGENTS.md` passes 24,000 bytes; updated the READMEs, repository maps, and two field manuals. Added
 the word-density warning to the three editions (`P2-01`, `D-007`), and shortened `D-004` in Mellon and Totally to fit it.
 **Verified:** The commands in the table above, and the resume trial.
-**Update, same session:** Added token entropy to Vedas (`P2-04`, `D-008`), after the rest was pushed as `c52fc82`.
+**Update, same session:** Added token entropy to Vedas (`P2-04`, `D-008`), after the rest was pushed as `c52fc82`. Then
+brought it to Mellon and Totally, and updated the READMEs, `TESTING.md` files, and all four field manuals. Fixed the
+Vedas copy command, which left out `ROADMAP.md` and the agent pointers, and sideways scrolling and squeezed step text
+on the edition pages at phone width.
 **Problems / surprises:** Antigravity cuts off a rules file over 24,000 bytes. The largest here is under 17 KB.
 **Next session should start with:** Next step 1.
 

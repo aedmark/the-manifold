@@ -46,6 +46,8 @@ Mellon keeps **100% of the formal mechanics** of Vedas and translates every conc
    - Next steps in `docs/HANDOFF.md` must resolve to active, uncompleted quests in `ROADMAP.md`.
    - Every claim in `What works` must carry an explicit Proof Badge.
    - Zero em dashes (`—`) across all prose.
+   - Warns, without failing, when a decision's proposition reaches 25 words or is mostly filler and repetition. The warning gets louder each session the wording survives (`D-007`, `D-008`).
+   - Warns when `AGENTS.md` passes 24,000 bytes, where Antigravity cuts it off.
 
 ---
 

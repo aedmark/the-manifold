@@ -32,7 +32,7 @@ python3 tools/check_vedas.py
 
 | Command / Suite | Pramāṇa Category | What It Proves (*Pratyakṣa*) | What It Does NOT Prove (*Anupalabdhi*) | Enforced Invariants |
 | :--- | :--- | :--- | :--- | :--- |
-| `python3 tools/check_vedas.py --template` | `[OBSERVED]` | Document structure conforms to syntax; links exist; IDs are valid. | Does not prove underlying codebase executes or satisfies runtime performance. | `INV-001`, `INV-002`, `INV-003`, `INV-004`, `INV-005`, `INV-006` |
+| `python3 tools/check_vedas.py --template` | `[OBSERVED]` | Document structure conforms to syntax; links exist; IDs are valid. Warnings mark long or padded propositions. | Does not prove underlying codebase executes or satisfies runtime performance, or that an unflagged proposition is well written. | `INV-001`, `INV-002`, `INV-003`, `INV-004`, `INV-005`, `INV-006` |
 | Code Unit Tests (`{{unit_cmd}}`) | `[OBSERVED]` | Deterministic functions match expected inputs and outputs. | Does not prove security against side-channel attacks or concurrent race conditions. | `INV-007`, `INV-008` |
 | Type Checking (`{{type_cmd}}`) | `[DEDUCED]` | Static AST types conform to declared signatures. | Does not prove absence of logical or architectural flaws. | `INV-002`, `INV-007` |
 

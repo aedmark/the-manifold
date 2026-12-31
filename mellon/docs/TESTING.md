@@ -34,7 +34,7 @@ python3 tools/check_mellon.py
 
 | Command / Suite | Proof Badge | What It Proves (`[OBSERVED]`) | What It Does NOT Prove (`[UNTESTED]`) | Enforced Elder Runes |
 | :--- | :--- | :--- | :--- | :--- |
-| `python3 tools/check_mellon.py --template` | `[OBSERVED]` | Document structure is valid; links resolve; IDs and Proof Badges match; zero em dashes. | Does not prove that application code compiles or passes runtime tests. | `INV-001` through `INV-010` |
+| `python3 tools/check_mellon.py --template` | `[OBSERVED]` | Document structure is valid; links resolve; IDs and Proof Badges match; zero em dashes. Warnings mark long or padded propositions. | Does not prove that application code compiles or passes runtime tests, or that an unflagged proposition is well written. | `INV-001` through `INV-010` |
 | Code Unit Tests (`{{unit_cmd}}`) | `[OBSERVED]` | Deterministic functions match expected inputs and outputs. | Does not prove UI layout on real devices or concurrency under load. | `INV-007`, `INV-008` |
 | Type / Schema Check (`{{type_cmd}}`) | `[DEDUCED]` | Static types and interfaces conform to declared contracts. | Does not prove absence of business-logic bugs. | `INV-002`, `INV-007` |
 

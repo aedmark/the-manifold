@@ -86,7 +86,7 @@
         state: {
             path: 'docs/HANDOFF.md',
             tag: 'STATE / REWRITE',
-            owns: 'What is true right now, what remains unverified, the next steps, and the last ten session entries.',
+            owns: 'The current objective, what is true right now, what remains unverified, the next steps, and the last ten session entries.',
             update: 'work pauses or the current state changes materially.',
             link: '#doc-handoff'
         },

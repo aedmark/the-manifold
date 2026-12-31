@@ -72,7 +72,7 @@ The **Elven Sleep** pattern distills episodic history into **Mithril Prose** (*l
 2. **Forging:** Each lesson is forged into a single proposition governed by four rules:
    - *Feather-Light (Brevity):* Under 25 words per rule.
    - *Clear as Elven-Glass (Clarity):* Explicit, declarative statements with zero hedging.
-   - *Zero Slag (Anti-Fluff):* Stripped of chat pleasantries and stock empathy clichés.
+   - *Zero Slag (Anti-Fluff):* Stripped of chat pleasantries and stock empathy clichés. In decisions, token entropy flags filler (`D-008`).
    - *Dragon-Proof (Verified):* Checked against the Elder Runes and the No-Black-Speech rule (`INV-006`).
 3. **Inscription:** Accepted propositions are inscribed into [`docs/DECISIONS.md`](DECISIONS.md) or [`docs/INVARIANTS.md`](INVARIANTS.md).
 

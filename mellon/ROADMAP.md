@@ -18,6 +18,7 @@ Status boxes: `[ ]` planned, `[~]` in progress, `[x]` finished, `[-]` dropped.
 - [x] P2-01: Add automated Mithril Prose word-density linter (<25 words per proposition) to `check_mellon.py`. Warns, never fails, and gets louder with extra words times sessions survived (`D-007`, 2026-12-31)
 - [ ] P2-02: Implement AST-level cross-validation between `docs/INVARIANTS.md` and codebase contracts
 - [ ] P2-03: Add automated Proof Badge validator comparing test runner receipts against `docs/HANDOFF.md` claims
+- [x] P2-04: Add token entropy to `check_mellon.py`, brought over from Vedas (`D-008`), requested by the maintainer. Floor 0.72, set from Vedas rules and five hand-padded ones. On text not used to set it: flagged 10 of 12 short and 9 of 14 long padded rules written by `gemma4:12b`, and none of 14 real propositions from Mellon and Totally (one run each, 2026-12-31)
 
 ## Phase 3: Fellowship Benchmarks
 

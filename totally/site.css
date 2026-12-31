@@ -164,6 +164,9 @@ samp {
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
 }
 .head-nav a {
     color: var(--ega-lgray);
@@ -577,7 +580,7 @@ h3 { font-size: 1.2rem; }
 .lineage-card p { margin: 0; font-size: 0.82rem; color: var(--muted); }
 
 @media (max-width: 960px) {
-    .sheet { grid-template-columns: 1fr; }
+    .sheet { grid-template-columns: minmax(0, 1fr); }
     .rail { display: none; }
     .tiers-grid { grid-template-columns: 1fr; }
     .quest-step { grid-template-columns: 2.5rem 1fr; }

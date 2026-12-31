@@ -73,6 +73,15 @@ Open questions: `Q-NNN` in strict ascending order.
 
 ---
 
+## D-008: Token Entropy Finds Padding
+- **Elder Rune Link:** [`INV-008`](INVARIANTS.md)
+- **Proposition:** `tools/check_mellon.py` scores each `Proposition` by token entropy, counting all filler words as one symbol, and warns below 0.72 of the maximum.
+- **Alternatives:** Word count alone; plain token entropy, which scored padded and tight rules alike.
+- **Rationale:** Word count misses short padded rules. One filler symbol lets padding and repetition both lower the score. The code and floor come from Vedas.
+- **Consequence:** English filler only; rules under 8 words are skipped. Volume and exit code follow `D-007`. Trial results are in P2-04.
+
+---
+
 ## Held tensions
 
 Two true claims that do not fit together yet (**Two Watchtowers**). Keep both visible with an owner and a review trigger so an agent does not silently flatten one side to make a clean edit. Delete the entry when a decision resolves it or the world changes.

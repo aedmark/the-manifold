@@ -34,7 +34,7 @@ python3 tools/check_totally.py
 
 | Command / Suite | Receipt Tag | What It Proves (`[SAW_IT_MYSELF]`) | What It Does NOT Prove (`[NO_RECEIPTS]`) | Enforced Invariants |
 | :--- | :--- | :--- | :--- | :--- |
-| `python3 tools/check_totally.py --template` | `[SAW_IT_MYSELF]` | Document structure is valid; links resolve; IDs and Receipt Tags match; zero em dashes. | Does not prove that application code compiles or passes runtime tests. | `INV-001` through `INV-010` |
+| `python3 tools/check_totally.py --template` | `[SAW_IT_MYSELF]` | Document structure is valid; links resolve; IDs and Receipt Tags match; zero em dashes. Warnings mark long or padded propositions. | Does not prove that application code compiles or passes runtime tests, or that an unflagged proposition is well written. | `INV-001` through `INV-010` |
 | Code Unit Tests (`{{unit_cmd}}`) | `[SAW_IT_MYSELF]` | Deterministic functions match expected inputs and outputs. | Does not prove UI layout on real devices or concurrency under load. | `INV-007`, `INV-008` |
 | Type / Schema Check (`{{type_cmd}}`) | `[OBVIOUSLY]` | Static types and interfaces conform to declared contracts. | Does not prove absence of business-logic bugs. | `INV-002`, `INV-007` |
 

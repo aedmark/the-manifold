@@ -623,7 +623,7 @@
                                 <li><strong>INV-005:</strong> Keep It Short (100-line Group Chat cap)</li>
                                 <li><strong>INV-006:</strong> No Em Dashes, Seriously (zero em dashes)</li>
                                 <li><strong>INV-007:</strong> Catch the Red Flag (negative proof grounding)</li>
-                                <li><strong>INV-008:</strong> Keep It Tight (under 25 words per rule)</li>
+                                <li><strong>INV-008:</strong> Keep It Tight (under 25 words per rule; decisions that run long or ramble get a warning)</li>
                                 <li><strong>INV-009:</strong> Ask First, Don't Guess (clarify upfront)</li>
                                 <li><strong>INV-010:</strong> Drop the Assumptions (no prior projection)</li>
                             </ul>
@@ -648,7 +648,7 @@
                         </div>
                         <span class="sec-ref">&sect; 7.0</span>
                     </div>
-                    <p class="lede">Prose guidelines without code enforcement are just wishes. The Vibe Linter turns the Non-Negotiables into a binary build gate.</p>
+                    <p class="lede">Prose guidelines without code enforcement are just wishes. The Vibe Linter fails the check when a contract breaks, and nags you, louder every session, about rules that ramble.</p>
 
                     <div class="terminal">
                         <pre>$ python3 tools/check_totally.py --template
@@ -667,6 +667,10 @@
                         <div class="hero-card">
                             <h3>Em Dash Firewall</h3>
                             <p>Scans all Markdown prose and rejects any em dashes (INV-006), keeping prose spoken, direct, and free of model ruts.</p>
+                        </div>
+                        <div class="hero-card">
+                            <h3>Rambling Detector</h3>
+                            <p>Warns when a decision's proposition hits 25 words, or when token entropy shows it is mostly filler and repeats. It never fails the check; it just gets louder until you fix it (<code>D-007</code>, <code>D-008</code>).</p>
                         </div>
                     </div>
                 </div>

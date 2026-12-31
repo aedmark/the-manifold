@@ -53,7 +53,7 @@ The standard-library Python checker [`tools/check_mellon.py`](tools/check_mellon
 - Missing or malformed Proof Badges in current state claims (`INV-003`).
 - Watchfire handoffs exceeding the 100-line cap or harboring more than 10 sessions (`INV-005`).
 
-It warns, without refusing, when a decision's proposition reaches 25 words (`INV-008`, `D-007`). The warning gets louder each session the wording survives. Shorten the wording without changing its meaning.
+It warns, without refusing, when a decision's proposition reaches 25 words or is mostly filler and repetition (`INV-008`, `D-007`, `D-008`). The warning gets louder each session the wording survives. Shorten the wording without changing its meaning.
 
 ---
 

@@ -844,12 +844,13 @@ h3 { font-size: 16px; font-weight: bold; }
 
 /* Responsive */
 @media (max-width: 900px) {
-    .sheet { grid-template-columns: 1fr; }
+    .sheet { grid-template-columns: minmax(0, 1fr); }
     .rail { display: none; }
-    .hero-grid { grid-template-columns: 1fr; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
     .speed-grid { grid-template-columns: 1fr; }
     .vedanga-grid { grid-template-columns: 1fr; }
     .nyaya-step { grid-template-columns: 2rem 1fr; }
+    .nyaya-step > :nth-child(3) { grid-column: 2; }
     .chapter-body { padding: 1.5rem 1rem; }
     .foot-inner { flex-direction: column; align-items: flex-start; gap: 1rem; }
 }

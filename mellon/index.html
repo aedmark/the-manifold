@@ -265,7 +265,7 @@ Next quest ...... <span class="t-cyan">P2-02</span>
                         <article class="vedanga-card">
                             <span class="vedanga-tag">03 / MITHRIL ECONOMY (FORMERLY CHANDAS)</span>
                             <h3>Light as a Feather, Hard as Dragon Scales</h3>
-                            <p>Enforces strict token and line bounds (<code>INV-005</code>, <code>INV-008</code>). The Watchfire handoff is capped at 100 lines, and architectural rules are forged in <b>Mithril Prose</b> (under 25 words, zero fluff).</p>
+                            <p>Enforces strict token and line bounds (<code>INV-005</code>, <code>INV-008</code>). The Watchfire handoff is capped at 100 lines, and architectural rules are forged in <b>Mithril Prose</b> (under 25 words, zero fluff). Long or padded rules draw a warning that gets louder each session they survive.</p>
                         </article>
 
                         <article class="vedanga-card">
@@ -650,15 +650,31 @@ Next quest ...... <span class="t-cyan">P2-02</span>
                         </div>
                         <span class="sec-ref">&sect; 7.0</span>
                     </div>
-                    <p class="lede"><code>tools/check_mellon.py</code> uses only the Python standard library (<code>re</code>, <code>sys</code>, <code>pathlib</code>) and verifies all 15 contracts in milliseconds.</p>
+                    <p class="lede"><code>tools/check_mellon.py</code> uses only the Python standard library (<code>math</code>, <code>re</code>, <code>sys</code>, <code>pathlib</code>) and verifies all 15 contracts in milliseconds. It refuses broken contracts, and warns about long or padded decisions (<code>D-007</code>, <code>D-008</code>).</p>
 
                     <div class="terminal" aria-label="Palantir linter command and output">
                         <div class="terminal-bar"><span>PALANTIR_LINTER.SH</span><span>ACTUAL OUTPUT</span></div>
                         <div class="terminal-body">
-<pre><span class="t-prompt">$</span> <span class="t-cmd">python3 mellon/tools/check_mellon.py --template</span>
+<pre><span class="t-prompt">$</span> <span class="t-cmd">python3 tools/check_mellon.py --template</span>
 <span class="t-ok">0 error(s), 0 warning(s) in 15 file(s)</span></pre>
                         </div>
                         <div class="terminal-foot"><span>VERIFICATION TIME</span><span>&lt; 0.05s / ZERO DEPENDENCIES</span></div>
+                    </div>
+
+                    <div class="terminal" aria-label="Illustrative padded decision and its warning">
+                        <div class="terminal-bar"><span>PADDED_RULE.TXT</span><span>WHAT A PADDED RULE EARNS</span></div>
+                        <div class="terminal-body">
+<pre><span class="t-prompt">$</span> <span class="t-cmd">python3 tools/check_mellon.py</span>
+<span class="t-warn">WARN  docs/DECISIONS.md:86: STILL DENSE: D-009's proposition is padded:
+      15 filler or repeated words, token entropy 0.36 (floor 0.72), and has
+      survived 5 session(s). At one read each, that is about 75 wasted words.
+      Rewrite it now:
+      "We should always try to make sure that there is
+      a test for it when we are able to do so."</span>
+<span class="t-ok">0 error(s), 1 warning(s) in 15 file(s)</span>
+<span class="t-warn">NAG   D-009 is STILL padded: 15 filler or repeated words, token entropy
+      0.36 (floor 0.72) after 5 sessions. Fix it before adding anything else.</span></pre>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -706,7 +722,7 @@ Next quest ...... <span class="t-cyan">P2-02</span>
 
                     <div class="cheat-card">
                         <h3>Adopting Mellon in an Existing Repository</h3>
-                        <p>Copy the Mellon files into your repository root and run the Palant&iacute;r linter:</p>
+                        <p>Copy the Mellon files into your repository root and run the Palant&iacute;r linter. The checker reports links to files you did not copy; without <code>--template</code>, it also lists the blanks to fill.</p>
                         <div class="copy-row">
                             <code>cp -r mellon/docs . &amp;&amp; cp -r mellon/tools . &amp;&amp; cp mellon/AGENTS.md mellon/CLAUDE.md mellon/GEMINI.md mellon/ROADMAP.md .</code>
                             <button class="btn small copy-btn" data-copy="cp -r mellon/docs . &amp;&amp; cp -r mellon/tools . &amp;&amp; cp mellon/AGENTS.md mellon/CLAUDE.md mellon/GEMINI.md mellon/ROADMAP.md .">COPY</button>

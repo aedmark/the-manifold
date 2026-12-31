@@ -21,11 +21,13 @@ Enforces:
        [OBSERVED], [DEDUCED], [CONTRACT], [HYPOTHESIS], or [UNTESTED].
      - Mithril bounds: <= 100 lines in Current state, <= 10 session logs.
      - Warns when AGENTS.md is large enough that some agents would cut it off.
-     - Warns on a decision's Proposition of 25 words or more, louder the longer it survives. Never fails for it.
+     - Warns on a decision's Proposition of 25 words or more, or one mostly made of filler and repetition (low token
+       entropy). Louder the longer it survives. Never fails for it.
      - No Black Speech (INV-006): zero em dashes across all prose.
 
-Standard library only (re, sys, pathlib).
+Standard library only (math, re, sys, pathlib).
 """
+import math
 import re
 import sys
 from pathlib import Path
@@ -45,10 +47,21 @@ LOG_LIMIT = 10
 CURRENT_STATE_LINES = 100
 # Antigravity cuts a rules file off at 24,000 bytes (antigravity.google/docs/rules, read 2026-12-31).
 AGENTS_BYTES = 24_000
-# Word density (INV-008). Cost is the words over the limit times the sessions they have survived.
+# Word density (INV-008). Cost is the wasted words times the sessions they have survived.
 WORD_LIMIT = 25
 LOUD_COST = 25
 NAG_COST = 75
+# Token entropy (D-008): 1.0 means every word is new and none is filler. Tight rules scored 0.73 or more, and
+# hand-padded ones 0.53 or less (2026-12-31). Fewer than 8 words are too few to judge.
+ENTROPY_FLOOR = 0.72
+ENTROPY_MIN_WORDS = 8
+TOKEN_RE = re.compile(r"`[^`]+`|[^\W_]+(?:[-'’][^\W_]+)*")
+FILLER = set("""
+    a about all also am an and any are as at be been being but by can could did do does each else for from had has have
+    having he her here him his how i if in into is it its just may me might more most must my of on one or our out over
+    shall she should so some such than that the their them then there these they this those to too up us very was we
+    were what when where which while who will with would you your
+""".split())
 
 ITEM_RE = re.compile(r"\bP(\d+)-(\d+)\b")
 DECISION_RE = re.compile(r"\bD-(\d{3})\b")
@@ -77,8 +90,25 @@ def section(text: str, heading: str) -> tuple:
     return (m.group(0), m.start()) if m else ("", 0)
 
 
+def token_entropy(wording: str) -> tuple:
+    """Return (share of the maximum entropy, filler or repeated words), counting all filler words as one symbol.
+
+    Plain token entropy cannot see padding in a short sentence, because nearly every word in it is unique.
+    """
+    tokens = [t.lower() for t in TOKEN_RE.findall(wording)]
+    if len(tokens) < ENTROPY_MIN_WORDS:
+        return 1.0, 0
+    counts = {}
+    for token in tokens:
+        symbol = "" if token in FILLER else token
+        counts[symbol] = counts.get(symbol, 0) + 1
+    total = len(tokens)
+    entropy = -sum(n / total * math.log2(n / total) for n in counts.values())
+    return entropy / math.log2(total), total - sum(symbol != "" for symbol in counts)
+
+
 def dense_propositions(text: str, logs: list) -> list:
-    """Return (cost, position, decision, words, extra words, sessions survived, wording) for each dense proposition.
+    """Return (cost, position, decision, problem, sessions survived, wording) for each long or padded proposition.
 
     A decision's age is the number of sessions logged after the one whose "Decisions:" line lists it, so nothing is
     stored between runs and running the check twice does not make a warning louder.
@@ -98,11 +128,18 @@ def dense_propositions(text: str, logs: list) -> list:
         m = re.search(r"^- \*\*Proposition:\*\*(.*?)(?=^- \*\*|^---|\Z)", entry.group(3), flags=re.M | re.S)
         wording = " ".join(m.group(1).split()) if m else ""
         words = len(wording.split())
-        if words < WORD_LIMIT or "{{" in wording:
+        share, waste = token_entropy(wording)
+        if "{{" in wording or (words < WORD_LIMIT and share >= ENTROPY_FLOOR):
             continue
-        decision, extra = entry.group(1), words - WORD_LIMIT + 1
+        decision, extra, problems = entry.group(1), 0, []
+        if words >= WORD_LIMIT:
+            extra = words - WORD_LIMIT + 1
+            problems.append(f"{words} words (keep it under {WORD_LIMIT})")
+        if share < ENTROPY_FLOOR:
+            extra = max(extra, waste)
+            problems.append(f"padded: {waste} filler or repeated words, token entropy {share:.2f} (floor {ENTROPY_FLOOR})")
         survived = sum(n > born[decision] for n in numbers) if decision in born else 0
-        found.append((extra * survived, entry.start(3) + m.start(), decision, words, extra, survived, wording))
+        found.append((extra * survived, entry.start(3) + m.start(), decision, " and ".join(problems), survived, wording))
     return sorted(found)
 
 
@@ -303,20 +340,20 @@ def main():
         for m in re.finditer(r"—", prose):
             errors.append(f"{where(path, prose, m.start())}: em dash detected in prose (INV-006 No Black Speech violation; use comma, semicolon, or parentheses)")
 
-    # 10. Word density: warns, never fails, and gets louder as the cost of re-reading grows (INV-008, D-007)
+    # 10. Word density: warns, never fails, and gets louder as the cost of re-reading grows (INV-008, D-007, D-008)
     nags = []
     if decisions_path in texts:
         logs = [t for p, t in texts.items() if p == handoff or p.parent.name == "archive"]
-        for cost, pos, decision, words, extra, survived, wording in dense_propositions(texts[decisions_path], logs):
+        for cost, pos, decision, problem, survived, wording in dense_propositions(texts[decisions_path], logs):
             place = where(decisions_path, texts[decisions_path], pos)
             if cost < LOUD_COST:
-                warnings.append(f"{place}: {decision}'s proposition is {words} words; keep it under {WORD_LIMIT}")
+                warnings.append(f"{place}: {decision}'s proposition is {problem}")
                 continue
-            message = (f"{place}: STILL DENSE: {decision}'s proposition is {words} words, {extra} too many, and has "
-                       f"survived {survived} session(s). At one read each, that is {cost} wasted words")
+            message = (f"{place}: STILL DENSE: {decision}'s proposition is {problem}, and has survived {survived} "
+                       f"session(s). At one read each, that is about {cost} wasted words")
             if cost >= NAG_COST:
                 message += f'. Rewrite it now:\n      "{wording}"'
-                nags.append(f"NAG   {decision} is STILL {words} words after {survived} sessions. Shorten it before "
+                nags.append(f"NAG   {decision} is STILL {problem} after {survived} sessions. Fix it before "
                             "adding anything else.")
             warnings.append(message)
 

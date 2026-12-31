@@ -72,7 +72,7 @@ The **Receipt Consolidation** pattern distills episodic history into tight, punc
 2. **Distill:** Each takeaway is distilled into a single proposition governed by four rules:
    - *Brevity:* Under 25 words per rule.
    - *Clarity:* Explicit, declarative statements with zero hedging.
-   - *Zero Fluff:* Stripped of chat pleasantries and conversational filler.
+   - *Zero Fluff:* Stripped of chat pleasantries and conversational filler. In decisions, token entropy flags filler (`D-008`).
    - *Verified:* Checked against the Non-Negotiables and the zero em dash rule (`INV-006`).
 3. **Inscribe:** Accepted rules are recorded in [`docs/DECISIONS.md`](DECISIONS.md) or [`docs/INVARIANTS.md`](INVARIANTS.md).
 
