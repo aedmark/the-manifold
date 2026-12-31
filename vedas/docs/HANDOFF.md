@@ -12,7 +12,7 @@ Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECI
 
 ## Current state
 
-Last updated: 2026-12-31, session 4, on `main`: Added word-density and token-entropy warnings (`D-007`, `D-008`, P2-01, P2-04) and support for resuming with any model.
+Last updated: 2026-12-31, session 4, on `main`: Added word-density and token-entropy warnings (`D-007`, `D-008`, P2-01, P2-04) and support for resuming with any model. Resolved the brevity-against-onboarding tension (`D-009`).
 
 **Session owner:** {{agent or tool}}, on `main`, since 2026-11-08. {{What is yours until the next handoff; delete this line when no session is live.}}
 
@@ -66,7 +66,7 @@ None.
 **Goal:** Warn about dense propositions, louder over time, and let any model resume from the documents.
 **Done:** P2-01, P2-04
 **Changed:** `tools/check_vedas.py`; added `GEMINI.md` and handoff fields for the objective and the decisions in force.
-**Decisions:** D-007, D-008
+**Decisions:** D-007, D-008, D-009
 **Verified:** `tools/check_vedas.py --template` passed with 0 errors and 0 warnings; every warning level triggered on a scratch copy (`[OBSERVED]`).
 **Not verified:** `GEMINI.md` in Gemini CLI.
 **Problems / surprises:** Plain token entropy cannot see padding in short sentences; counting filler as one symbol can. A padded rule over 25 words is already caught by word count, so entropy matters for short ones.

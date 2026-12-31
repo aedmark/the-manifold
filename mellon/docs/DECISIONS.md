@@ -69,7 +69,7 @@ Open questions: `Q-NNN` in strict ascending order.
 - **Proposition:** `tools/check_mellon.py` warns, and never fails, on a `Proposition` of 25 words or more; the warning grows with extra words times sessions survived.
 - **Alternatives:** Fail with exit 1; one fixed warning; a stored counter, which would grow with every run.
 - **Rationale:** The maintainer chose nagging over blocking (2026-12-31). Dense wording costs words on every read, so cost sets the volume.
-- **Consequence:** Rewording for length alone is not a reversal; git keeps the old text. `D-004` was shortened under this rule. `T-001`'s review trigger has fired, and the maintainer owns that review.
+- **Consequence:** Rewording for length alone is not a reversal; git keeps the old text. `D-004` was shortened under this rule. `D-009` settles how this limit fits with onboarding detail.
 
 ---
 
@@ -82,17 +82,20 @@ Open questions: `Q-NNN` in strict ascending order.
 
 ---
 
+## D-009: Brevity Binds the Proposition, Not the Explanation
+- **Elder Rune Link:** [`INV-008`](INVARIANTS.md), [`INV-009`](INVARIANTS.md)
+- **Proposition:** Keep each `Proposition` under 25 words; put needed detail in its other fields, `AGENTS.md`, or `ARCHITECTURE.md`. Never drop meaning to fit.
+- **Alternatives:** Apply the limit to every document, which leaves newcomers guessing; drop the limit, which costs words on every read; keep holding both claims as a tension.
+- **Rationale:** Resolves the held tension "Mithril Brevity vs. Self-Contained Onboarding" at the maintainer's request (2026-12-31). The claims govern different text: the density check reads only the `Proposition` line, and onboarding detail lives elsewhere.
+- **Consequence:** Split a rule that cannot fit; until then, accept the `D-007` warning. The other text keeps its own limits: 100 lines for the handoff (`INV-005`) and 24,000 bytes for `AGENTS.md`.
+
+---
+
 ## Held tensions
 
 Two true claims that do not fit together yet (**Two Watchtowers**). Keep both visible with an owner and a review trigger so an agent does not silently flatten one side to make a clean edit. Delete the entry when a decision resolves it or the world changes.
 
-### T-001: Mithril Brevity vs. Self-Contained Onboarding
-- **Owner:** Maintainer
-- **Claim A:** Propositions must stay feather-light (under 25 words) to protect the context window (`INV-008`).
-- **Claim B:** New contributors and agents need enough operational detail in `AGENTS.md` and `ARCHITECTURE.md` to work without guessing (`INV-009`).
-- **Why both hold:** Over-compression breeds Riddles in the Dark; verbose diaries overflow the 100-line Watchfire cap (`INV-005`).
-- **Cost of holding both:** Authors must pair concise Mithril propositions with structured tables and the Elvish Lexicon (`GLOSSARY.md`).
-- **Review trigger:** P2-01 (`check_mellon.py` Mithril Prose density linter implementation).
+None.
 
 ---
 

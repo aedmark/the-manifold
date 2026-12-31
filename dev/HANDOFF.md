@@ -12,7 +12,7 @@ first, ten entries at most. `tools/check_docs.py` does not read this file, so it
 
 ## Current state
 
-_Last updated: 2026-12-31, session 2, on `main` after `bec4b58`._
+_Last updated: 2026-12-31, session 2, on `main` after `934f745`._
 
 **Session owner:** none.
 
@@ -26,7 +26,7 @@ pass their checkers in template mode. The latest work (2026-12-31) lets any mode
 about long or padded decisions in the three editions. The READMEs and field manuals describe both. No work is in
 progress. The biggest gap is evidence: the comparison and benchmark items in the edition roadmaps have not been run.
 
-**Verified** (2026-12-31, on `bec4b58` plus the token-entropy port and page updates, Linux)
+**Verified** (2026-12-31, on `934f745` plus the `T-001` resolution, Linux)
 
 | Command | Result |
 | --- | --- |
@@ -71,8 +71,7 @@ Later, from the edition roadmaps; the maintainer has not set an order:
 
 ## Open questions for the maintainer
 
-- `T-001` in each edition (brevity against self-contained onboarding) was due for review once the word-density check
-  existed. Keep holding it, or resolve it?
+None.
 
 ## Decisions about this repository
 
@@ -88,6 +87,8 @@ Later, from the edition roadmaps; the maintainer has not set an order:
   sessions survived; `D-007` in each edition has the details. The root checker has no such rule.
 - **2026-12-31: Token entropy is in all three editions.** It started in Vedas; the maintainer asked for it in Mellon and
   Totally. `D-008` in each edition has the details. The root checker stays without it.
+- **2026-12-31: Brevity covers propositions only.** This resolves `T-001` in all three editions, at the maintainer's
+  request. Detail that readers need goes elsewhere; `D-009` in each edition has the details.
 - **2026-12-31: No memory MCP server.** It would hold a second copy of what the handoff, roadmap, and decisions
   already own, outside version control and the checker, and would add setup to a template that promises none.
   Switching between Claude, Codex, and Antigravity does not change this: all three read the same files, and a server
@@ -107,7 +108,7 @@ the word-density warning to the three editions (`P2-01`, `D-007`), and shortened
 **Update, same session:** Added token entropy to Vedas (`P2-04`, `D-008`), after the rest was pushed as `c52fc82`. Then
 brought it to Mellon and Totally, and updated the READMEs, `TESTING.md` files, and all four field manuals. Fixed the
 Vedas copy command, which left out `ROADMAP.md` and the agent pointers, and sideways scrolling and squeezed step text
-on the edition pages at phone width.
+on the edition pages at phone width. After `934f745`, resolved `T-001` in all three editions (`D-009`).
 **Problems / surprises:** Antigravity cuts off a rules file over 24,000 bytes. The largest here is under 17 KB.
 **Next session should start with:** Next step 1.
 
