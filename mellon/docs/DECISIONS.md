@@ -91,6 +91,15 @@ Open questions: `Q-NNN` in strict ascending order.
 
 ---
 
+## D-010: Code Is Checked Against the Invariants
+- **Elder Rune Link:** [`INV-001`](INVARIANTS.md), [`INV-004`](INVARIANTS.md)
+- **Proposition:** `tools/check_mellon.py` parses Python with `ast` and fails when code contradicts `docs/INVARIANTS.md` on cited IDs, marked constants, enforcement files, or allowed imports.
+- **Alternatives:** A machine-readable contract block in `INVARIANTS.md`, which would mean editing protected text; plain text search, which cannot tell a citation from an invoice number; a parser for each language, which breaks `INV-001`.
+- **Rationale:** `INVARIANTS.md` named this checker as the enforcer of rules its code never cited, and nothing compared the limits in the code with the limits in the rules. A comment on the constant ties the two together.
+- **Consequence:** Python only; other languages get an existence check for files named under **Enforcement**. A constant passes if its number appears anywhere in the axiom, so swapping two limits of one invariant is missed. Agreement on names and numbers does not prove the code behaves as the axiom says. The maintainer approved naming `tools/local_model.py` under `INV-001` (2026-12-31), so its imports are checked too; a project that deletes the script must also remove it there. How to mark code is in [`TESTING.md`](TESTING.md).
+
+---
+
 ## Held tensions
 
 Two true claims that do not fit together yet (**Two Watchtowers**). Keep both visible with an owner and a review trigger so an agent does not silently flatten one side to make a clean edit. Delete the entry when a decision resolves it or the world changes.

@@ -10,7 +10,7 @@ Identifiers: `INV-NNN`. Permanent and immutable.
 ## INV-001: Zero External Dependencies (Travelling Light)
 - **Axiom:** The core repository protocol, memory structures, and verification tools must execute using exclusively standard-library utilities (Python standard library `re`, `sys`, `pathlib`).
 - **Rationale:** Like the Fellowship travelling on foot through the wild, a memory protocol that depends on third-party packages or external servers to verify its own integrity breaks when the road gets rough.
-- **Enforcement:** `tools/check_mellon.py` must import only Python standard library modules.
+- **Enforcement:** `tools/check_mellon.py` and `tools/local_model.py` must import only Python standard library modules.
 
 ---
 

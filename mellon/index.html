@@ -122,7 +122,7 @@
 Mellon Suite .... <span class="t-ok">[OBSERVED] 15/15 docs clean</span>
 No Black Speech . <span class="t-ok">[CONTRACT] INV-006 enforced</span>
 Benchmarks ...... <span class="t-warn">[UNTESTED] pending P3-01</span>
-Next quest ...... <span class="t-cyan">P2-02</span>
+Next quest ...... <span class="t-cyan">P2-03</span>
 
 <span class="t-prompt">$</span> <span class="t-cmd">python3 tools/check_mellon.py --template</span>
 <span class="t-ok">0 error(s), 0 warning(s) in 15 file(s)</span></pre>
@@ -650,7 +650,7 @@ Next quest ...... <span class="t-cyan">P2-02</span>
                         </div>
                         <span class="sec-ref">&sect; 7.0</span>
                     </div>
-                    <p class="lede"><code>tools/check_mellon.py</code> uses only the Python standard library (<code>math</code>, <code>re</code>, <code>sys</code>, <code>pathlib</code>) and verifies all 15 contracts in milliseconds. It refuses broken contracts, and warns about long or padded decisions (<code>D-007</code>, <code>D-008</code>).</p>
+                    <p class="lede"><code>tools/check_mellon.py</code> uses only the Python standard library and verifies all 15 contracts in milliseconds. It refuses broken contracts and Python code that contradicts an Elder Rune (<code>D-010</code>), and warns about long or padded decisions (<code>D-007</code>, <code>D-008</code>).</p>
 
                     <div class="terminal" aria-label="Palantir linter command and output">
                         <div class="terminal-bar"><span>PALANTIR_LINTER.SH</span><span>ACTUAL OUTPUT</span></div>
@@ -658,7 +658,7 @@ Next quest ...... <span class="t-cyan">P2-02</span>
 <pre><span class="t-prompt">$</span> <span class="t-cmd">python3 tools/check_mellon.py --template</span>
 <span class="t-ok">0 error(s), 0 warning(s) in 15 file(s)</span></pre>
                         </div>
-                        <div class="terminal-foot"><span>VERIFICATION TIME</span><span>&lt; 0.05s / ZERO DEPENDENCIES</span></div>
+                        <div class="terminal-foot"><span>VERIFICATION TIME</span><span>&lt; 0.1s / ZERO DEPENDENCIES</span></div>
                     </div>
 
                     <div class="terminal" aria-label="Illustrative padded decision and its warning">

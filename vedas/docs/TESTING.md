@@ -32,9 +32,22 @@ python3 tools/check_vedas.py
 
 | Command / Suite | Pramāṇa Category | What It Proves (*Pratyakṣa*) | What It Does NOT Prove (*Anupalabdhi*) | Enforced Invariants |
 | :--- | :--- | :--- | :--- | :--- |
-| `python3 tools/check_vedas.py --template` | `[OBSERVED]` | Document structure conforms to syntax; links exist; IDs are valid. Warnings mark long or padded propositions. | Does not prove underlying codebase executes or satisfies runtime performance, or that an unflagged proposition is well written. | `INV-001`, `INV-002`, `INV-003`, `INV-004`, `INV-005`, `INV-006` |
+| `python3 tools/check_vedas.py --template` | `[OBSERVED]` | Document structure conforms to syntax; links exist; IDs are valid. Python code agrees with the invariants it cites (section 3). Warnings mark long or padded propositions. | Does not prove underlying codebase executes or satisfies runtime performance, or that an unflagged proposition is well written. | `INV-001`, `INV-002`, `INV-003`, `INV-004`, `INV-005`, `INV-006` |
 | Code Unit Tests (`{{unit_cmd}}`) | `[OBSERVED]` | Deterministic functions match expected inputs and outputs. | Does not prove security against side-channel attacks or concurrent race conditions. | `INV-007`, `INV-008` |
 | Type Checking (`{{type_cmd}}`) | `[DEDUCED]` | Static AST types conform to declared signatures. | Does not prove absence of logical or architectural flaws. | `INV-002`, `INV-007` |
+
+### 3. Code Contracts (`D-010`)
+
+The checker reads every Python file in the repository, except hidden folders, virtual environments, and installed packages. It never runs the code.
+
+| To tie code to an invariant | Write | The checker then |
+| :--- | :--- | :--- |
+| Cite it | `# INV-003` in a comment or docstring | Fails if that invariant is not defined |
+| Mark a limit | `CURRENT_STATE_LINES = 100  # INV-005`, on the same line | Fails if the axiom states numbers and `100` is not one of them |
+| Name an enforcer | The file's path in backticks under the invariant's **Enforcement** | Fails if the file is missing or Python cannot read it; warns if it never cites the invariant |
+| Forbid packages | "imports only" standard library modules, in the same **Enforcement** line | Fails if that file, or a local module it uses, imports anything else (Python 3.10 or newer) |
+
+Write the number in the same form in both places: the checker does not match `10` with "ten", or `0.5` with "50%". To cite an invariant without comparing a number, put the comment on its own line. Imports made by name at run time, such as `importlib.import_module("x")`, are not seen.
 
 ---
 

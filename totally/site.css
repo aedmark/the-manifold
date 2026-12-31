@@ -206,7 +206,7 @@ samp {
 }
 .sheet {
     display: grid;
-    grid-template-columns: var(--rail) 1fr;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
     gap: 2rem;
     max-width: var(--sheet);
     margin: 0 auto;

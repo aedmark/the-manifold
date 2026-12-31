@@ -52,6 +52,7 @@ The standard-library Python checker [`tools/check_mellon.py`](tools/check_mellon
 - Invisible or bidirectional Unicode control characters.
 - Missing or malformed Proof Badges in current state claims (`INV-003`).
 - Watchfire handoffs exceeding the 100-line cap or harboring more than 10 sessions (`INV-005`).
+- Python code that contradicts [`docs/INVARIANTS.md`](docs/INVARIANTS.md) on cited IDs, marked constants, enforcement files, or allowed imports (`D-010`). Mark code as [`docs/TESTING.md`](docs/TESTING.md) describes.
 
 It warns, without refusing, when a decision's proposition reaches 25 words or is mostly filler and repetition (`INV-008`, `D-007`, `D-008`). The warning gets louder each session the wording survives. Shorten the wording without changing its meaning; move detail to the decision's other fields or the documents that own it (`D-009`).
 

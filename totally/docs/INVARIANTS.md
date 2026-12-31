@@ -10,7 +10,7 @@ Identifiers: `INV-NNN`. Permanent and immutable.
 ## INV-001: Zero External Baggage (Standard Library Only)
 - **Axiom:** The core repository protocol, memory structures, and verification tools must run using standard-library utilities exclusively (Python standard library `re`, `sys`, `pathlib`).
 - **Rationale:** If your linter needs fifty third-party packages just to check a text file, that is high-maintenance drama that will break the moment dependencies shift.
-- **Enforcement:** `tools/check_totally.py` imports only Python standard library modules.
+- **Enforcement:** `tools/check_totally.py` and `tools/local_model.py` import only Python standard library modules.
 
 ---
 

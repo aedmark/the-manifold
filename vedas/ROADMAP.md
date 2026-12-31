@@ -14,7 +14,7 @@ Status boxes: `[ ]` planned, `[~]` in progress, `[x]` finished, `[-]` dropped.
 ## Phase 2: Tooling and Reciprocal Verification
 
 - [x] P2-01: Add automated Sūtra word-density linter to `check_vedas.py`. Warns, never fails, and gets louder with extra words times sessions survived (`D-007`, 2026-12-31)
-- [ ] P2-02: Implement AST-level cross-validation between `docs/INVARIANTS.md` and codebase code contracts
+- [x] P2-02: Implement AST-level cross-validation between `docs/INVARIANTS.md` and codebase code contracts. Python only: cited IDs, marked constants, files named under **Enforcement**, and the standard-library rule (`D-010`, 2026-12-31)
 - [ ] P2-03: Add automated Pramāṇa tag consistency validator checking test run logs against handoff claims
 - [x] P2-04: Add token entropy to `check_vedas.py`, split from P2-01 (`D-008`). Floor 0.72, set from Vedas rules and five hand-padded ones. On text not used to set it: flagged 10 of 12 short and 9 of 14 long padded rules written by `gemma4:12b`, and 1 of 34 tight rules from Mellon and Totally (one run each, 2026-12-31)
 

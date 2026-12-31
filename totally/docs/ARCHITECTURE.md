@@ -59,7 +59,7 @@ Totally establishes a three-tier memory structure around the ephemeral AI agent 
 
 4. **The Vibe Linter (Verification Engine):**
    - File: [`../tools/check_totally.py`](../tools/check_totally.py)
-   - Scope: Python standard-library checker enforcing placeholder removal, ID validity, reciprocal linking (`INV-004`), Receipt Tags (`INV-003`), lexical firewall (`INV-006`), and line limits (`INV-005`).
+   - Scope: Python standard-library checker enforcing placeholder removal, ID validity, reciprocal linking (`INV-004`), Receipt Tags (`INV-003`), lexical firewall (`INV-006`), line limits (`INV-005`), and agreement between Python code and the Non-Negotiables (`D-010`).
 
 ---
 

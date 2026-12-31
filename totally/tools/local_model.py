@@ -19,7 +19,9 @@ Environment:
   LOCAL_MODEL_URL  the server, default http://127.0.0.1:11434. OLLAMA_HOST is ignored, so that repository content
                    reaches another machine only when someone sets this on purpose.
 
-Models that Ollama forwards to its cloud are not listed and are refused. Standard library only.
+Models that Ollama forwards to its cloud are not listed and are refused.
+
+Standard library only. The Vedas, Mellon, and Totally editions enforce that as INV-001.
 """
 import argparse
 import json

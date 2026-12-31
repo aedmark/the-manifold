@@ -34,9 +34,22 @@ python3 tools/check_mellon.py
 
 | Command / Suite | Proof Badge | What It Proves (`[OBSERVED]`) | What It Does NOT Prove (`[UNTESTED]`) | Enforced Elder Runes |
 | :--- | :--- | :--- | :--- | :--- |
-| `python3 tools/check_mellon.py --template` | `[OBSERVED]` | Document structure is valid; links resolve; IDs and Proof Badges match; zero em dashes. Warnings mark long or padded propositions. | Does not prove that application code compiles or passes runtime tests, or that an unflagged proposition is well written. | `INV-001` through `INV-010` |
+| `python3 tools/check_mellon.py --template` | `[OBSERVED]` | Document structure is valid; links resolve; IDs and Proof Badges match; zero em dashes. Python code agrees with the invariants it cites (section 3). Warnings mark long or padded propositions. | Does not prove that application code compiles or passes runtime tests, or that an unflagged proposition is well written. | `INV-001` through `INV-010` |
 | Code Unit Tests (`{{unit_cmd}}`) | `[OBSERVED]` | Deterministic functions match expected inputs and outputs. | Does not prove UI layout on real devices or concurrency under load. | `INV-007`, `INV-008` |
 | Type / Schema Check (`{{type_cmd}}`) | `[DEDUCED]` | Static types and interfaces conform to declared contracts. | Does not prove absence of business-logic bugs. | `INV-002`, `INV-007` |
+
+### 3. Code Contracts (`D-010`)
+
+The checker reads every Python file in the repository, except hidden folders, virtual environments, and installed packages. It never runs the code.
+
+| To tie code to an invariant | Write | The checker then |
+| :--- | :--- | :--- |
+| Cite it | `# INV-003` in a comment or docstring | Fails if that invariant is not defined |
+| Mark a limit | `CURRENT_STATE_LINES = 100  # INV-005`, on the same line | Fails if the axiom states numbers and `100` is not one of them |
+| Name an enforcer | The file's path in backticks under the invariant's **Enforcement** | Fails if the file is missing or Python cannot read it; warns if it never cites the invariant |
+| Forbid packages | "imports only" standard library modules, in the same **Enforcement** line | Fails if that file, or a local module it uses, imports anything else (Python 3.10 or newer) |
+
+Write the number in the same form in both places: the checker does not match `10` with "ten", or `0.5` with "50%". To cite an invariant without comparing a number, put the comment on its own line. Imports made by name at run time, such as `importlib.import_module("x")`, are not seen.
 
 ---
 

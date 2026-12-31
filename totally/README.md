@@ -46,6 +46,7 @@ Totally preserves **100% of the formal mechanics** of Vedas and Mellon while mak
    - Next steps in `docs/HANDOFF.md` must resolve to active, uncompleted tasks in `ROADMAP.md`.
    - Every claim in `What works` must carry an explicit Receipt Tag.
    - Zero em dashes (`—`) across all prose.
+   - Compares Python code with `docs/INVARIANTS.md`: cited IDs, marked constants, enforcement files, and allowed imports (`D-010`).
    - Warns, without failing, when a decision's proposition reaches 25 words or is mostly filler and repetition. The warning gets louder each session the wording survives (`D-007`, `D-008`).
    - Warns when `AGENTS.md` passes 24,000 bytes, where Antigravity cuts it off.
 

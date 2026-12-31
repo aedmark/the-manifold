@@ -265,7 +265,7 @@ a:hover, a:focus-visible {
 
 .sheet {
     display: grid;
-    grid-template-columns: var(--rail) 1fr;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
     max-width: var(--sheet);
     margin: 0 auto;
     background: var(--paper);

@@ -7,6 +7,8 @@ Format: newest release first.
 
 ## Unreleased
 
+- `INV-001` also names `tools/local_model.py`, so the checker fails if that script imports anything outside the standard library.
+- `tools/check_totally.py` compares Python code with `docs/INVARIANTS.md`. It fails on an undefined invariant in a comment or docstring, a marked constant whose number the invariant does not state, a missing or unreadable file named under **Enforcement**, or a forbidden import (`D-010`).
 - Settled where brevity applies: the 25-word limit covers a decision's proposition, and the detail readers need goes in its other fields, `AGENTS.md`, or `ARCHITECTURE.md` (`D-009`).
 - `tools/check_totally.py` also warns when a decision's proposition is mostly filler or repetition, measured by token entropy, even under 25 words (`D-008`).
 - `tools/check_totally.py` warns when a decision's proposition reaches 25 words. The warning gets louder the longer the wording survives, and never fails the check (`D-007`).

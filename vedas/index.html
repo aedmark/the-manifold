@@ -808,7 +808,7 @@ Next task ....... <span class="t-cyan">P3-02</span>
 <span class="t-ok">0 error(s), 0 warning(s) in 15 file(s)</span>
 <span class="t-prompt">$</span> <span class="t-cursor" aria-hidden="true"></span></pre>
                         </div>
-                        <div class="terminal-foot"><span>VERIFICATION TIME</span><span>&lt; 0.05s / ZERO DEPENDENCIES</span></div>
+                        <div class="terminal-foot"><span>VERIFICATION TIME</span><span>&lt; 0.1s / ZERO DEPENDENCIES</span></div>
                     </div>
 
                     <div class="terminal" aria-label="Illustrative padded decision and its warning">
@@ -839,6 +839,10 @@ Next task ....... <span class="t-cyan">P3-02</span>
                         <article class="failure">
                             <h3>Metrical boundary check</h3>
                             <p>Enforces the 100-line cap on <code>HANDOFF.md</code>. If a handoff expands beyond bounds, the build fails, compelling immediate Sūtra consolidation.</p>
+                        </article>
+                        <article class="failure">
+                            <h3>Code contract check</h3>
+                            <p>Parses your Python and compares it with <code>INVARIANTS.md</code>. Change a limit in the code and not in the rule, cite an invariant that does not exist, or import a package the rules forbid, and the check fails (<code>D-010</code>).</p>
                         </article>
                         <article class="failure">
                             <h3>Sūtra density check</h3>

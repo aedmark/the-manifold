@@ -23,13 +23,21 @@ Enforces:
      - Warns when AGENTS.md is large enough that some agents would cut it off.
      - Warns on a decision's Proposition of 25 words or more, or one mostly made of filler and repetition (low token
        entropy). Louder the longer it survives. Never fails for it.
+     - Code contracts, by parsing Python (D-010): invariants cited in comments and docstrings exist; a constant whose
+       line cites an invariant has a number that invariant states; files named under Enforcement exist, cite the
+       invariant (warning), and import only the standard library where the invariant says so.
      - No Black Speech (INV-006): zero em dashes across all prose.
 
-Standard library only (math, re, sys, pathlib).
+Standard library only (INV-001).
 """
+import ast
+import io
 import math
+import os
 import re
 import sys
+import tokenize
+import warnings as python_warnings
 from pathlib import Path
 
 # Resolve ROOT to the mellon/ directory
@@ -43,12 +51,12 @@ DOCS = [
     "docs/CONTRIBUTING.md", "docs/GLOSSARY.md",
 ]
 
-LOG_LIMIT = 10
-CURRENT_STATE_LINES = 100
+LOG_LIMIT = 10  # INV-005
+CURRENT_STATE_LINES = 100  # INV-005
 # Antigravity cuts a rules file off at 24,000 bytes (antigravity.google/docs/rules, read 2026-12-31).
 AGENTS_BYTES = 24_000
 # Word density (INV-008). Cost is the wasted words times the sessions they have survived.
-WORD_LIMIT = 25
+WORD_LIMIT = 25  # INV-008
 LOUD_COST = 25
 NAG_COST = 75
 # Token entropy (D-008): 1.0 means every word is new and none is filler. Tight rules scored 0.73 or more, and
@@ -72,6 +80,11 @@ INVISIBLE_RE = re.compile(r"[\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 LINK_RE = re.compile(r"\]\(([^)\s]+)\)|\b(?:href|src)=\"([^\"]+)\"")
 BADGE_RE = re.compile(r"\[(OBSERVED|DEDUCED|CONTRACT|HYPOTHESIS|UNTESTED)\]")
+
+# Code contracts (D-010). Only Python is parsed, because the standard library has no parser for other languages.
+SKIP_DIRS = {"__pycache__", "node_modules", "site-packages"}
+CODE_PATH_RE = re.compile(r"`((?:[\w.-]+/)*[\w.-]+\.py|(?:[\w.-]+/)+[\w.-]+\.\w+)`")
+NUMBER_RE = re.compile(r"(?<![\w.])(?<![A-Za-z]-)\d+(?:,\d{3})*(?:\.\d+)?")
 
 errors, warnings = [], []
 
@@ -141,6 +154,142 @@ def dense_propositions(text: str, logs: list) -> list:
         survived = sum(n > born[decision] for n in numbers) if decision in born else 0
         found.append((extra * survived, entry.start(3) + m.start(), decision, " and ".join(problems), survived, wording))
     return sorted(found)
+
+
+def invariant_contracts(text: str) -> dict:
+    """Return {INV-NNN: (position, numbers its axiom states, its Enforcement text)}."""
+    contracts = {}
+    for entry in re.finditer(r"^## (INV-\d{3})\b.*?(?=^## |\Z)", text, flags=re.M | re.S):
+        fields = {m.group(1): m for m in re.finditer(r"^- \*\*(\w+):\*\*(.*?)(?=^- \*\*|^---|\Z)", entry.group(0),
+                                                    flags=re.M | re.S)}
+        axiom = fields["Axiom"].group(2) if "Axiom" in fields else ""
+        numbers = {float(n.replace(",", "")) for n in NUMBER_RE.findall(axiom)}
+        enforcement = fields.get("Enforcement")
+        contracts[entry.group(1)] = (entry.start() + (enforcement.start() if enforcement else 0), numbers,
+                                     enforcement.group(2) if enforcement else "")
+    return contracts
+
+
+def python_files() -> list:
+    """Return every Python file under ROOT, leaving out hidden folders, virtual environments, and installed packages."""
+    found = []
+    for folder, subfolders, names in os.walk(ROOT):
+        subfolders[:] = sorted(d for d in subfolders if not d.startswith(".") and d not in SKIP_DIRS
+                               and not os.path.exists(os.path.join(folder, d, "pyvenv.cfg")))
+        found += [Path(folder, n) for n in sorted(names) if n.endswith(".py")]
+    return found
+
+
+def parse_python(path: Path) -> tuple:
+    """Return (syntax tree, {line: invariants cited there}, {line: comment}).
+
+    Only comments and docstrings count as citations. The same letters in any other string may be an invoice number.
+    """
+    with python_warnings.catch_warnings():
+        python_warnings.simplefilter("ignore")
+        with tokenize.open(path) as f:
+            source = f.read()
+        tree = ast.parse(source)
+    lines = source.split("\n")
+    comments = {t.start[0]: t.string for t in tokenize.generate_tokens(io.StringIO(source).readline)
+                if t.type == tokenize.COMMENT}
+    cited = {n: INVARIANT_RE.findall(c) for n, c in comments.items()}
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and ast.get_docstring(node):
+            for n in range(node.body[0].lineno, node.body[0].end_lineno + 1):
+                cited.setdefault(n, []).extend(INVARIANT_RE.findall(lines[n - 1]))
+    return tree, {n: [f"INV-{i}" for i in ids] for n, ids in cited.items() if ids}, comments
+
+
+def numeric_constants(tree: ast.AST) -> list:
+    """Return (name, value, last line) for each name assigned a plain number."""
+    found = []
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.Assign, ast.AnnAssign)) or node.value is None:
+            continue
+        value, sign = node.value, 1
+        if isinstance(value, ast.UnaryOp) and isinstance(value.op, ast.USub):
+            value, sign = value.operand, -1
+        if isinstance(value, ast.Constant) and type(value.value) in (int, float):
+            target = node.targets[0] if isinstance(node, ast.Assign) else node.target
+            found.append((ast.unparse(target), sign * value.value, node.end_lineno))
+    return found
+
+
+def outside_imports(start: Path) -> list:
+    """Return (file, line, module) for each import outside the standard library, following modules beside the file."""
+    found, queue, seen = [], [start], set()
+    while queue:
+        path = queue.pop()
+        if path in seen:
+            continue
+        seen.add(path)
+        for node in ast.walk(parse_python(path)[0]):
+            if isinstance(node, ast.Import):
+                names = [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom) and not node.level:
+                names = [node.module]
+            else:
+                continue
+            for name in {n.split(".")[0] for n in names}:
+                if name in sys.stdlib_module_names:
+                    continue
+                if (start.parent / f"{name}.py").is_file():
+                    queue.append(start.parent / f"{name}.py")
+                elif (start.parent / name).is_dir():
+                    queue += sorted((start.parent / name).rglob("*.py"))
+                else:
+                    found.append((path, node.lineno, name))
+    return sorted(found)
+
+
+def check_code(place, contracts: dict):
+    """Compare docs/INVARIANTS.md with the Python code, in both directions (D-010). `place` gives an entry's location."""
+    def at(path, line):
+        return f"{Path(os.path.relpath(path, ROOT)).as_posix()}:{line}"
+
+    named = {}
+    for inv, (_, _, enforcement) in contracts.items():
+        for target in CODE_PATH_RE.findall(re.sub(r"\[[^\]]*\]\([^)]*\)", "", enforcement)):
+            if (ROOT / target).is_file():
+                named.setdefault(ROOT / target, []).append(inv)
+            else:
+                errors.append(f"{place(inv)}: {inv} says {target} enforces it, but that file does not exist")
+
+    for path in sorted({p for p in named if p.suffix == ".py"} | set(python_files())):
+        invariants = named.get(path, [])
+        try:
+            if not invariants and b"INV-" not in path.read_bytes():
+                continue
+            tree, cited, comments = parse_python(path)
+        except (SyntaxError, ValueError, RecursionError, OSError, tokenize.TokenError) as e:
+            message = f"{at(path, getattr(e, 'lineno', None) or 1)}: not checked against INVARIANTS.md; Python cannot read it"
+            (errors if invariants else warnings).append(message)
+            continue
+        for line, ids in sorted(cited.items()):
+            for inv in ids:
+                if inv not in contracts:
+                    errors.append(f"{at(path, line)}: {inv} is not in INVARIANTS.md")
+        for name, value, line in numeric_constants(tree):
+            for inv in INVARIANT_RE.findall(comments.get(line, "")):
+                numbers = contracts.get(f"INV-{inv}", (0, set(), ""))[1]
+                if numbers and abs(value) not in numbers:
+                    stated = ", ".join(str(int(n) if n == int(n) else n) for n in sorted(numbers))
+                    errors.append(f"{at(path, line)}: {name} is {value}, but INV-{inv} states {stated}")
+        for inv in invariants:
+            if not any(inv in ids for ids in cited.values()):
+                warnings.append(f"{at(path, 1)}: {inv} says this file enforces it, but no comment or docstring here "
+                                f"cites {inv}")
+            if not re.search(r"\bimports? only\b.*\bstandard\b", contracts[inv][2], flags=re.S):
+                continue
+            if not hasattr(sys, "stdlib_module_names"):
+                warnings.append(f"{at(path, 1)}: imports not checked against {inv}; that needs Python 3.10 or newer")
+                continue
+            try:
+                for source, line, module in outside_imports(path):
+                    errors.append(f"{at(source, line)}: imports {module}, which is outside the standard library ({inv})")
+            except (SyntaxError, ValueError, RecursionError, OSError, tokenize.TokenError):
+                errors.append(f"{at(path, 1)}: imports not checked against {inv}; Python cannot read a module it uses")
 
 
 def main():
@@ -312,7 +461,7 @@ def main():
                 errors.append(f"{where(handoff, text, ns_offset + m.start())}: {item} is listed in Next steps, "
                               f"but is already marked completed [x] in ROADMAP.md")
 
-        # Proof Badge Validation: 'What works' items must carry an explicit Proof Badge
+        # Proof Badge Validation: 'What works' items must carry an explicit Proof Badge (INV-003)
         # HANDOFF.md writes it as a bold label inside Current state; a "## What works" heading works too.
         m = re.search(r"^(?:## |\*\*)What works\b.*?(?=^## |^\*\*|\Z)", text, flags=re.M | re.S)
         if not m:
@@ -323,7 +472,7 @@ def main():
                     errors.append(f"docs/HANDOFF.md: 'What works' claim lacks explicit Proof Badge "
                                   f"([OBSERVED], [DEDUCED], [CONTRACT], [HYPOTHESIS], [UNTESTED]): {line.strip()[:60]}")
 
-    # 8. Palantír Reciprocal Invariant Citation Check
+    # 8. Palantír Reciprocal Invariant Citation Check (INV-004)
     if invariants_path in texts:
         outside_texts = {p: t for p, t in texts.items() if p != invariants_path and p.parent.name != "archive"}
         for inv in sorted(invariants):
@@ -356,6 +505,11 @@ def main():
                 nags.append(f"NAG   {decision} is STILL {problem} after {survived} sessions. Fix it before "
                             "adding anything else.")
             warnings.append(message)
+
+    # 11. Code contracts: INVARIANTS.md against the Python code (INV-004, D-010)
+    if invariants_path in texts:
+        contracts = invariant_contracts(texts[invariants_path])
+        check_code(lambda inv: where(invariants_path, texts[invariants_path], contracts[inv][0]), contracts)
 
     for line in errors:
         print(f"ERROR {line}")

@@ -38,6 +38,7 @@ Vedas extends The Manifold with five key epistemic upgrades:
    - In-flight tasks in `docs/HANDOFF.md` must resolve to active roadmap items in `ROADMAP.md` that are not already marked completed.
    - Hand-off assertions must carry explicit *Pramāṇa* tags.
    - Long or padded sūtras draw a warning that gets louder over time.
+   - Python code must agree with the invariants it cites, down to the numbers (`D-010`).
 
 5. **The Six Vedāṅgas as Repository Topology:**  
    The repository is organized around the six limbs of traditional knowledge preservation:
@@ -91,6 +92,7 @@ The checker enforces:
 - Ghana-pāṭha bidirectional link integrity (`P-`, `D-`, `Q-`, `INV-`).
 - Strict *Pramāṇa* tagging in `docs/HANDOFF.md`.
 - Chandas limit compliance (100-line cap on current state; maximum 10 session logs).
+- Agreement between Python code and `docs/INVARIANTS.md` (`D-010`).
 
 It warns, without failing, when a decision's proposition reaches 25 words or is mostly filler and repetition. The warning gets louder each session the wording survives (`D-007`, `D-008`). It also warns when `AGENTS.md` passes 24,000 bytes, where Antigravity cuts it off.
 

@@ -10,7 +10,7 @@ Identifiers: `INV-NNN`. Permanent and immutable.
 ## INV-001: Zero External Dependencies
 - **Axiom:** The core repository protocol, memory structures, and verification tools must execute using exclusively standard-library utilities (e.g., Python standard library `re`, `sys`, `pathlib`).
 - **Rationale:** A memory protocol that requires an external runtime or third-party packages to verify its own integrity introduces circular vulnerability and fragility across environments.
-- **Enforcement:** `tools/check_vedas.py` must import only standard modules.
+- **Enforcement:** `tools/check_vedas.py` and `tools/local_model.py` must import only standard modules.
 
 ---
 
