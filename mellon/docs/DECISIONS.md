@@ -39,7 +39,7 @@ Open questions: `Q-NNN` in strict ascending order.
 
 ## D-004: Hermeneutic Safeguards ("Speak, Friend, and Enter")
 - **Elder Rune Link:** [`INV-004`](INVARIANTS.md), [`INV-007`](INVARIANTS.md), [`INV-009`](INVARIANTS.md), [`INV-010`](INVARIANTS.md)
-- **Proposition:** Codify `INV-009` (*The Council of Elrond* / ask, never guess), `INV-010` (*Ban Saruman's Voice* / drop model priors), *Turn Back at Caradhras* (mid-build loopback), *"You Shall Not Pass!"* (stop on test/code friction), and *The Doors of Durin* (trace why an old constraint exists before removing it).
+- **Proposition:** Codify `INV-009` (ask, never guess), `INV-010` (drop model priors), *Turn Back at Caradhras*, *"You Shall Not Pass!"*, and *The Doors of Durin*.
 - **Alternatives:** Rely solely on post-build handoff checks (`INV-003`).
 - **Rationale:** Post-build checks catch bad claims after tokens are spent, whereas pre-build questioning and mid-build loopbacks prevent silent assumptions and workaround hacks before they happen.
 - **Consequence:** Agents halt and ask clarifying questions whenever requirements, priors, tests, or historical constraints conflict.
@@ -64,6 +64,15 @@ Open questions: `Q-NNN` in strict ascending order.
 
 ---
 
+## D-007: Word Density Warns, and Gets Louder with Time
+- **Elder Rune Link:** [`INV-008`](INVARIANTS.md), [`INV-005`](INVARIANTS.md)
+- **Proposition:** `tools/check_mellon.py` warns, and never fails, on a `Proposition` of 25 words or more; the warning grows with extra words times sessions survived.
+- **Alternatives:** Fail with exit 1; one fixed warning; a stored counter, which would grow with every run.
+- **Rationale:** The maintainer chose nagging over blocking (2026-12-31). Dense wording costs words on every read, so cost sets the volume.
+- **Consequence:** Rewording for length alone is not a reversal; git keeps the old text. `D-004` was shortened under this rule. `T-001`'s review trigger has fired, and the maintainer owns that review.
+
+---
+
 ## Held tensions
 
 Two true claims that do not fit together yet (**Two Watchtowers**). Keep both visible with an owner and a review trigger so an agent does not silently flatten one side to make a clean edit. Delete the entry when a decision resolves it or the world changes.
@@ -81,6 +90,6 @@ Two true claims that do not fit together yet (**Two Watchtowers**). Keep both vi
 ## Open questions
 
 ### Q-001: Enforcement Level for Mithril Prose Word Count in Linter
-- **Blocks:** P2-01
+- **Answered:** 2026-12-31, by the maintainer: warn, never fail, and get louder as dense wording persists (`D-007`).
 - **Question:** Should propositions in `docs/DECISIONS.md` exceeding 25 words trigger hard errors (exit 1) or Mithril warnings (exit 0) in `check_mellon.py`?
 - **Hypothesis:** Warnings (exit 0) keep fast iteration smooth while reserving hard errors (exit 1) for broken links, missing badges, or em dashes.

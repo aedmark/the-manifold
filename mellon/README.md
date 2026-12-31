@@ -55,6 +55,7 @@ Mellon keeps **100% of the formal mechanics** of Vedas and translates every conc
 | :--- | :--- | :--- | :--- |
 | [`AGENTS.md`](AGENTS.md) | **The Red Book** (Protocol) | Six Crafts, Quest Loop, canonical terms, repository map | A standing workflow or rule changes |
 | [`CLAUDE.md`](CLAUDE.md) | **The Red Book** (Pointer) | One-line pointer importing `AGENTS.md` | Almost never |
+| [`GEMINI.md`](GEMINI.md) | **The Red Book** (Pointer) | One-line pointer importing `AGENTS.md` for Gemini CLI | Almost never |
 | [`README.md`](README.md) | **The Red Book** (Overview) | Public entry point, Mellon principles, quickstart | Protocol or public interface changes |
 | [`ROADMAP.md`](ROADMAP.md) | **Shire Reckoning** (Phasing) | Phased quests with permanent `P<phase>-<nn>` IDs | Quest scope or status changes |
 | [`docs/README.md`](docs/README.md) | **The Red Book** (Map) | Documentation ownership and update triggers | Documentation set changes |

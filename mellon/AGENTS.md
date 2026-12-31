@@ -53,6 +53,8 @@ The standard-library Python checker [`tools/check_mellon.py`](tools/check_mellon
 - Missing or malformed Proof Badges in current state claims (`INV-003`).
 - Watchfire handoffs exceeding the 100-line cap or harboring more than 10 sessions (`INV-005`).
 
+It warns, without refusing, when a decision's proposition reaches 25 words (`INV-008`, `D-007`). The warning gets louder each session the wording survives. Shorten the wording without changing its meaning.
+
 ---
 
 ### 3. The Elvish Lexicon: Canonical Names and Terms
@@ -173,6 +175,7 @@ Things an agent must not change without explicit permission. Every rule includes
 | :--- | :--- | :--- |
 | `AGENTS.md` | Red Book / Quest Loop | Canonical agent instructions and session protocol |
 | `CLAUDE.md` | Red Book / Pointer | One-line pointer importing `AGENTS.md` |
+| `GEMINI.md` | Red Book / Pointer | One-line pointer importing `AGENTS.md` for Gemini CLI |
 | `README.md` | Red Book / Overview | Public introduction and Mellon methodology |
 | `ROADMAP.md` | Shire Reckoning | Planned phases and stable quest IDs |
 | `docs/README.md` | Red Book / Map | Documentation ownership and update triggers |

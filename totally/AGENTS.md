@@ -53,6 +53,8 @@ The standard-library Python checker [`tools/check_totally.py`](tools/check_total
 - Missing or malformed Receipt Tags in current state claims (`INV-003`).
 - Group Chat handoffs exceeding the 100-line cap or harboring more than 10 sessions (`INV-005`).
 
+It warns, without refusing, when a decision's proposition reaches 25 words (`INV-008`, `D-007`). The warning gets louder each session the wording survives. Shorten the wording without changing its meaning.
+
 ---
 
 ### 3. The Valley Lexicon: Canonical Names and Terms
@@ -173,6 +175,7 @@ Things an agent must not change without explicit permission. Every rule includes
 | :--- | :--- | :--- |
 | `AGENTS.md` | The Receipts / Protocol | Canonical agent instructions and session protocol |
 | `CLAUDE.md` | The Receipts / Pointer | One-line pointer importing `AGENTS.md` |
+| `GEMINI.md` | The Receipts / Pointer | One-line pointer importing `AGENTS.md` for Gemini CLI |
 | `README.md` | The Receipts / Overview | Public introduction and Totally methodology |
 | `ROADMAP.md` | The Plan | Planned phases and stable task IDs |
 | `docs/README.md` | The Receipts / Map | Documentation ownership and update triggers |

@@ -1,0 +1,116 @@
+# Handoff: developing the Manifold itself
+
+Read this first when working on this repository. It records where the Manifold's own development stands.
+
+`docs/HANDOFF.md` is a blank form that ships to adopters; keep it blank. This folder is not part of the template:
+delete `dev/` when adopting the Manifold for another project.
+
+Same rules as the form: "Current state" is rewritten and stays under 100 lines; the session log is appended, newest
+first, ten entries at most. `tools/check_docs.py` does not read this file, so its links and limits are checked by hand.
+
+---
+
+## Current state
+
+_Last updated: 2026-12-31, session 2, on `main` after `f906ca3`._
+
+**Session owner:** none.
+
+**Current objective:** none in progress. The standing goal is that any model, including small ones, can resume from
+the documents alone.
+
+**Decisions in force:** see "Decisions about this repository" below.
+
+**Where things stand:** The root template and its three editions (`vedas/`, `mellon/`, `totally/`) are complete and
+pass their checkers in template mode. The latest work (2026-12-31) lets any model resume from the documents and adds
+the word-density warning to the three editions. No work is in progress. The biggest gap is evidence: the comparison and
+benchmark items in the edition roadmaps have not been run.
+
+**Verified** (2026-12-31, on `f906ca3` plus this session's documentation changes, Linux)
+
+| Command | Result |
+| --- | --- |
+| `python3 tools/check_docs.py --template` | 0 errors, 0 warnings, 13 files |
+| `python3 tools/check_vedas.py --template`, from `vedas/` | 0 errors, 0 warnings, 15 files |
+| `python3 tools/check_mellon.py --template`, from `mellon/` | 0 errors, 0 warnings, 15 files |
+| `python3 tools/check_totally.py --template`, from `totally/` | 0 errors, 0 warnings, 15 files |
+| `cmp` of `tools/local_model.py` against each edition's copy | identical |
+| Word-density test on scratch copies, 9 cases in each of 3 editions (script not kept) | 27 of 27 |
+| Resume from this file alone, one run each: `gemma4:12b`, `llama3.1:8b` | both named the right next step |
+
+**Not verified**
+- `GEMINI.md` has not been tried in Gemini CLI, which is not installed on the maintainer's machine. It follows the
+  documented `@./file.md` import syntax.
+- Resuming has not been tried in Codex, Antigravity, or with a Gemini model; only with the two local models above.
+- The four field manuals (`index.html`) were not opened in a browser this session.
+- No CI configuration exists in `.github/`; the checks run only when someone runs them.
+
+**Gotchas**
+- The root documents contain `{{placeholders}}` on purpose. Without `--template`, every checker reports them as
+  errors.
+- Each edition has its own roadmap, decisions, and handoff. IDs such as `P2-01` and `D-005` mean different things in
+  different editions; name the edition when citing one.
+- `tools/local_model.py` exists in four identical copies. Change all four together. The word-density code is the same
+  in all three edition checkers.
+- Word density counts only the `Proposition` line of a decision, and its age comes from the `Decisions:` lines in the
+  session log. A decision missing from the log never gets louder.
+- The root checker warns about an over-long handoff; the edition checkers fail (`D-006` in each edition).
+- Limits and file counts are repeated in the READMEs and field manuals. Search for the old value after changing one.
+- The local branch `feature/local-models` is fully contained in `main`.
+
+## Next steps (in order)
+
+1. Open this repository in Codex and in Antigravity, ask each for the next step, and record whether it reads this file.
+
+Later, from the edition roadmaps; the maintainer has not set an order:
+
+2. `P2-02` in each edition: cross-validation between `docs/INVARIANTS.md` and code.
+3. `P2-03` in each edition: check proof tags against test output.
+4. Phase 3 in each edition: benchmarks and comparisons.
+5. `P2-04` in Vedas: decide what token entropy should measure, then build it or drop it.
+
+## Open questions for the maintainer
+
+- `T-001` in each edition (brevity against self-contained onboarding) was due for review once the word-density check
+  existed. Keep holding it, or resolve it?
+
+## Decisions about this repository
+
+- **2026-12-31: The Manifold's own state lives in `dev/HANDOFF.md`.** The root `docs/` files must stay blank for
+  adopters. The pointer in `docs/HANDOFF.md` is written as a placeholder, so the checker reports it to any adopter who
+  leaves it in.
+- **2026-12-31: The Manifold does not depend on any agent's own memory.** Maintainer's requirement: Gemini and less
+  capable models must be able to resume. The handoff carries the objective, decisions, verified work, outstanding
+  issues, and next step.
+- **2026-12-31: `GEMINI.md` is a one-line import, not a copy.** Gemini CLI loads only `GEMINI.md` by default.
+  Antigravity reads `AGENTS.md` itself and treats a plain `@file` as a path, so the rules are not loaded twice.
+- **2026-12-31: Word density warns and never fails.** Maintainer's choice. The volume follows extra words times
+  sessions survived; `D-007` in each edition has the details. The root checker has no such rule.
+- **2026-12-31: No memory MCP server.** It would hold a second copy of what the handoff, roadmap, and decisions
+  already own, outside version control and the checker, and would add setup to a template that promises none.
+  Switching between Claude, Codex, and Antigravity does not change this: all three read the same files, and a server
+  would need setting up in each. Reconsider for a read-only view across several repositories, or for a client that cannot read files.
+
+## Session log
+
+### Session 2: 2026-12-31: Resuming with any model, and word density
+
+**Contributor:** Gordon and Claude
+**Goal:** Let Gemini and smaller models resume without the earlier conversation.
+**Changed:** Added `GEMINI.md` to all four editions; added objective and decision fields to the handoff forms; all four
+checkers warn when `AGENTS.md` passes 24,000 bytes; updated the READMEs, repository maps, and two field manuals. Added
+the word-density warning to the three editions (`P2-01`, `D-007`), and shortened `D-004` in Mellon and Totally to fit it.
+**Verified:** The commands in the table above, and the resume trial.
+**Problems / surprises:** Antigravity cuts off a rules file over 24,000 bytes. The largest here is under 17 KB.
+**Next session should start with:** Next step 1.
+
+### Session 1: 2026-12-31: Live handoff
+
+**Contributor:** Gordon and Claude
+**Goal:** Let a new session see where the Manifold's own development stands.
+**Changed:** Added this file; added a pointer in `docs/HANDOFF.md`; told adopters in `README.md` to delete `dev/`.
+**Verified:** The commands in the table above.
+**Corrections:** None.
+**Next session should start with:** The open questions above, or whatever the maintainer asks for.
+
+Earlier work has no entries here. See `git log` and the session logs in the edition handoffs.

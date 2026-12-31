@@ -15,7 +15,7 @@ Status boxes: `[ ]` planned, `[~]` in progress, `[x]` finished, `[-]` dropped.
 
 ## Phase 2: Tooling and Enforcement
 
-- [ ] P2-01: Add automated proposition word-density linter (<25 words per rule) to `check_totally.py`
+- [x] P2-01: Add automated proposition word-density linter (<25 words per rule) to `check_totally.py`. Warns, never fails, and gets louder with extra words times sessions survived (`D-007`, 2026-12-31)
 - [ ] P2-02: Implement AST-level cross-validation between `docs/INVARIANTS.md` and codebase contracts
 - [ ] P2-03: Add automated Receipt validator comparing test runner outputs against `docs/HANDOFF.md` claims
 

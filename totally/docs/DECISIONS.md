@@ -39,7 +39,7 @@ Open questions: `Q-NNN` in strict ascending order.
 
 ## D-004: Hermeneutic Safeguards ("Ask First, Never Guess")
 - **Rule Link:** [`INV-004`](INVARIANTS.md), [`INV-007`](INVARIANTS.md), [`INV-009`](INVARIANTS.md), [`INV-010`](INVARIANTS.md)
-- **Proposition:** Codify `INV-009` (Ask First, Don't Guess), `INV-010` (Drop the Assumptions), Hit Pause & Regroup (mid-build loopback), Catch the Red Flag (stop on test/code friction), and Why Is This Even Here? (Chesterton's Fence check).
+- **Proposition:** Codify `INV-009` (ask first), `INV-010` (drop assumptions), Hit Pause & Regroup, Catch the Red Flag, and Why Is This Even Here?
 - **Alternatives:** Rely solely on post-build handoff reviews (`INV-003`).
 - **Rationale:** Post-hoc reviews catch issues only after time and tokens are spent, whereas asking clarifying questions upfront prevents messy workarounds before they happen.
 - **Consequence:** Agents halt and ask clarifying questions whenever requirements, priors, tests, or existing constraints conflict.
@@ -64,6 +64,15 @@ Open questions: `Q-NNN` in strict ascending order.
 
 ---
 
+## D-007: Word Density Warns, and Gets Louder with Time
+- **Rule Link:** [`INV-008`](INVARIANTS.md), [`INV-005`](INVARIANTS.md)
+- **Proposition:** `tools/check_totally.py` warns, and never fails, on a `Proposition` of 25 words or more; the warning grows with extra words times sessions survived.
+- **Alternatives:** Fail with exit 1; one fixed warning; a stored counter, which would grow with every run.
+- **Rationale:** The maintainer chose nagging over blocking (2026-12-31). Dense wording costs words on every read, so cost sets the volume.
+- **Consequence:** Rewording for length alone is not a reversal; git keeps the old text. `D-004` was shortened under this rule. `T-001`'s review trigger has fired, and the maintainer owns that review.
+
+---
+
 ## Held tensions
 
 Two true claims that do not fit together yet (**Both Things Are True**). Keep both visible with an owner and a review trigger so an agent does not silently flatten one side to make a clean edit. Delete the entry when a decision resolves it or the world changes.
@@ -81,6 +90,6 @@ Two true claims that do not fit together yet (**Both Things Are True**). Keep bo
 ## Open questions
 
 ### Q-001: Enforcement Level for Proposition Word Count in Linter
-- **Blocks:** P2-01
+- **Answered:** 2026-12-31, by the maintainer: warn, never fail, and get louder as dense wording persists (`D-007`).
 - **Question:** Should propositions in `docs/DECISIONS.md` exceeding 25 words trigger hard errors (exit 1) or warnings (exit 0) in `check_totally.py`?
 - **Hypothesis:** Warnings (exit 0) keep fast iteration smooth while reserving hard errors (exit 1) for broken links, missing tags, or em dashes.

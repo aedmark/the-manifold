@@ -55,6 +55,7 @@ Totally preserves **100% of the formal mechanics** of Vedas and Mellon while mak
 | :--- | :--- | :--- | :--- |
 | [`AGENTS.md`](AGENTS.md) | **The Receipts** (Protocol) | Five Stages, Agent Routine, canonical terms, repository map | A standing workflow or rule changes |
 | [`CLAUDE.md`](CLAUDE.md) | **The Receipts** (Pointer) | One-line pointer importing `AGENTS.md` | Almost never |
+| [`GEMINI.md`](GEMINI.md) | **The Receipts** (Pointer) | One-line pointer importing `AGENTS.md` for Gemini CLI | Almost never |
 | [`README.md`](README.md) | **The Receipts** (Overview) | Public entry point, Totally principles, quickstart | Protocol or public interface changes |
 | [`ROADMAP.md`](ROADMAP.md) | **The Plan** (Phasing) | Phased tasks with permanent `P<phase>-<nn>` IDs | Task scope or status changes |
 | [`docs/README.md`](docs/README.md) | **The Receipts** (Map) | Documentation ownership and update triggers | Documentation set changes |

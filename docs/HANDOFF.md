@@ -1,11 +1,14 @@
 # Session Handoff
 
+{{Working on the Manifold itself? This file is the blank form; read `dev/HANDOFF.md` instead. Adopting the Manifold?
+Delete this note and the `dev/` folder.}}
+
 Read this first when resuming unfinished work. Rewrite the top half whenever current state changes materially or work
 pauses with context another session needs.
 The session log below it is append-only history. "Current state" fits on a screen or two ({{about 100 lines}});
 what does not fit is history, and belongs in the session log.
 
-Protocol: see [AGENTS.md](../AGENTS.md) (`CLAUDE.md` imports it). Plan: [ROADMAP.md](../ROADMAP.md).
+Protocol: see [AGENTS.md](../AGENTS.md) (`CLAUDE.md` and `GEMINI.md` import it). Plan: [ROADMAP.md](../ROADMAP.md).
 Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECISIONS.md).
 Tests: [TESTING.md](TESTING.md). Security: [SECURITY.md](SECURITY.md).
 Changes: [CHANGELOG.md](CHANGELOG.md). Older sessions: [archive/](archive/README.md).
@@ -18,6 +21,11 @@ _Last updated: {{YYYY-MM-DD}}, session {{N}}, on `{{branch and commit}}`: {{what
 unmerged, or externally blocked}}._
 
 **Session owner:** {{agent or tool}}, on `{{branch}}`, since {{YYYY-MM-DD}}. {{What is yours until the next handoff.}}
+
+**Current objective:** {{one sentence: the outcome being worked toward, with its roadmap ID, or "none".}}
+
+**Decisions in force for this work:** {{IDs with the reason in a few words, e.g. "D-NNN: no build step, so it opens from disk".
+The full record is in DECISIONS.md.}}
 
 **Where things stand, in one paragraph:** {{Which phases are done, what is left, and the biggest gap (often not
 code: "nothing has been tried on a real phone yet").}}

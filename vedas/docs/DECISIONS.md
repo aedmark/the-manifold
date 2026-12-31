@@ -64,6 +64,15 @@ Open questions: `Q-NNN` in strict ascending order.
 
 ---
 
+## D-007: Word Density Warns, and Gets Louder with Time
+- **Axiom Link:** [`INV-008`](INVARIANTS.md), [`INV-005`](INVARIANTS.md)
+- **Proposition:** `tools/check_vedas.py` warns, and never fails, on a `Proposition` of 25 words or more; the warning grows with extra words times sessions survived.
+- **Alternatives:** Fail with exit 1; one fixed warning; a stored counter, which would grow with every run.
+- **Rationale:** The maintainer chose nagging over blocking (2026-12-31). Dense wording costs words on every read, so cost sets the volume.
+- **Consequence:** Rewording for length alone is not a reversal; git keeps the old text. `T-001`'s review trigger has fired, and the maintainer owns that review.
+
+---
+
 ## Held tensions
 
 Two true claims that do not fit together yet (*Ubhaya-Saṃkaṭa*). Keep both visible with an owner and a review trigger so an agent does not silently flatten one side to make a clean change. Delete the entry when a decision resolves it or the world changes.
@@ -81,6 +90,6 @@ Two true claims that do not fit together yet (*Ubhaya-Saṃkaṭa*). Keep both v
 ## Open questions
 
 ### Q-001: Enforcement Level for Sūtra Density in Checker
-- **Blocks:** P2-01
+- **Answered:** 2026-12-31, by the maintainer: warn, never fail, and get louder as dense wording persists (`D-007`).
 - **Question:** Should word/token counts exceeding sūtra density thresholds in `docs/DECISIONS.md` trigger hard errors (exit 1) or Chandas warnings (exit 0)?
 - **Hypothesis:** Warnings (exit 0) preserve development velocity while maintaining awareness, reserving hard errors for link or reference violations.

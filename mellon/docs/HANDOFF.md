@@ -12,9 +12,13 @@ Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECI
 
 ## Current state
 
-Last updated: 2026-12-23, session 2, on `main`: Added optional local-model delegation (`D-005`, P4-01); handoff limits now fail the check, at 100 lines (`D-006`).
+Last updated: 2026-12-31, session 3, on `main`: Added the word-density warning (`D-007`, P2-01) and support for resuming with any model.
 
 **Session owner:** {{agent or tool}}, on `main`, since 2026-11-08. {{What is yours until the next handoff; delete this line when no session is live.}}
+
+**Current objective:** {{one sentence: the outcome being worked toward, with its roadmap ID, or "none".}}
+
+**Decisions in force for this work:** {{IDs with the reason in a few words; the full record is in DECISIONS.md.}}
 
 **Where things stand:**
 Mellon is established in `mellon/` with all 10 Elder Runes (`INV-001` through `INV-010`), Proof Badges, the 5-stage Fellowship Quest Loop, hermeneutic inquiry safeguards (*Ban Saruman's Voice*, *Council of Elrond*, *Doors of Durin*, *Turn Back at Caradhras*, *"You Shall Not Pass!"*), the Palantír Linter (`tools/check_mellon.py`), and the interactive Field Manual (`index.html`).
@@ -23,6 +27,7 @@ Mellon is established in `mellon/` with all 10 Elder Runes (`INV-001` through `I
 | Suite | Result | Proof Badge |
 | :--- | :--- | :--- |
 | `python3 tools/check_mellon.py --template` | 0 errors, 0 warnings | `[OBSERVED]` |
+| Word-density warnings on scratch copies: quiet, louder, nagging, superseded, exit code (2026-12-31, script not kept) | as designed | `[OBSERVED]` |
 | `tools/local_model.py` against a fake server (test script not kept) | 8/8 | `[OBSERVED]` |
 | `tools/local_model.py` with real models, seven tasks, one run each, from the root Manifold | `gemma4:12b` 6/7 (one wrong list); `qwen4` 6/7 (one timeout) | `[OBSERVED]` |
 
@@ -43,16 +48,25 @@ Mellon is established in `mellon/` with all 10 Elder Runes (`INV-001` through `I
 
 ## Next steps (in order)
 
-1. P2-01: Add automated Mithril Prose word-density linter (<25 words per proposition) to `check_mellon.py`
-2. P2-02: Implement AST-level cross-validation between `docs/INVARIANTS.md` and codebase contracts
+1. P2-02: Implement AST-level cross-validation between `docs/INVARIANTS.md` and codebase contracts
 
 ## Open questions for maintainers
 
-- Q-001: Should Mithril Prose word-count checks in `check_mellon.py` fail with exit 1 or warn with exit 0?
+None.
 
 ---
 
 ## Session log
+
+### Session 3: 2026-12-31: Word Density and Any-Model Resume
+
+**Contributor:** Gordon & Claude
+**Goal:** Warn about dense propositions, louder over time, and let any model resume from the documents.
+**Done:** P2-01
+**Changed:** `tools/check_mellon.py`; added `GEMINI.md` and handoff fields for the objective and the decisions in force.
+**Decisions:** D-007
+**Verified:** `tools/check_mellon.py --template` passed with 0 errors and 0 warnings; every warning level triggered on a scratch copy (`[OBSERVED]`).
+**Not verified:** `GEMINI.md` in Gemini CLI.
 
 ### Session 2: 2026-12-23: Optional Local Models
 

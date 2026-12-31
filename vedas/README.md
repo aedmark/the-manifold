@@ -55,6 +55,7 @@ Vedas extends The Manifold with five key epistemic upgrades:
 | :--- | :--- | :--- | :--- |
 | [`AGENTS.md`](AGENTS.md) | **Smṛti** (Protocol) | Six Vedāṅgas, agent authority, Session Ritual, canonical terms | A standing workflow or rule changes |
 | [`CLAUDE.md`](CLAUDE.md) | **Smṛti** (Pointer) | One-line pointer importing `AGENTS.md` | Almost never |
+| [`GEMINI.md`](GEMINI.md) | **Smṛti** (Pointer) | One-line pointer importing `AGENTS.md` for Gemini CLI | Almost never |
 | [`README.md`](README.md) | **Smṛti** (Orientation) | Public entry point, Vedic principles, quickstart | Protocol or public interface changes |
 | [`ROADMAP.md`](ROADMAP.md) | **Jyotiṣa** (Phasing) | Phased milestones with permanent `P<phase>-<nn>` IDs | Phase scope or status changes |
 | [`docs/INVARIANTS.md`](docs/INVARIANTS.md) | **Śruti** (Axiom) | Immutable system invariants (`INV-NNN`) | Foundational architectural paradigm shift |

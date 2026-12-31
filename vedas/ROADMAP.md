@@ -13,9 +13,10 @@ Status boxes: `[ ]` planned, `[~]` in progress, `[x]` finished, `[-]` dropped.
 
 ## Phase 2: Tooling and Reciprocal Verification
 
-- [ ] P2-01: Add automated Sūtra token-entropy and word-density linter to `check_vedas.py`
+- [x] P2-01: Add automated Sūtra word-density linter to `check_vedas.py`. Warns, never fails, and gets louder with extra words times sessions survived (`D-007`, 2026-12-31)
 - [ ] P2-02: Implement AST-level cross-validation between `docs/INVARIANTS.md` and codebase code contracts
 - [ ] P2-03: Add automated Pramāṇa tag consistency validator checking test run logs against handoff claims
+- [ ] P2-04: Decide what token entropy should measure, then build it or drop it. Split from P2-01, which shipped word density only (2026-12-31)
 
 ## Phase 3: Agentic Rigour Experiments
 

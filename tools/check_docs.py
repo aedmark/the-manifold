@@ -16,6 +16,7 @@ Errors (exit 1):
   - an invisible or bidirectional control character in a document
 Warnings (exit 0):
   - AGENTS.md has no Repository map section, so its paths were not checked
+  - AGENTS.md is large enough that some agents would cut it off
   - HANDOFF's "Last updated" is missing, or older than its newest session-log entry
   - HANDOFF's session log or "Current state" has outgrown the limits below (time to archive)
 
@@ -34,6 +35,8 @@ DOCS = [
 # Keep in step with AGENTS.md (end of session, step 3) and HANDOFF's header.
 LOG_LIMIT = 10
 CURRENT_STATE_LINES = 100
+# Antigravity cuts a rules file off at 24,000 bytes (antigravity.google/docs/rules, read 2026-12-31).
+AGENTS_BYTES = 24_000
 
 ITEM_RE = re.compile(r"\bP(\d+)-(\d+)\b")
 DECISION_RE = re.compile(r"\bD-(\d{3})\b")
@@ -156,6 +159,9 @@ def main():
                 errors.append(f"{where(path, text, m.start())}: link to {target}, which does not exist")
 
     agents = ROOT / "AGENTS.md"
+    if agents.is_file() and agents.stat().st_size > AGENTS_BYTES:
+        warnings.append(f"AGENTS.md: {agents.stat().st_size} bytes (limit {AGENTS_BYTES}); some agents will not see "
+                        "the end of it, so move detail into docs/")
     if agents in texts:
         repo_map, offset = section(texts[agents], "Repository map")
         if not repo_map:

@@ -2,8 +2,8 @@
 
 {{One paragraph: what the project is, who it serves, and its technical shape.}}
 
-This is the canonical instruction file for coding agents. `CLAUDE.md` imports it; do not duplicate these rules in
-tool-specific files. Project facts belong in the documents linked below, not in an agent's private memory.
+This is the canonical instruction file for coding agents. `CLAUDE.md` and `GEMINI.md` import it; do not
+duplicate these rules in tool-specific files. Project facts belong in the documents linked below, not in an agent's private memory.
 
 ## Start here
 
@@ -153,6 +153,8 @@ Move a large domain vocabulary into `docs/GLOSSARY.md` and link it here.
 | --- | --- |
 | `{{path}}` | {{What it owns}} |
 | `AGENTS.md` | Canonical agent instructions |
+| `CLAUDE.md` | Pointer to `AGENTS.md` for Claude Code |
+| `GEMINI.md` | Pointer to `AGENTS.md` for Gemini CLI |
 | `ROADMAP.md` | Planned work with stable IDs |
 | `docs/README.md` | Documentation map and update triggers |
 | `docs/HANDOFF.md` | Current state, next steps, gotchas, and bounded session history |

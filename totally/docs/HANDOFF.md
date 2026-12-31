@@ -12,9 +12,13 @@ Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECI
 
 ## Current state
 
-Last updated: 2026-12-23, session 2, on `main`: Added optional local-model delegation (`D-005`, P4-01); handoff limits now fail the check, at 100 lines (`D-006`).
+Last updated: 2026-12-31, session 3, on `main`: Added the word-density warning (`D-007`, P2-01) and support for resuming with any model.
 
 **Session owner:** {{agent or tool}}, on `main`, since 2026-11-08. {{What is yours until the next handoff; delete this line when no session is live.}}
+
+**Current objective:** {{one sentence: the outcome being worked toward, with its roadmap ID, or "none".}}
+
+**Decisions in force for this work:** {{IDs with the reason in a few words; the full record is in DECISIONS.md.}}
 
 **Where things stand:**
 Totally is established in `totally/` with all 10 Non-Negotiables (`INV-001` through `INV-010`), Receipt Tags, the 5-stage Agent Routine, hermeneutic inquiry safeguards (*Drop the Assumptions*, *Ask First, Don't Guess*, *Why Is This Even Here?*, *Hit Pause & Regroup*, *Catch the Red Flag*), the Vibe Linter (`tools/check_totally.py`), and the interactive Field Manual (`index.html`).
@@ -23,6 +27,7 @@ Totally is established in `totally/` with all 10 Non-Negotiables (`INV-001` thro
 | Suite | Result | Receipt Tag |
 | :--- | :--- | :--- |
 | `python3 tools/check_totally.py --template` | 0 errors, 0 warnings | `[SAW_IT_MYSELF]` |
+| Word-density warnings on scratch copies: quiet, louder, nagging, superseded, exit code (2026-12-31, script not kept) | as designed | `[SAW_IT_MYSELF]` |
 | `tools/local_model.py` against a fake server (test script not kept) | 8/8 | `[SAW_IT_MYSELF]` |
 | `tools/local_model.py` with real models, seven tasks, one run each, from the root Manifold | `gemma4:12b` 6/7 (one wrong list); `qwen4` 6/7 (one timeout) | `[SAW_IT_MYSELF]` |
 
@@ -43,16 +48,25 @@ Totally is established in `totally/` with all 10 Non-Negotiables (`INV-001` thro
 
 ## Next steps (in order)
 
-1. P2-01: Add automated proposition word-density linter (<25 words per rule) to `check_totally.py`
-2. P2-02: Implement AST-level cross-validation between `docs/INVARIANTS.md` and codebase contracts
+1. P2-02: Implement AST-level cross-validation between `docs/INVARIANTS.md` and codebase contracts
 
 ## Open questions for maintainers
 
-- Q-001: Should proposition word-count checks in `check_totally.py` fail with exit 1 or warn with exit 0?
+None.
 
 ---
 
 ## Session log
+
+### Session 3: 2026-12-31: Word Density and Any-Model Resume
+
+**Contributor:** Gordon & Claude
+**Goal:** Warn about dense propositions, louder over time, and let any model resume from the documents.
+**Done:** P2-01
+**Changed:** `tools/check_totally.py`; added `GEMINI.md` and handoff fields for the objective and the decisions in force.
+**Decisions:** D-007
+**Verified:** `tools/check_totally.py --template` passed with 0 errors and 0 warnings; every warning level triggered on a scratch copy (`[SAW_IT_MYSELF]`).
+**Not verified:** `GEMINI.md` in Gemini CLI.
 
 ### Session 2: 2026-12-23: Optional Local Models
 

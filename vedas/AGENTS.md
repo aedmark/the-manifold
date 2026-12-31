@@ -53,6 +53,8 @@ The standard-library Python checker [`tools/check_vedas.py`](tools/check_vedas.p
 - Missing or malformed *Pramāṇa* tags in current state claims (`INV-003`).
 - Handoffs exceeding the 100-line cap or harboring more than 10 sessions (`INV-005`).
 
+It warns, without refusing, when a decision's proposition reaches 25 words (`INV-008`, `D-007`). The warning gets louder each session the wording survives. Shorten the wording without changing its meaning.
+
 ---
 
 ### 3. Nirukta: Canonical Lexicon (Names and Terms)
@@ -173,6 +175,7 @@ Things an agent must not change without explicit permission. Every rule includes
 | :--- | :--- | :--- |
 | `AGENTS.md` | Smṛti / Kalpa | Canonical agent instructions and session protocol |
 | `CLAUDE.md` | Smṛti / Pointer | Pointer importing `AGENTS.md` |
+| `GEMINI.md` | Smṛti / Pointer | One-line pointer importing `AGENTS.md` for Gemini CLI |
 | `README.md` | Smṛti / Overview | Public introduction and Vedic methodology |
 | `ROADMAP.md` | Jyotiṣa | Planned phases and stable task IDs |
 | `docs/README.md` | Smṛti / Map | Documentation ownership and update triggers |

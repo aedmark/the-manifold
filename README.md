@@ -41,7 +41,7 @@ at its own speed.
 | File | Owns | Update when |
 | --- | --- | --- |
 | [`AGENTS.md`](AGENTS.md) | Standing rules, authority, maintainer preferences, protected areas, zones, session ownership, repository map | A durable workflow rule or preference changes |
-| [`CLAUDE.md`](CLAUDE.md) | A one-line import of `AGENTS.md` | Almost never; it is a pointer |
+| [`CLAUDE.md`](CLAUDE.md), [`GEMINI.md`](GEMINI.md) | One-line imports of `AGENTS.md` | Almost never; they are pointers |
 | [`README.md`](README.md) | Purpose, quick start, and the public entry points | Onboarding or the public entry point changes |
 | [`ROADMAP.md`](ROADMAP.md) | Planned, active, finished, and dropped work with stable IDs | Planned status or scope changes |
 | [`docs/README.md`](docs/README.md) | Which document owns each kind of information, and update triggers | The documentation set changes |
@@ -56,7 +56,7 @@ at its own speed.
 | [`tools/check_docs.py`](tools/check_docs.py) | Placeholders, IDs, cross-references, links, duplicate sessions, handoff size, invisible characters | Documentation conventions change |
 | [`tools/local_model.py`](tools/local_model.py) | Optional: hands a small task to a local model | The local server or its interface changes |
 
-The template ships all thirteen documents and both tools so nothing is missing on day one. Delete what does not earn its upkeep,
+The template ships all thirteen documents, the Gemini pointer, and both tools so nothing is missing on day one. Delete what does not earn its upkeep,
 and remove its links and checker entries with it. A small, truthful set beats a comprehensive, abandoned one.
 
 ## The checker
@@ -69,11 +69,29 @@ It uses only the Python standard library (`re`, `sys`, `pathlib`). It exits non-
 duplicate or misfiled roadmap ID, an invalid decision or tension number, a dangling `P-`/`D-`/`Q-`/`T-` reference, a
 duplicate session, a broken relative link, a path in the `AGENTS.md` repository map that does not exist, or an
 invisible or bidirectional control character in a document. It warns, without failing, when `AGENTS.md` has no
-repository map, or when the handoff is missing its date, older than its newest session entry, over ten session entries,
+repository map or passes 24,000 bytes, or when the handoff is missing its date, older than its newest session entry, over ten session entries,
 or over 100 lines of current state.
 
 A clean run is not proof that the prose is true. It is proof that the documents are internally consistent. Code
 correctness still belongs to tests, diffs, and the “Does not prove” column.
+
+## Any model can resume
+
+Nothing here depends on an agent's own memory. A new session, on any model, needs `AGENTS.md` and `docs/HANDOFF.md`;
+the handoff carries the objective, the decisions in force, what is verified, what is outstanding, and the next step.
+
+| Agent | How it gets the rules |
+| --- | --- |
+| Claude Code | `CLAUDE.md` imports `AGENTS.md` |
+| Gemini CLI | `GEMINI.md` imports `AGENTS.md` |
+| Antigravity, Codex | Read `AGENTS.md` directly |
+| Anything else | Start with: "Read AGENTS.md and docs/HANDOFF.md, then state the next step." |
+
+Write the handoff for the least capable model that will read it: short sentences, exact commands, one next action.
+When switching between agents, update the handoff and commit before leaving, and set its session owner line so two agents
+do not edit at once.
+
+Antigravity cuts off a rules file over 24,000 bytes, so the checker warns when `AGENTS.md` passes that.
 
 ## Local models
 
@@ -92,7 +110,7 @@ delete the script, that section, and their table rows.
 
 ## Adopt it
 
-1. Copy the directory contents to the repository root.
+1. Copy the directory contents to the repository root. Delete `dev/`, which tracks the Manifold's own development.
 2. Replace every `{{...}}` placeholder. Run `python3 tools/check_docs.py` to find leftovers.
 3. Delete inapplicable sections and documents, then remove their links and checker entries.
 4. Describe the system as it exists. Record inherited choices as accepted decisions instead of pretending they were
@@ -114,6 +132,8 @@ python3 tools/check_docs.py --template
 
 That prints `0 error(s), 0 warning(s) in 13 file(s)`. Without `--template`, the checker lists every blank an adopter
 must fill. That is not a broken repository; it is the adoption checklist.
+
+The Manifold's own current state, for anyone working on the template, is in [`dev/HANDOFF.md`](dev/HANDOFF.md).
 
 The field manual is [`index.html`](index.html). It is the current front door. For three-speed epistemic extensions with
 mandatory proof badges and reciprocal invariant checkers, see [`vedas/`](vedas/README.md) (classical Sanskrit

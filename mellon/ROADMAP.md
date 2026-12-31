@@ -15,7 +15,7 @@ Status boxes: `[ ]` planned, `[~]` in progress, `[x]` finished, `[-]` dropped.
 
 ## Phase 2: Palantír Tooling & Verification
 
-- [ ] P2-01: Add automated Mithril Prose word-density linter (<25 words per proposition) to `check_mellon.py`
+- [x] P2-01: Add automated Mithril Prose word-density linter (<25 words per proposition) to `check_mellon.py`. Warns, never fails, and gets louder with extra words times sessions survived (`D-007`, 2026-12-31)
 - [ ] P2-02: Implement AST-level cross-validation between `docs/INVARIANTS.md` and codebase contracts
 - [ ] P2-03: Add automated Proof Badge validator comparing test runner receipts against `docs/HANDOFF.md` claims
 
