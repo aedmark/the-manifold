@@ -34,22 +34,52 @@ python3 tools/check_mellon.py
 
 | Command / Suite | Proof Badge | What It Proves (`[OBSERVED]`) | What It Does NOT Prove (`[UNTESTED]`) | Enforced Elder Runes |
 | :--- | :--- | :--- | :--- | :--- |
-| `python3 tools/check_mellon.py --template` | `[OBSERVED]` | Document structure is valid; links resolve; IDs and Proof Badges match; zero em dashes. Python code agrees with the invariants it cites (section 3). Warnings mark long or padded propositions. | Does not prove that application code compiles or passes runtime tests, or that an unflagged proposition is well written. | `INV-001` through `INV-010` |
+| `python3 tools/check_mellon.py --template` | `[OBSERVED]` | Document structure is valid; links resolve; IDs and Proof Badges match; zero em dashes. Code agrees with the invariants it cites (section 3). Claims agree with recorded runs (section 4). Warnings mark long or padded propositions. | Does not prove that application code compiles or passes runtime tests, or that an unflagged proposition is well written. | `INV-001` through `INV-010` |
 | Code Unit Tests (`{{unit_cmd}}`) | `[OBSERVED]` | Deterministic functions match expected inputs and outputs. | Does not prove UI layout on real devices or concurrency under load. | `INV-007`, `INV-008` |
 | Type / Schema Check (`{{type_cmd}}`) | `[DEDUCED]` | Static types and interfaces conform to declared contracts. | Does not prove absence of business-logic bugs. | `INV-002`, `INV-007` |
 
-### 3. Code Contracts (`D-010`)
+### 3. Code Contracts (`D-010`, `D-012`)
 
-The checker reads every Python file in the repository, except hidden folders, virtual environments, and installed packages. It never runs the code.
+The checker reads every file in Python, JavaScript, TypeScript, Go, Rust, Java, C, C++, C#, Ruby, and shell. It skips hidden folders, virtual environments, `node_modules`, `site-packages`, `vendor`, `target`, `dist`, `build`, and `.min.js` files, unless **Enforcement** names the file. It never runs the code.
 
 | To tie code to an invariant | Write | The checker then |
 | :--- | :--- | :--- |
-| Cite it | `# INV-003` in a comment or docstring | Fails if that invariant is not defined |
-| Mark a limit | `CURRENT_STATE_LINES = 100  # INV-005`, on the same line | Fails if the axiom states numbers and `100` is not one of them |
-| Name an enforcer | The file's path in backticks under the invariant's **Enforcement** | Fails if the file is missing or Python cannot read it; warns if it never cites the invariant |
-| Forbid packages | "imports only" standard library modules, in the same **Enforcement** line | Fails if that file, or a local module it uses, imports anything else (Python 3.10 or newer) |
+| Cite it | `# INV-003` in a comment or Python docstring, or the language's own comment, such as `// INV-003` | Fails if that invariant is not defined |
+| Mark a limit | `CURRENT_STATE_LINES = 100  # INV-005` or `const MAX_LINES = 100; // INV-005`, on the same line | Fails if the axiom states numbers and `100` is not one of them |
+| Name an enforcer | The file's path in backticks under the invariant's **Enforcement** | Fails if the file is missing or cannot be read; warns if it never cites the invariant |
+| Forbid packages | "imports only" standard library modules, in the same **Enforcement** line | Fails if that file, or a local module it uses, imports anything else (Python 3.10 or newer); warns that a file in another language was not checked |
 
 Write the number in the same form in both places: the checker does not match `10` with "ten", or `0.5` with "50%". To cite an invariant without comparing a number, put the comment on its own line. Imports made by name at run time, such as `importlib.import_module("x")`, are not seen.
+
+Python is parsed; the other languages are scanned for comments. That leaves blind spots:
+
+- A limit is compared only when its line ends with a plain number given to a name. `6 * 20`, `foo(120)`, and two settings on one line are left alone, as are numbers that start with 0, such as `0120`.
+- In a `.sh` file, `(#` and `[[ $x == *(#...` can be read as the start of a comment, which matters for zsh patterns.
+- Text between JSX tags is read as code, so `//` in it starts a comment.
+- A comment or string that never closes gets a warning naming the line, and that file is not checked.
+
+### 4. Receipts (`D-011`)
+
+Run a test through the checker to keep proof of it:
+
+```bash
+python3 tools/check_mellon.py --record -- pytest -q
+```
+
+The command runs from the directory that holds `AGENTS.md`, prints as usual, and returns its own exit code. Its receipt goes to `docs/receipts.jsonl`, one line for each command, and replaces that command's earlier receipt. Commit the file with the handoff. For a pipeline, record `sh -c '...'`.
+
+In the handoff's **Verified** table, write the same command alone in backticks in the first column. The checker then compares the row with the receipt:
+
+| The row | The checker |
+| :--- | :--- |
+| Hides a failed run, or gives a test count the run did not print | Fails |
+| Is tagged `[OBSERVED]` with no receipt, or one older than "Last updated" and not dated in the row | Warns |
+| Is tagged `[UNTESTED]`, but a run is recorded | Warns |
+| Has other words beside the command in the first column | Compares it if a receipt exists; otherwise says nothing |
+
+A **What works** bullet that names a recorded command in backticks is compared the same way.
+
+A receipt holds the command, exit code, date, and up to 20 lines that contain test counts, never the whole output. Keep secrets out of the command itself, and read the line it prints before committing. Test counts are recognized in the form "27 passed", "Failures: 0", or "27/27"; a run that prints none is compared by exit code only.
 
 ---
 

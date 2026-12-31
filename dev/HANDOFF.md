@@ -12,7 +12,7 @@ first, ten entries at most. `tools/check_docs.py` does not read this file, so it
 
 ## Current state
 
-_Last updated: 2026-12-31, session 2, on `main` after `5daee09`._
+_Last updated: 2026-12-31, session 2, on `main` after `4b27fd1`._
 
 **Session owner:** none.
 
@@ -23,11 +23,11 @@ the documents alone.
 
 **Where things stand:** The root template and its three editions (`vedas/`, `mellon/`, `totally/`) are complete and
 pass their checkers in template mode. The latest work (2026-12-31) lets any model resume from the documents, and warns
-about long or padded decisions in the three editions, whose checkers also compare Python code with the invariants. The
-READMEs and field manuals describe all of it. No work is in progress. The biggest gap is evidence: the comparison and
-benchmark items in the edition roadmaps have not been run.
+about long or padded decisions in the three editions. Their checkers also compare code in eleven languages with the
+invariants, and handoff claims with recorded test runs. The READMEs and field manuals describe all of it. No work is in
+progress. The biggest gap is evidence: the comparison and benchmark items in the edition roadmaps have not been run.
 
-**Verified** (2026-12-31, on `5daee09` plus the code-contract check, Linux)
+**Verified** (2026-12-31, on `4b27fd1` plus the receipts check and the added languages, Linux)
 
 | Command | Result |
 | --- | --- |
@@ -38,6 +38,10 @@ benchmark items in the edition roadmaps have not been run.
 | `cmp` of `tools/local_model.py` against each edition's copy | identical |
 | Density and entropy test on scratch copies, 16 cases in each of 3 editions (script not kept) | 48 of 48 |
 | Code-contract test on scratch copies, 27 cases in each of 3 editions (script not kept) | 81 of 81 |
+| Added-language test on scratch copies, 414 cases in each of 3 editions (script not kept) | 1,242 of 1,242 |
+| Comment scanner against Pygments 2.21.1 on 2,760 installed source files | 173 of 127,096 comment lines differ |
+| Receipts test on scratch copies, 51 cases in each of 3 editions (script not kept) | 153 of 153 |
+| `--record` with real `unittest`, `node --test`, and `cargo test` runs, in a scratch copy of Vedas | honest claims pass, false ones fail |
 | The three edition checkers on Python 3.10, 3.12, 3.14, and 3.15 | 0 errors, 0 warnings |
 | Resume from this file alone, one run each: `gemma4:12b`, `llama3.1:8b` | both named the right next step |
 
@@ -55,7 +59,7 @@ benchmark items in the edition roadmaps have not been run.
 - Each edition has its own roadmap, decisions, and handoff. IDs such as `P2-01` and `D-005` mean different things in
   different editions; name the edition when citing one.
 - `tools/local_model.py` exists in four identical copies. Change all four together. The word-density,
-  token-entropy, and code-contract code is identical in the three edition checkers. Change those together too.
+  token-entropy, code-contract, and receipts code is identical in the three edition checkers. Change those together too.
 - Word density counts only the `Proposition` line of a decision, and its age comes from the `Decisions:` lines in the
   session log. A decision missing from the log never gets louder.
 - The root checker warns about an over-long handoff; the edition checkers fail (`D-006` in each edition).
@@ -68,7 +72,8 @@ benchmark items in the edition roadmaps have not been run.
 
 Later, from the edition roadmaps; the maintainer has not set an order:
 
-2. `P2-03` in each edition: check proof tags against test output.
+2. `P2-06` in each edition: check imports in Node, Go, and Rust. It is the second half of the maintainer's request for
+   more languages; the split is the agent's proposal.
 3. Phase 3 in each edition: benchmarks and comparisons.
 
 ## Open questions for the maintainer
@@ -94,6 +99,10 @@ None.
 - **2026-12-31: The edition checkers compare Python code with the invariants.** This is `P2-02`; `D-010` in each edition
   has the details and limits. The maintainer approved adding `tools/local_model.py` to `INV-001` in each edition. The
   root checker still reads only documents, because the root has no `INVARIANTS.md`.
+- **2026-12-31: Other languages are scanned with patterns, never parsed.** This is `P2-05`; `D-012` in each edition has
+  the details and blind spots. A parser would add a dependency.
+- **2026-12-31: The edition checkers compare handoff claims with recorded runs.** This is `P2-03`; `D-011` in each
+  edition has the details. The root checker does not, because the root handoff form has no proof tags.
 - **2026-12-31: No memory MCP server.** It would hold a second copy of what the handoff, roadmap, and decisions
   already own, outside version control and the checker, and would add setup to a template that promises none.
   Switching between Claude, Codex, and Antigravity does not change this: all three read the same files, and a server
@@ -115,6 +124,8 @@ brought it to Mellon and Totally, and updated the READMEs, `TESTING.md` files, a
 Vedas copy command, which left out `ROADMAP.md` and the agent pointers, and sideways scrolling and squeezed step text
 on the edition pages at phone width. After `934f745`, resolved `T-001` in all three editions (`D-009`).
 After `5daee09`, added the code-contract check to all three (`P2-02`, `D-010`).
+After `4b27fd1`, added the receipts check (`P2-03`, `D-011`) and put more languages on the roadmaps (`P2-05`, `P2-06`).
+Then added ten languages to the code-contract check (`P2-05`, `D-012`).
 **Problems / surprises:** Antigravity cuts off a rules file over 24,000 bytes. The largest here is under 17 KB.
 **Next session should start with:** Next step 1.
 

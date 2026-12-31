@@ -96,7 +96,25 @@ Open questions: `Q-NNN` in strict ascending order.
 - **Proposition:** `tools/check_mellon.py` parses Python with `ast` and fails when code contradicts `docs/INVARIANTS.md` on cited IDs, marked constants, enforcement files, or allowed imports.
 - **Alternatives:** A machine-readable contract block in `INVARIANTS.md`, which would mean editing protected text; plain text search, which cannot tell a citation from an invoice number; a parser for each language, which breaks `INV-001`.
 - **Rationale:** `INVARIANTS.md` named this checker as the enforcer of rules its code never cited, and nothing compared the limits in the code with the limits in the rules. A comment on the constant ties the two together.
-- **Consequence:** Python only; other languages get an existence check for files named under **Enforcement**. A constant passes if its number appears anywhere in the axiom, so swapping two limits of one invariant is missed. Agreement on names and numbers does not prove the code behaves as the axiom says. The maintainer approved naming `tools/local_model.py` under `INV-001` (2026-12-31), so its imports are checked too; a project that deletes the script must also remove it there. How to mark code is in [`TESTING.md`](TESTING.md).
+- **Consequence:** Python only at first; `D-012` adds other languages. Any language not listed there gets an existence check for files named under **Enforcement**. A constant passes if its number appears anywhere in the axiom, so swapping two limits of one invariant is missed. Agreement on names and numbers does not prove the code behaves as the axiom says. The maintainer approved naming `tools/local_model.py` under `INV-001` (2026-12-31), so its imports are checked too; a project that deletes the script must also remove it there. How to mark code is in [`TESTING.md`](TESTING.md).
+
+---
+
+## D-011: Claims Are Checked Against Recorded Runs
+- **Elder Rune Link:** [`INV-003`](INVARIANTS.md), [`INV-007`](INVARIANTS.md)
+- **Proposition:** `tools/check_mellon.py --record` stores each run's exit code and test counts; handoff claims contradicting them fail the check.
+- **Alternatives:** Read whole test logs, which are large, differ by tool, and can hold secrets; run the tests from the checker, which would make a document check slow and unsafe; trust the tag alone.
+- **Rationale:** `[OBSERVED]` was only a word: the checker saw that a tag was present, never whether a run backed it. A small receipt can be committed, so the next session can check the claim too.
+- **Consequence:** A contradiction fails; a missing or old receipt warns. Receipts keep the command, exit code, date, and test-count lines only. They show what one machine recorded, and a person or agent can still write a false one by hand. Claims in free text that name no recorded command are not compared. The checker skips its own command, because running it is the proof.
+
+---
+
+## D-012: Other Languages Are Scanned, Not Parsed
+- **Elder Rune Link:** [`INV-001`](INVARIANTS.md), [`INV-004`](INVARIANTS.md)
+- **Proposition:** `tools/check_mellon.py` finds comments and marked constants outside Python with one pattern per language, never a parser.
+- **Alternatives:** Tree-sitter or Pygments, which break `INV-001`; each language's own compiler, which must be installed and may run project code; plain text search, which mistakes strings for comments.
+- **Rationale:** Citations and limits sit in comments and on single lines, so the checker only has to tell comments from strings. A table row per language keeps that small, and adding a language means adding a row.
+- **Consequence:** JavaScript, TypeScript, Go, Rust, Java, C, C++, C#, Ruby, and shell are read. A marked constant is found only when its line ends with a plain number given to a name. A file with an unclosed comment or string gets a warning and is not checked. Folders named `build`, `dist`, `target`, and `vendor` are skipped, for Python too. Imports are checked in Python only. Known blind spots are in [`TESTING.md`](TESTING.md).
 
 ---
 

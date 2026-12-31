@@ -7,6 +7,8 @@ Format: newest release first.
 
 ## Unreleased
 
+- `tools/check_mellon.py` also checks cited invariants and marked limits in JavaScript, TypeScript, Go, Rust, Java, C, C++, C#, Ruby, and shell. It now skips folders named `build`, `dist`, `target`, and `vendor` (`D-012`).
+- `tools/check_mellon.py --record -- COMMAND` runs a command and keeps a receipt in `docs/receipts.jsonl`. The checker fails when a claim in the handoff contradicts its receipt, and warns when an observed command has no receipt or an old one (`D-011`).
 - `INV-001` also names `tools/local_model.py`, so the checker fails if that script imports anything outside the standard library.
 - `tools/check_mellon.py` compares Python code with `docs/INVARIANTS.md`. It fails on an undefined invariant in a comment or docstring, a marked constant whose number the invariant does not state, a missing or unreadable file named under **Enforcement**, or a forbidden import (`D-010`).
 - Settled where brevity applies: the 25-word limit covers a decision's proposition, and the detail readers need goes in its other fields, `AGENTS.md`, or `ARCHITECTURE.md` (`D-009`).

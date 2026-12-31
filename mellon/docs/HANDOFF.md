@@ -12,7 +12,7 @@ Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Decisions: [DECISIONS.md](DECI
 
 ## Current state
 
-Last updated: 2026-12-31, session 3, on `main`: Added word-density and token-entropy warnings (`D-007`, `D-008`, P2-01, P2-04) and support for resuming with any model. Resolved the brevity-against-onboarding tension (`D-009`). The checker now compares Python code with the invariants (`D-010`, P2-02).
+Last updated: 2026-12-31, session 3, on `main`: Added word-density and token-entropy warnings (`D-007`, `D-008`, P2-01, P2-04) and support for resuming with any model. Resolved the brevity-against-onboarding tension (`D-009`). The checker now compares code with the invariants, in Python (`D-010`, P2-02) and ten more languages (`D-012`, P2-05), and claims here with recorded runs (`D-011`, P2-03).
 
 **Session owner:** {{agent or tool}}, on `main`, since 2026-11-08. {{What is yours until the next handoff; delete this line when no session is live.}}
 
@@ -29,6 +29,9 @@ Mellon is established in `mellon/` with all 10 Elder Runes (`INV-001` through `I
 | `python3 tools/check_mellon.py --template` | 0 errors, 0 warnings | `[OBSERVED]` |
 | Density and entropy warnings on scratch copies: every level, superseded, exit code (2026-12-31, script not kept) | 16/16 | `[OBSERVED]` |
 | Code contracts on scratch copies: each planted defect caught, each lookalike left alone, and the old checker missed every defect (2026-12-31, script not kept) | 27/27 | `[OBSERVED]` |
+| Ten more languages on scratch copies: each planted defect caught, each lookalike left alone, and the old checker missed every defect (2026-12-31, script not kept) | 414/414 | `[OBSERVED]` |
+| Comment lines in 2,760 installed source files, compared with Pygments 2.21.1 (2026-12-31, script not kept) | 173 of 127,096 lines differ; those read were Pygments' own errors or different labels (preprocessor lines, script headers), except one zsh pattern | `[OBSERVED]` |
+| Receipts on scratch copies: claims, honest failures, seven test tools' output, and `--record` itself (2026-12-31, script not kept) | 51/51 | `[OBSERVED]` |
 | `tools/check_mellon.py --template` on Python 3.10, 3.12, 3.14, and 3.15 | 0 errors, 0 warnings | `[OBSERVED]` |
 | `tools/local_model.py` against a fake server (test script not kept) | 8/8 | `[OBSERVED]` |
 | `tools/local_model.py` with real models, seven tasks, one run each, from the root Manifold | `gemma4:12b` 6/7 (one wrong list); `qwen4` 6/7 (one timeout) | `[OBSERVED]` |
@@ -41,6 +44,8 @@ Mellon is established in `mellon/` with all 10 Elder Runes (`INV-001` through `I
 
 **Not verified (`[UNTESTED]` boundaries):**
 - Live multi-agent concurrent edits on the same branch.
+- Receipts from pytest, Jest, Maven, or Go; `unittest`, `node --test`, and `cargo test` were recorded for real, the first two failing on purpose.
+- Go, Java, Ruby, C#, and JSX beyond the planted cases: 1, 4, 14, 16, and 1 installed files were available to compare.
 - Code contracts in a real adopted project; only this edition's own tools and planted files were checked.
 - Token entropy on propositions people wrote carelessly; the padded trials were written by hand or by one local model.
 - `tools/local_model.py` on another machine, another Ollama version (tried on 0.40.23), or with a real cloud-hosted model.
@@ -52,7 +57,7 @@ Mellon is established in `mellon/` with all 10 Elder Runes (`INV-001` through `I
 
 ## Next steps (in order)
 
-1. P2-03: Add automated Proof Badge validator comparing test runner receipts against `docs/HANDOFF.md` claims
+1. P2-06: Extend the import check to Node, Go, and Rust
 
 ## Open questions for maintainers
 
@@ -66,9 +71,9 @@ None.
 
 **Contributor:** Gordon & Claude
 **Goal:** Warn about dense propositions, louder over time, and let any model resume from the documents.
-**Done:** P2-01, P2-02, P2-04
+**Done:** P2-01, P2-02, P2-03, P2-04, P2-05
 **Changed:** `tools/check_mellon.py`; added `GEMINI.md` and handoff fields for the objective and the decisions in force.
-**Decisions:** D-007, D-008, D-009, D-010
+**Decisions:** D-007, D-008, D-009, D-010, D-011, D-012
 **Verified:** `tools/check_mellon.py --template` passed with 0 errors and 0 warnings; every warning level triggered on a scratch copy (`[OBSERVED]`).
 **Not verified:** `GEMINI.md` in Gemini CLI.
 

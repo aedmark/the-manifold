@@ -3,6 +3,7 @@
 
     python3 tools/check_mellon.py              # from within mellon/ or repo root
     python3 tools/check_mellon.py --template   # template mode: {{placeholders}} allowed
+    python3 tools/check_mellon.py --record -- COMMAND   # run COMMAND from the edition's root and keep a receipt
 
 Enforces:
   1. Standard Manifold Integrity:
@@ -23,21 +24,29 @@ Enforces:
      - Warns when AGENTS.md is large enough that some agents would cut it off.
      - Warns on a decision's Proposition of 25 words or more, or one mostly made of filler and repetition (low token
        entropy). Louder the longer it survives. Never fails for it.
-     - Code contracts, by parsing Python (D-010): invariants cited in comments and docstrings exist; a constant whose
-       line cites an invariant has a number that invariant states; files named under Enforcement exist, cite the
-       invariant (warning), and import only the standard library where the invariant says so.
+     - Code contracts (D-010, D-012): invariants cited in comments and docstrings exist; a constant whose line cites an
+       invariant has a number that invariant states; files named under Enforcement exist and cite the invariant
+       (warning). Python is parsed; the languages in LANGUAGES are scanned for comments.
+     - Python files named under Enforcement import only the standard library where the invariant says so.
+     - Receipts (D-011): a claim in docs/HANDOFF.md that names a recorded command agrees with its last recorded run.
+       Only --record runs anything.
      - No Black Speech (INV-006): zero em dashes across all prose.
 
 Standard library only (INV-001).
 """
 import ast
+import datetime
 import io
+import json
 import math
 import os
 import re
+import shlex
+import subprocess
 import sys
 import tokenize
 import warnings as python_warnings
+from collections import deque
 from pathlib import Path
 
 # Resolve ROOT to the mellon/ directory
@@ -81,10 +90,55 @@ DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 LINK_RE = re.compile(r"\]\(([^)\s]+)\)|\b(?:href|src)=\"([^\"]+)\"")
 BADGE_RE = re.compile(r"\[(OBSERVED|DEDUCED|CONTRACT|HYPOTHESIS|UNTESTED)\]")
 
-# Code contracts (D-010). Only Python is parsed, because the standard library has no parser for other languages.
-SKIP_DIRS = {"__pycache__", "node_modules", "site-packages"}
+# Code contracts (D-010). Folders that hold other people's code or build output are not read.
+SKIP_DIRS = {"__pycache__", "node_modules", "site-packages", "vendor", "target", "dist", "build"}
+
+# Languages other than Python (D-012). The standard library cannot parse them, so each entry only says what a comment
+# looks like, and what else can hold the same characters without being one: strings, characters, and patterns.
+# Groups: comment, skip (not a comment), nest (a block comment that nests), regex (only where a value may start),
+# tick and brace (strings holding code that holds strings: `${}` in JavaScript, "$()" in shell), open (never closed).
+SLASHES = r"(?P<comment>//[^\n]*|/\*.*?\*/)"
+QUOTED = r'"(?:\\.|[^"\\\n])*"'
+CHARACTER = r"(?<!\w)(?:u8|[uULb])?'(?:\\.[^'\n]*|[^\\'\n])'"
+PATTERN = r"(?P<regex>/(?![/*])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n\[])+/)"
+HEREDOC = r"""(?<!<)<<[-~]?{space}(?P<q>['"]?)(?P<tag>[A-Za-z_]\w*)(?P=q)[^\n]*\n(?:.*?\n)??[ \t]*(?P=tag)[ \t]*(?=\n|\Z)"""
+C_LIKE = rf"{SLASHES}|(?P<skip>{{}}{QUOTED}|{CHARACTER})|(?P<open>/\*)"
+JAVASCRIPT = rf"{SLASHES}|(?P<skip>{QUOTED}|'(?:\\.|[^'\\\n])*')|{PATTERN}|(?P<tick>`)|(?P<brace>[{{}}])|(?P<open>/\*)"
+LANGUAGES = {suffix: re.compile(pattern, flags=re.S | re.M) for suffixes, pattern in (
+    (".js .mjs .cjs .jsx .ts .mts .cts .tsx", JAVASCRIPT),
+    (".go", C_LIKE.format(r"`[^`]*`|")),
+    (".java", C_LIKE.format(r'"""(?:\\.|[^\\])*?"""|')),
+    (".c .h .cc .cpp .cxx .hh .hpp .hxx", C_LIKE.format(r'(?<!\w)(?:u8|[uUL])?R"(?P<d>[^\s()\\]*)\(.*?\)(?P=d)"|')),
+    (".cs", C_LIKE.format(r'\$*(?P<d>"{3,}).*?(?P=d)|(?:@\$?|\$@)"(?:[^"]|"")*"|')),
+    (".rs", rf'(?P<comment>//[^\n]*)|(?P<nest>/\*)|(?P<skip>(?<!\w)(?:b|c)?r(?P<d>#*)".*?"(?P=d)|"(?:\\.|[^"\\])*"'
+            rf"|{CHARACTER})"),
+    (".rb", r"(?P<comment>^=begin\b.*?^=end\b[^\n]*|#[^\n]*)|(?P<skip>" + HEREDOC.replace("{space}", "")
+            + rf"|{QUOTED}|'(?:\\.|[^'\\\n])*'|%[qQwWiI]?(?:\([^)]*\)|\[[^\]]*\]|\{{[^}}]*\}}))|{PATTERN}|(?P<open>^=begin\b)"),
+    (".sh .bash", r"(?P<comment>(?<![^\s;&|()])#[^\n]*)|(?P<skip>\\.|" + HEREDOC.replace("{space}", r"[ \t]*")
+                  + r"""|\$'(?:\\.|[^'\\])*'|'[^']*')|(?P<tick>")|(?P<brace>[()])|(?P<open>')"""),
+) for suffix in suffixes.split()}
+BEFORE_PATTERN_RE = re.compile(r"(?:^|[(,=:\[!&|?{;+*%~^-]|=>|\b(?:return|typeof|case|in|of|delete|void|throw|new|else|do|"
+                               r"yield|await|if|unless|when|and|or|not|while|until|then))$")
+TEMPLATE_RES = {"`": re.compile(r"(?:[^`\\$]|\\.|\$(?!\{))*(`|\$\{|\Z)", flags=re.S),
+                '"': re.compile(r'(?:[^"\\$]|\\.|\$(?!\())*("|\$\(|\Z)', flags=re.S)}
+DIGITS = r"0[xX][\da-fA-F_']+|0[bB][01_']+|0[oO][0-7_']+|\d[\d_']*(?:\.\d[\d_']*)?(?:[eE][+-]?\d+)?"
+SET_NUMBER_RE = re.compile(
+    r"(?:(?:\b(?:const|var|let|static)\s+)?(?P<name>[A-Za-z_$][\w$]*)(?:\s*:[^=:]+|\s+[\w.*]+)??\s*(?<![=!<>+\-*/%&|^~:]):?="
+    r"|^\s*(?P<key>[A-Za-z_$][\w$]*):(?!:)|^\s*#\s*define\s+(?P<macro>\w+)\s)"
+    rf"\s*(?P<sign>-?)\s*(?P<number>{DIGITS})(?:[uUlLfFdDmMn]{{0,3}}|_?(?:[iu](?:8|16|32|64|128|size)|f32|f64))"
+    r"(?:\s+as\s+const)?\s*[;,]?\s*$")
 CODE_PATH_RE = re.compile(r"`((?:[\w.-]+/)*[\w.-]+\.py|(?:[\w.-]+/)+[\w.-]+\.\w+)`")
 NUMBER_RE = re.compile(r"(?<![\w.])(?<![A-Za-z]-)\d+(?:,\d{3})*(?:\.\d+)?")
+
+# Receipts (INV-003, D-011): what --record keeps about a run, and how a claim is compared with it.
+RECEIPTS = "docs/receipts.jsonl"
+RECEIPT_LINES = 20
+RECEIPT_WIDTH = 200
+COUNT_RE = re.compile(r"\b(\d+)\s+(?:tests?\s+)?(pass|fail|error|warn|skip|test)|"
+                      r"\b(pass|fail|error|warn|skip|test)\w*(?: run)?(?::\s+|=)(\d+)|^[#ℹ] (pass|fail|skip|test)\w* (\d+)",
+                      flags=re.I | re.M)
+OBSERVED_RE = re.compile(r"\[(?:OBSERVED|SAW_IT_MYSELF)\]")
+NOT_RUN_RE = re.compile(r"\[(?:UNTESTED|NO_RECEIPTS|HYPOTHESIS|VIBE_CHECK)\]")
 
 errors, warnings = [], []
 
@@ -170,14 +224,105 @@ def invariant_contracts(text: str) -> dict:
     return contracts
 
 
-def python_files() -> list:
-    """Return every Python file under ROOT, leaving out hidden folders, virtual environments, and installed packages."""
+def code_files() -> list:
+    """Return every file under ROOT in a known language, leaving out hidden folders, virtual environments, and SKIP_DIRS."""
     found = []
     for folder, subfolders, names in os.walk(ROOT):
         subfolders[:] = sorted(d for d in subfolders if not d.startswith(".") and d not in SKIP_DIRS
                                and not os.path.exists(os.path.join(folder, d, "pyvenv.cfg")))
-        found += [Path(folder, n) for n in sorted(names) if n.endswith(".py")]
+        found += [Path(folder, n) for n in sorted(names)
+                  if (n.endswith(".py") or Path(n).suffix in LANGUAGES) and not n.endswith(".min.js")]
     return found
+
+
+def scan_comments(text: str, language: re.Pattern) -> tuple:
+    """Return (the code with comments and strings blanked out, {line: comment text on it}).
+
+    Raises SyntaxError when a comment, string, or template is never closed, since the rest cannot be trusted.
+    """
+    code, comments, before, pos, templates = [], {}, "", 0, []
+
+    def unclosed(at):
+        return SyntaxError("never closed", ("", text.count("\n", 0, at) + 1, 0, ""))
+
+    def template(quote, at):
+        # From inside a string that can hold code: go to its end, or to the code it holds.
+        m = TEMPLATE_RES[quote].match(text, at)
+        if not m.group(1):
+            raise unclosed(at)
+        if m.group(1) != quote:
+            templates.append([quote, 0])
+        return m.end()
+
+    while True:
+        m = language.search(text, pos)
+        plain = text[pos:m.start() if m else len(text)]
+        code.append(plain)
+        before = plain.rstrip()[-20:] or before
+        if not m:
+            break
+        kind, start, end = m.lastgroup, m.start(), m.end()
+        if kind == "open":
+            raise unclosed(start)
+        if kind == "nest":
+            depth = 1
+            while depth:
+                edge = re.compile(r"/\*|\*/").search(text, end)
+                if not edge:
+                    raise unclosed(start)
+                depth += 1 if edge.group() == "/*" else -1
+                end = edge.end()
+            kind = "comment"
+        elif kind == "regex" and not BEFORE_PATTERN_RE.search(before):
+            kind, end = "code", start + 1
+        elif kind == "tick":
+            end = template(m.group(), end)
+        elif kind == "brace":
+            if templates and m.group() in "})" and not templates[-1][1]:
+                end, kind = template(templates.pop()[0], end), "tick"
+            else:
+                if templates:
+                    templates[-1][1] += 1 if m.group() in "{(" else -1
+                kind = "code"
+        found = text[start:end]
+        if kind == "code":
+            code.append(found)
+            before = found
+        else:
+            code.append(re.sub(r"[^\n]", " ", found) if kind == "comment" else '"' + re.sub(r"[^\n]", " ", found[1:]))
+            if kind == "comment":
+                first = text.count("\n", 0, start) + 1
+                for n, line in enumerate(found.split("\n"), first):
+                    comments[n] = f"{comments.get(n, '')} {line}"
+            else:
+                before = found[-1] if found.endswith(("${", "$(")) else '"'
+        pos = end
+    if templates:
+        raise unclosed(len(text))
+    return "".join(code), comments
+
+
+def scanned_constants(code: str) -> list:
+    """Return (name, value, line) for each line that ends by giving a name a plain number."""
+    found = []
+    for n, line in enumerate(code.split("\n"), 1):
+        m = SET_NUMBER_RE.search(line)
+        digits = re.sub(r"[_']", "", m.group("number")) if m else ""
+        if not m or re.match(r"0\d", digits):  # 0100 is 64 in some languages and 100 in others
+            continue
+        value = int(digits, 0) if re.fullmatch(r"0[xXbBoO].*|\d+", digits) else float(digits)
+        found.append((m.group("name") or m.group("key") or m.group("macro"), -value if m.group("sign") else value, n))
+    return found
+
+
+def read_code(path: Path) -> tuple:
+    """Return ({line: invariants cited there}, {line: comment}, [(name, value, line) of each constant])."""
+    if path.suffix == ".py":
+        tree, cited, comments = parse_python(path)
+        return cited, comments, numeric_constants(tree)
+    code, comments = scan_comments(path.read_text(encoding="utf-8", errors="replace"), LANGUAGES[path.suffix])
+    cited = {n: re.findall(r"\bINV-\d{3}\b", comment) for n, comment in comments.items()}
+    return {n: ids for n, ids in cited.items() if ids}, comments, scanned_constants(code)
 
 
 def parse_python(path: Path) -> tuple:
@@ -244,7 +389,7 @@ def outside_imports(start: Path) -> list:
 
 
 def check_code(place, contracts: dict):
-    """Compare docs/INVARIANTS.md with the Python code, in both directions (D-010). `place` gives an entry's location."""
+    """Compare docs/INVARIANTS.md with the code, in both directions (D-010, D-012). `place` gives an entry's location."""
     def at(path, line):
         return f"{Path(os.path.relpath(path, ROOT)).as_posix()}:{line}"
 
@@ -256,21 +401,21 @@ def check_code(place, contracts: dict):
             else:
                 errors.append(f"{place(inv)}: {inv} says {target} enforces it, but that file does not exist")
 
-    for path in sorted({p for p in named if p.suffix == ".py"} | set(python_files())):
+    for path in sorted({p for p in named if p.suffix == ".py" or p.suffix in LANGUAGES} | set(code_files())):
         invariants = named.get(path, [])
         try:
             if not invariants and b"INV-" not in path.read_bytes():
                 continue
-            tree, cited, comments = parse_python(path)
+            cited, comments, constants = read_code(path)
         except (SyntaxError, ValueError, RecursionError, OSError, tokenize.TokenError) as e:
-            message = f"{at(path, getattr(e, 'lineno', None) or 1)}: not checked against INVARIANTS.md; Python cannot read it"
+            message = f"{at(path, getattr(e, 'lineno', None) or 1)}: not checked against INVARIANTS.md; it cannot be read from here on"
             (errors if invariants else warnings).append(message)
             continue
         for line, ids in sorted(cited.items()):
             for inv in ids:
                 if inv not in contracts:
                     errors.append(f"{at(path, line)}: {inv} is not in INVARIANTS.md")
-        for name, value, line in numeric_constants(tree):
+        for name, value, line in constants:
             for inv in INVARIANT_RE.findall(comments.get(line, "")):
                 numbers = contracts.get(f"INV-{inv}", (0, set(), ""))[1]
                 if numbers and abs(value) not in numbers:
@@ -282,6 +427,9 @@ def check_code(place, contracts: dict):
                                 f"cites {inv}")
             if not re.search(r"\bimports? only\b.*\bstandard\b", contracts[inv][2], flags=re.S):
                 continue
+            if path.suffix != ".py":
+                warnings.append(f"{at(path, 1)}: imports not checked against {inv}; only Python imports can be")
+                continue
             if not hasattr(sys, "stdlib_module_names"):
                 warnings.append(f"{at(path, 1)}: imports not checked against {inv}; that needs Python 3.10 or newer")
                 continue
@@ -292,7 +440,141 @@ def check_code(place, contracts: dict):
                 errors.append(f"{at(path, 1)}: imports not checked against {inv}; Python cannot read a module it uses")
 
 
+def counts(text: str) -> list:
+    """Return (kind, number) for each count in a test summary, such as ("pass", 27) for "27 passed"."""
+    return [((a or b or c).lower(), int(x or y or z)) for x, a, b, y, c, z in COUNT_RE.findall(text)]
+
+
+def load_receipts() -> dict:
+    """Return {command as a tuple of words: its latest receipt}."""
+    receipts, path = {}, ROOT / RECEIPTS
+    if not path.is_file():
+        return receipts
+    for number, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
+        if not line.strip():
+            continue
+        try:
+            receipt = json.loads(line)
+            key = tuple(shlex.split(receipt["command"]))
+            datetime.date.fromisoformat(receipt["date"])
+            if type(receipt["exit"]) is not int or not all(isinstance(s, str) for s in receipt["summary"]):
+                raise ValueError
+        except (ValueError, KeyError, TypeError, AttributeError):
+            errors.append(f"{RECEIPTS}:{number}: not a receipt; delete the line and record the command again")
+            continue
+        if key not in receipts or receipt["date"] >= receipts[key]["date"]:
+            receipts[key] = receipt
+    return receipts
+
+
+def record_run(command: list) -> int:
+    """Run a command from ROOT, show its output, and keep its exit code and test counts. Returns the exit code."""
+    if not command:
+        print("usage: --record -- COMMAND [ARGUMENT ...]", file=sys.stderr)
+        return 2
+    receipts = load_receipts()
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        return 2
+    try:
+        process = subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                   encoding="utf-8", errors="replace")
+    except OSError as e:
+        print(f"nothing recorded: cannot run {command[0]}: {e.strerror}", file=sys.stderr)
+        return 2
+    kept = deque(maxlen=RECEIPT_LINES)
+    try:
+        for line in process.stdout:
+            print(line, end="", flush=True)
+            line = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", line).strip()
+            if counts(line):
+                kept.append(line[:RECEIPT_WIDTH])
+        code = process.wait()
+    except KeyboardInterrupt:
+        process.kill()
+        print("nothing recorded: interrupted", file=sys.stderr)
+        return 130
+    receipt = {"command": shlex.join(command), "exit": code, "date": datetime.date.today().isoformat(),
+               "summary": list(kept)}
+    receipts[tuple(command)] = receipt
+    lines = sorted(json.dumps(r, ensure_ascii=False) for r in receipts.values())
+    draft = ROOT / f"{RECEIPTS}.tmp"
+    draft.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    os.replace(draft, ROOT / RECEIPTS)
+    print(f"recorded in {RECEIPTS}: {json.dumps(receipt, ensure_ascii=False)}", file=sys.stderr)
+    return code if code >= 0 else 1
+
+
+def contradiction(claim: str, receipt: dict) -> str:
+    """Say how a claim disagrees with a recorded run, or return an empty string."""
+    ratios = [(int(a), int(b)) for a, b in re.findall(r"(?<![\w/.-])(\d+)/(\d+)(?![\w/.-])", claim)]
+    claimed = counts(re.sub(r"\d+/\d+", " ", claim))
+    if receipt["exit"]:
+        admits = re.sub(r"\b(?:0|no|zero|without)\s+\w+", " ", claim, flags=re.I)
+        if not (re.search(r"\b(?:fail|error|crash)", admits, flags=re.I) or any(a < b for a, b in ratios)
+                or re.search(rf"\bexit\w*\s+(?:code\s+)?{receipt['exit']}\b", claim, flags=re.I)):
+            return f"it exited {receipt['exit']}, and the claim does not say it failed"
+    recorded = counts("\n".join(receipt["summary"]))
+    if not recorded:
+        return ""
+    by_kind = {}
+    for kind, n in recorded:
+        by_kind.setdefault(kind, []).append(n)
+    # Several suites in one run each print a count, so a claim may give their total.
+    known = {kind: {*ns, sum(ns)} for kind, ns in by_kind.items()}
+    everything = {n for ns in known.values() for n in ns}
+    total = sum(sum(ns) for kind, ns in by_kind.items() if kind in ("pass", "fail", "error", "skip"))
+    for kind, n in claimed:
+        if n not in known.get(kind, everything | {0}):
+            return f"the claim counts {n} ({kind}), and the run printed: {' / '.join(receipt['summary'])}"
+    for a, b in ratios:
+        if a not in everything or b not in everything | {total}:
+            return f"the claim says {a}/{b}, and the run printed: {' / '.join(receipt['summary'])}"
+    return ""
+
+
+def check_receipts(path: Path, text: str):
+    """Compare the claims under Verified and What works with the recorded runs (INV-003, D-011)."""
+    receipts = load_receipts()
+    updated = re.search(r"Last updated:\s*(\d{4}-\d{2}-\d{2})", text)
+    for label in ("Verified", "What works"):
+        block = re.search(rf"^(?:## |\*\*){label}\b.*?(?=^## |^\*\*|\Z)", text, flags=re.M | re.S)
+        for m in re.finditer(r"^(\||- )(.*)$", block.group(0) if block else "", flags=re.M):
+            row, line = m.group(1) == "|", m.group(2)
+            if "{{" in line or not (OBSERVED_RE.search(line) or NOT_RUN_RE.search(line)):
+                continue
+            place = where(path, text, block.start() + m.start())
+            suite = re.split(r"(?<!\\)\|", line)[0].strip() if row else ""
+            for span in re.findall(r"`([^`]+)`", suite if row else line):
+                span = span.replace("\\|", "|")
+                try:
+                    command = tuple(shlex.split(span))
+                except ValueError:
+                    continue
+                # This checker cannot vouch for itself, and running it is already the proof.
+                if any(Path(word).name == Path(__file__).name for word in command):
+                    continue
+                receipt = receipts.get(command)
+                if not OBSERVED_RE.search(line):
+                    if receipt and row:
+                        warnings.append(f"{place}: `{span}` is tagged as not run, but a run on {receipt['date']} is recorded")
+                    continue
+                if not receipt:
+                    if row and suite == f"`{span}`":
+                        warnings.append(f"{place}: no recorded run of `{span}`; run it with --record, or change the tag")
+                    continue
+                claim = line.replace(f"`{span}`", " ")
+                problem = contradiction(claim, receipt)
+                if problem:
+                    errors.append(f"{place}: the claim about `{span}` does not match the run on {receipt['date']}: {problem}")
+                elif updated and receipt["date"] < updated.group(1) and receipt["date"] not in line:
+                    warnings.append(f"{place}: `{span}` last ran on {receipt['date']}, before this handoff was updated; "
+                                    "run it again with --record, or put that date in the claim")
+
+
 def main():
+    if "--record" in sys.argv[1:2]:
+        return record_run(sys.argv[3:] if sys.argv[2:3] == ["--"] else sys.argv[2:])
     template = "--template" in sys.argv[1:]
     docs = [ROOT / d for d in DOCS if (ROOT / d).is_file()]
     for folder in ("docs/archive",):
@@ -506,7 +788,11 @@ def main():
                             "adding anything else.")
             warnings.append(message)
 
-    # 11. Code contracts: INVARIANTS.md against the Python code (INV-004, D-010)
+    # 11. Receipts: the handoff's claims against recorded runs (INV-003, D-011)
+    if handoff in texts:
+        check_receipts(handoff, texts[handoff])
+
+    # 12. Code contracts: INVARIANTS.md against the code (INV-004, D-010, D-012)
     if invariants_path in texts:
         contracts = invariant_contracts(texts[invariants_path])
         check_code(lambda inv: where(invariants_path, texts[invariants_path], contracts[inv][0]), contracts)

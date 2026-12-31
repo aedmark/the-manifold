@@ -59,7 +59,7 @@ Mellon establishes a three-tier memory fortress around the ephemeral AI agent co
 
 4. **The Palantír Linter (Verification Engine):**
    - File: [`../tools/check_mellon.py`](../tools/check_mellon.py)
-   - Scope: Python standard-library checker enforcing placeholder elimination, ID validity, reciprocal linking (`INV-004`), Proof Badges (`INV-003`), lexical firewall (`INV-006`), Mithril bounds (`INV-005`), and agreement between Python code and the Elder Runes (`D-010`).
+   - Scope: Python standard-library checker enforcing placeholder elimination, ID validity, reciprocal linking (`INV-004`), Proof Badges (`INV-003`), lexical firewall (`INV-006`), Mithril bounds (`INV-005`), agreement between code and the Elder Runes (`D-010`, `D-012`), and agreement between Watchfire claims and recorded runs (`D-011`).
 
 ---
 

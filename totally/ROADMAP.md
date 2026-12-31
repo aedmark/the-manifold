@@ -17,8 +17,10 @@ Status boxes: `[ ]` planned, `[~]` in progress, `[x]` finished, `[-]` dropped.
 
 - [x] P2-01: Add automated proposition word-density linter (<25 words per rule) to `check_totally.py`. Warns, never fails, and gets louder with extra words times sessions survived (`D-007`, 2026-12-31)
 - [x] P2-02: Implement AST-level cross-validation between `docs/INVARIANTS.md` and codebase contracts. Python only: cited IDs, marked constants, files named under **Enforcement**, and the standard-library rule (`D-010`, 2026-12-31)
-- [ ] P2-03: Add automated Receipt validator comparing test runner outputs against `docs/HANDOFF.md` claims
+- [x] P2-03: Add automated Receipt validator comparing test runner outputs against `docs/HANDOFF.md` claims. Runs are recorded with `--record`; a contradicted claim fails, and a missing or old run warns (`D-011`, 2026-12-31)
 - [x] P2-04: Add token entropy to `check_totally.py`, brought over from Vedas (`D-008`), requested by the maintainer. Floor 0.72, set from Vedas rules and five hand-padded ones. On text not used to set it: flagged 10 of 12 short and 9 of 14 long padded rules written by `gemma4:12b`, and none of 14 real propositions from Mellon and Totally (one run each, 2026-12-31)
+- [x] P2-05: Check citations and marked constants (`D-010`) in more languages than Python: JavaScript, TypeScript, Go, Rust, Java, C, C++, C#, Ruby, and shell. One pattern per language finds comments; no parser is added (`D-012`, 2026-12-31)
+- [ ] P2-06: Extend the import check (`D-010`) to languages whose standard library can be recognized from the import itself: Node (its built-in modules), Go, and Rust. Builds on P2-05. Done when a planted outside import fails in each, and a local module passes; other languages stay unchecked and `docs/TESTING.md` says so
 
 ## Phase 3: Performance and Comparisons
 

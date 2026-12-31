@@ -142,8 +142,10 @@ epistemology), [`mellon/`](mellon/README.md) (the plain-English and Middle-earth
 approachable, zero-jargon Valley-Girl edition).
 
 All three editions also warn when a decision is too long or mostly filler. The warning never fails the check; it gets
-louder each session the wording survives. Their checkers also read your Python code and fail when it contradicts a
-written invariant, such as a limit that says 100 in the rule and 120 in the code.
+louder each session the wording survives. Their checkers also read your code and fail when it contradicts a written
+invariant, such as a limit that says 100 in the rule and 120 in the code. They read Python, JavaScript, TypeScript, Go,
+Rust, Java, C, C++, C#, Ruby, and shell. They can also record a test run, and fail when the handoff claims something
+that run did not show.
 
 ## Requirements
 

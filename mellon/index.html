@@ -122,7 +122,7 @@
 Mellon Suite .... <span class="t-ok">[OBSERVED] 15/15 docs clean</span>
 No Black Speech . <span class="t-ok">[CONTRACT] INV-006 enforced</span>
 Benchmarks ...... <span class="t-warn">[UNTESTED] pending P3-01</span>
-Next quest ...... <span class="t-cyan">P2-03</span>
+Next quest ...... <span class="t-cyan">P2-06</span>
 
 <span class="t-prompt">$</span> <span class="t-cmd">python3 tools/check_mellon.py --template</span>
 <span class="t-ok">0 error(s), 0 warning(s) in 15 file(s)</span></pre>
@@ -650,7 +650,7 @@ Next quest ...... <span class="t-cyan">P2-03</span>
                         </div>
                         <span class="sec-ref">&sect; 7.0</span>
                     </div>
-                    <p class="lede"><code>tools/check_mellon.py</code> uses only the Python standard library and verifies all 15 contracts in milliseconds. It refuses broken contracts and Python code that contradicts an Elder Rune (<code>D-010</code>), and warns about long or padded decisions (<code>D-007</code>, <code>D-008</code>).</p>
+                    <p class="lede"><code>tools/check_mellon.py</code> uses only the Python standard library and verifies all 15 contracts in milliseconds. It refuses broken contracts, code in eleven languages that contradicts an Elder Rune (<code>D-010</code>, <code>D-012</code>), and claims that a recorded test run contradicts (<code>D-011</code>). It warns about long or padded decisions (<code>D-007</code>, <code>D-008</code>).</p>
 
                     <div class="terminal" aria-label="Palantir linter command and output">
                         <div class="terminal-bar"><span>PALANTIR_LINTER.SH</span><span>ACTUAL OUTPUT</span></div>
