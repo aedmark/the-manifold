@@ -82,8 +82,9 @@ Later, from the edition roadmaps; the maintainer has not set an order:
 
 2. Phase 3 in each edition: benchmarks and comparisons. [BENCHMARK-PLAN.md](BENCHMARK-PLAN.md) describes one set
    of runs for all three. Stage 1 is built in [benchmarks/](benchmarks/README.md). The
-   maintainer approved [the task list](benchmarks/TASKS.md) on 2026-12-31. Next is the pilot; the same `run.py` command
-   continues it after a stop.
+   maintainer approved [the task list](benchmarks/TASKS.md) on 2026-12-31. The
+   maintainer started the pilot on 2027-01-01 (2 repeats, about 1.6 hours). It writes to
+   `dev/benchmarks/results/pilot.jsonl`, and the same `run.py` command continues it after a stop.
 
 ## Open questions for the maintainer
 
